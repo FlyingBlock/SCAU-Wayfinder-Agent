@@ -1,5 +1,6 @@
 /* 对话内容渲染：Markdown、[n] 引用、右侧来源栏。 */
 import { $, esc } from '../../shared/dom.js';
+import { icon } from '../../shared/icons.js';
 
 /* 正文里只留 [n] 标号：标号点开是右侧「引用来源」栏里的那一条。
    没有拿到元数据（还没到 citations 事件 / 模型引了不存在的编号）时
@@ -172,14 +173,14 @@ function srcItemHtml(r, cls){
   const chips = [];
   if(r && r.pub_date) chips.push(`<span class="chipm">${srcEsc(r.pub_date)}</span>`);
   if(r && r.tag) chips.push(`<span class="chipm">${srcEsc(r.tag)}</span>`);
-  if(r && r.stale) chips.push(`<span class="chipm" style="color:var(--warn)">⚠️可能已过期</span>`);
+  if(r && r.stale) chips.push(`<span class="chipm" style="color:var(--warn)">${icon('alertTriangle', {cls:'ic-warn'})} 可能已过期</span>`);
   if(r && r.loose) chips.push('<span class="chipm">正文里的直链</span>');
   return `<div class="src-item ${esc((cls||'') + (r && r.stale ? ' stale' : ''))}">
     <div class="h">${r && r.n != null ? `<span class="idx">[${srcEsc(r.n)}]</span>` : ''}
       <span class="ti">${ti}</span></div>
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
     ${r && r.url ? `<a class="lk" href="${esc(r.url)}" target="_blank"
-                       rel="noopener">${srcEsc(shortUrl(r.url))} ↗</a>` : ''}
+                       rel="noopener">${srcEsc(shortUrl(r.url))} ${icon('external')}</a>` : ''}
   </div>`;
 }
 function shortUrl(u){

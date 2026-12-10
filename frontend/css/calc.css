@@ -1,11 +1,7 @@
 /* 计算器视图样式：只作用于 #view-calc */
 #view-calc *{box-sizing:border-box}
 #view-calc header h1{font-size:16.5px;margin:0;font-weight:650}
-#view-calc .tabs{display:flex;gap:6px;padding:8px 16px;background:var(--bg);border:1px solid var(--bd);
-        border-radius:10px;margin-bottom:14px;flex-wrap:wrap}
-#view-calc .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:7px 13px;
-               font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
-#view-calc .tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+#view-calc .pills{margin-bottom:14px}
 #view-calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 @media (max-width:1100px){
 #view-calc .wrap{grid-template-columns:1fr}

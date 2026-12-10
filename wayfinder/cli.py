@@ -106,10 +106,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--show-prompt", action="store_true", help="--dry-run 时打印完整 Prompt")
     p.set_defaults(func=cmd_ask)
 
-    p = sub.add_parser("web", help="启动 Web 界面")
+    p = sub.add_parser("web", help="启动 Web 界面（Windows 默认无窗口托盘运行）")
     p.add_argument("--host", default=SETTINGS.host)
     p.add_argument("--port", type=int, default=SETTINGS.port)
     p.add_argument("--no-open", action="store_true", help="不自动打开浏览器")
+    p.add_argument("--tray", action="store_true", help="在当前进程直接以系统托盘运行")
+    p.add_argument("--no-tray", action="store_true", help="使用前台控制台运行（不启用托盘）")
     p.set_defaults(func=cmd_web)
 
     # ---------------- 计算器（绩点 / 德育 / 综测） ---------------- #
@@ -206,6 +208,8 @@ def _use_safe_console() -> None:
     无法编码的符号退化成 '?'，而不是抛 UnicodeEncodeError 中断整个命令。
     """
     for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
         try:
             stream.reconfigure(errors="replace")  # type: ignore[union-attr]
         except (AttributeError, OSError, ValueError):

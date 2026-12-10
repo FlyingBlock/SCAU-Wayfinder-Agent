@@ -3,6 +3,7 @@ import { esc } from '../../shared/dom.js';
 import { requestJSON } from '../../shared/api.js';
 import { n2s } from '../../shared/format.js';
 import { toast } from '../../shared/toast.js';
+import { icon } from '../../shared/icons.js';
 import { addToBasket, inBasket } from '../calc/state.js';
 
 /* ------------------------------------------------------------------ *
@@ -13,8 +14,13 @@ import { addToBasket, inBasket } from '../calc/state.js';
  * 接到计算器的同一份 localStorage 状态上。
  * ------------------------------------------------------------------ */
 function fileIcon(kind){
-  return ({pdf:'📕', doc:'📄', docx:'📄', xls:'📊', xlsx:'📊',
-           ppt:'📽', pptx:'📽', zip:'🗜', rar:'🗜', csv:'📊'})[kind] || '📎';
+  const map = {
+    pdf: 'filePdf', doc: 'fileDoc', docx: 'fileDoc',
+    xls: 'fileSheet', xlsx: 'fileSheet', csv: 'fileSheet',
+    ppt: 'fileSlide', pptx: 'fileSlide',
+    zip: 'fileZip', rar: 'fileZip',
+  };
+  return icon(map[kind] || 'paperclip');
 }
 function timesLine(card){
   const ts = card.times || [];
@@ -60,9 +66,9 @@ function activityCard(c){
   const added = ready && inBasket(c.id);
   const foot = ready
     ? `<button class="mini ${added?'ghost':''}" data-add="${esc(c.id)}"
-         data-name="${esc(c.name)}" ${added?'disabled':''}>${added?'✓ 已在活动篮':'＋ 添加到活动篮'}</button>
+         data-name="${esc(c.name)}" ${added?'disabled':''}>${added?`${icon('check', {filled:true})} 已在活动篮`:`${icon('plus')} 添加到活动篮`}</button>
        <span class="src">${esc(srcLabel)}</span>`
-    : `<a class="src" href="${esc(src.url||'#')}" target="_blank" rel="noopener">看原文 ↗</a>
+    : `<a class="src" href="${esc(src.url||'#')}" target="_blank" rel="noopener">看原文 ${icon('external')}</a>
        <span class="src">${esc(srcLabel)}</span>`;
   return `<div class="acard ${c.in_registry?'':'unmatched'}" data-id="${esc(c.id||'')}">
     <div class="hd"><span class="nm">${esc(c.name)}</span>${tier}</div>
@@ -80,11 +86,11 @@ function fileCard(f){
   const srcLabel = [src.title?('来自：'+src.title):'', src.college||src.site_name||'',
                     src.pub_date, src.n?('['+src.n+']'):''].filter(Boolean).join(' · ');
   const dl = f.ext
-    ? `<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener" download>⬇ 下载原文</a>`
-    : `<a class="mini" href="${esc(src.url||f.url)}" target="_blank" rel="noopener">↗ 打开原文</a>`;
+    ? `<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener" download>${icon('download')} 下载原文</a>`
+    : `<a class="mini" href="${esc(src.url||f.url)}" target="_blank" rel="noopener">${icon('external')} 打开原文</a>`;
   const local = f.stored
     ? `<a class="mini ghost" href="/api/attachment/file?stored=${encodeURIComponent(f.stored)}"
-         target="_blank" rel="noopener" title="项目内已下载的副本：${esc(f.stored)}">📁 本地副本</a>`
+         target="_blank" rel="noopener" title="项目内已下载的副本：${esc(f.stored)}">${icon('folder')} 本地副本</a>`
     : '';
   // 解析状态：已解析出正文时给出「看解析正文」，并把首段直接摊开——
   // 「报名截止写在哪」这个问题，用户不必下载 PDF 就能先看一眼。
@@ -95,8 +101,8 @@ function fileCard(f){
     if(f.images) bits.push(`${f.images} 张图`);
     if(f.ocr_used) bits.push(`OCR ${f.ocr_used} 张`);
     if(f.parser) bits.push(f.parser);
-    parsed = `<div class="why ok">✅ ${esc(bits.join(' · '))}
-      <span class="lnk" data-att="${f.attachment_id}">看解析正文 →</span></div>
+    parsed = `<div class="why ok">${icon('checkCircle', {cls:'ic-ok'})} ${esc(bits.join(' · '))}
+      <span class="lnk" data-att="${f.attachment_id}">看解析正文 ${icon('arrowRight')}</span></div>
       ${f.preview?`<div class="meta att-prev">${esc(f.preview)}</div>`:''}`;
   }else if(f.parse_error){
     parsed = `<div class="why">解析失败：${esc(f.parse_error)}</div>`;
@@ -125,7 +131,7 @@ async function showAttachment(id, host){
   try{
     const {data:d} = await requestJSON('/api/attachment?id='+encodeURIComponent(id));
     if(d.error){
-      box.querySelector('.att-box').innerHTML = '<div class="att-hd">✗ '+esc(d.error)+'</div>';
+      box.querySelector('.att-box').innerHTML = `<div class="att-hd">${icon('xCircle', {cls:'ic-err'})} ${esc(d.error)}</div>`;
       return;
     }
     const bits = [];
@@ -138,26 +144,26 @@ async function showAttachment(id, host){
     box.querySelector('.att-box').innerHTML =
       `<div class="att-hd"><b>${esc(d.filename||'附件')}</b>
          <span class="src">${esc(bits.join(' · '))}</span>
-         <span class="lnk" data-x="1" style="margin-left:auto">关闭 ✕</span></div>
+         <span class="lnk" data-x="1" style="margin-left:auto">关闭 ${icon('close')}</span></div>
        ${d.note?`<div class="why">${esc(d.note)}</div>`:''}
        ${d.error?`<div class="why">解析失败：${esc(d.error)}</div>`:''}
        <pre class="att-text">${esc(d.text||'（没有解析出正文）')}${d.truncated?'\n\n…（已截断，完整内容见本地副本）':''}</pre>
        <div class="foot">
-         <a class="mini" href="${esc(d.url||'#')}" target="_blank" rel="noopener">⬇ 下载原文</a>
-         ${d.stored?`<a class="mini ghost" href="/api/attachment/file?stored=${encodeURIComponent(d.stored)}" target="_blank" rel="noopener">📁 本地副本</a>`:''}
+         <a class="mini" href="${esc(d.url||'#')}" target="_blank" rel="noopener">${icon('download')} 下载原文</a>
+         ${d.stored?`<a class="mini ghost" href="/api/attachment/file?stored=${encodeURIComponent(d.stored)}" target="_blank" rel="noopener">${icon('folder')} 本地副本</a>`:''}
        </div>`;
     box.querySelector('[data-x]').onclick = ()=> box.remove();
   }catch(e){
-    box.querySelector('.att-box').innerHTML = '<div class="att-hd">✗ 读取失败：'+esc(String(e))+'</div>';
+    box.querySelector('.att-box').innerHTML = `<div class="att-hd">${icon('xCircle', {cls:'ic-err'})} 读取失败：${esc(String(e))}</div>`;
   }
 }
 function timeCard(t){
   return `<div class="acard file" style="border-left-color:var(--pri)">
-    <div class="hd"><span class="nm">${t.is_deadline?'⏰ ':'🗓 '}${esc(t.label)}：${esc(t.date)}</span></div>
+    <div class="hd"><span class="nm">${t.is_deadline?icon('alarm', {cls:'ic-err'}):icon('calendar', {cls:'ic-acc'})} ${esc(t.label)}：${esc(t.date)}</span></div>
     ${t.activity?`<div class="meta">活动：${esc(t.activity)}</div>`:''}
     ${t.source_title?`<div class="meta">依据：${esc(t.source_title)}</div>`:''}
     <div class="foot">
-      ${t.source_url?`<a class="src" href="${esc(t.source_url)}" target="_blank" rel="noopener">看通知 ↗</a>`:''}
+      ${t.source_url?`<a class="src" href="${esc(t.source_url)}" target="_blank" rel="noopener">看通知 ${icon('external')}</a>`:''}
       <span class="src">${t.source_n?('['+t.source_n+']'):''}</span></div>
   </div>`;
 }
@@ -165,9 +171,9 @@ function timeCard(t){
 function addCardToBasket(btn){
   const id = btn.dataset.add, name = btn.dataset.name || '';
   if(!addToBasket({activity_id:id, name:name, quantity:1})) return;
-  btn.disabled = true; btn.classList.add('ghost'); btn.textContent = '✓ 已在活动篮';
+  btn.disabled = true; btn.classList.add('ghost'); btn.innerHTML = `${icon('check', {filled:true})} 已在活动篮`;
   toast('已加入活动篮：<b>'+esc(name||id)+'</b>'
-        + '<a href="#/calc/acts">去计算器看加分 →</a>');
+        + `<a href="#/calc/acts">去计算器看加分 ${icon('arrowRight')}</a>`);
 }
 export function renderCards(a, cards){
   if(!a || !a.cards) return;
@@ -178,7 +184,7 @@ export function renderCards(a, cards){
     return;
   }
   const st = (cards&&cards.stats)||{};
-  const head = `<div class="cards-head">🧩 卡片
+  const head = `<div class="cards-head">${icon('cards')} 卡片
     <span class="n">活动 ${acts.length}（其中 ${st.matched||0} 项对上了已核验名录）`
     + ` · 附件 ${files.length} · 关键时间 ${times.length}</span>
     <span style="margin-left:auto"></span>

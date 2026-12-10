@@ -1,6 +1,7 @@
 /* 活动篮视图：筛选、排序、卡片与赛事名录；通过 configureActivities 注入目录/网络。 */
 import { $, $$, esc } from '../../shared/dom.js';
 import { n2 } from '../../shared/format.js';
+import { icon } from '../../shared/icons.js';
 import { state, save } from './state.js';
 
 let CTX = {
@@ -89,7 +90,7 @@ export function renderCompetitionHead(){
     + `<span class="chip">${s.kind==='catalog'?'名录页':'通知栏目'}</span> ${esc(s.use||'')}</div>`).join('');
   $('#comp-sources').innerHTML =
     `<div>内置数据文件：<code>${esc(m.file||'')}</code>（更新于 ${esc(m.updated||'')}）</div>`
-    + `<div style="margin-top:4px">「🔄 刷新联网」会按顺序抓这些页面：</div>${links}`
+    + `<div style="margin-top:4px">「刷新联网」会按顺序抓这些页面：</div>${links}`
     + `<div style="margin-top:4px">联网结果缓存在 <code>data/cache/calc_competitions.json</code>`
     + `（不进 git）；断网或官网改版时自动回退到内置数据，计算器照常能用。</div>`;
   renderOnlinePanel();
@@ -98,7 +99,7 @@ export function renderCompetitionHead(){
 function renderOnlinePanel(){
   const m = compMeta(), box = $('#comp-online'), st = $('#refresh-status');
   if(!m || !m.online){
-    st.innerHTML = '还没有联网刷新过。点「🔄 刷新联网」抓一次官网，'
+    st.innerHTML = '还没有联网刷新过。点「刷新联网」抓一次官网，'
       + '就能看到内置名录有没有更新、以及最近还有哪些赛事在报名。';
     box.innerHTML = '';
     return;
@@ -113,7 +114,7 @@ function renderOnlinePanel(){
 
   const srcRows = (o.sources||[]).map(s=>{
     const cls = s.ok?'ok-line':'err-line';
-    const mark = s.ok?'✔':'✘';
+    const mark = s.ok ? icon('checkCircle', {cls:'ic-ok'}) : icon('xCircle', {cls:'ic-err'});
     return `<div class="${cls}">${mark} ${esc(s.title)} `
       + `<span class="src">HTTP ${s.status||'—'}${s.items?` · ${s.items} 条`:''}`
       + `${s.elapsed?` · ${s.elapsed}s`:''}${s.error?` · ${esc(s.error)}`:''}</span></div>`;
@@ -126,19 +127,19 @@ function renderOnlinePanel(){
   if(d.ok){
     const none = !((d.added||[]).length||(d.removed||[]).length||(d.renamed||[]).length||(d.tier_changed||[]).length);
     diffHtml = none
-      ? `<div class="ok-line">✔ 与官方名录逐条比对：完全一致，暂无更新。</div>`
+      ? `<div class="ok-line">${icon('checkCircle', {cls:'ic-ok'})} 与官方名录逐条比对：完全一致，暂无更新。</div>`
       : `<div class="diffitem"><b>官方名录有变化</b>（联网为准，内置数据可能已过期）</div>`;
   }else{
-    diffHtml = `<div class="err-line">✘ 名录页没抓成功${d.note?`：${esc(d.note)}`:''}</div>`;
+    diffHtml = `<div class="err-line">${icon('xCircle', {cls:'ic-err'})} 名录页没抓成功${d.note?`：${esc(d.note)}`:''}</div>`;
   }
   diffHtml += dl(d.added, '新增赛事', x=>
-      `<div>＋ 附录${x.appendix} ${esc(x.tier)} 类 #${x.seq} ${esc(x.name)}</div>`)
+      `<div>${icon('plus', {cls:'ic-ok'})} 附录${x.appendix} ${esc(x.tier)} 类 #${x.seq} ${esc(x.name)}</div>`)
     + dl(d.renamed, '改名', x=>
-      `<div>✎ #${x.seq} ${esc(x.from)} → <b>${esc(x.to)}</b></div>`)
+      `<div>${icon('edit', {cls:'ic-acc'})} #${x.seq} ${esc(x.from)} → <b>${esc(x.to)}</b></div>`)
     + dl(d.removed, '官方已移除', x=>
-      `<div>－ 附录${x.appendix} ${esc(x.tier)} 类 #${x.seq} ${esc(x.name)}</div>`)
+      `<div>${icon('minus', {cls:'ic-err'})} 附录${x.appendix} ${esc(x.tier)} 类 #${x.seq} ${esc(x.name)}</div>`)
     + dl(d.tier_changed, '级别变化', x=>
-      `<div>⇄ ${esc(x.name)}：${esc(x.from)} → <b>${esc(x.to)}</b></div>`);
+      `<div>${icon('swap', {cls:'ic-warn'})} ${esc(x.name)}：${esc(x.from)} → <b>${esc(x.to)}</b></div>`);
 
   const clues = o.clues||[];
   const matched = clues.filter(c=>c.matched_name), others = clues.filter(c=>!c.matched_name);
@@ -166,8 +167,8 @@ function renderOnlinePanel(){
 
 export async function refreshOnline(){
   const btn = $('#refresh-online'), st = $('#refresh-status');
-  const old = btn.textContent;
-  btn.disabled = true; btn.textContent = '联网抓取中…';
+  const old = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> <span>联网抓取中…</span>';
   st.innerHTML = '<span class="spin"></span> 正在抓取学校官网（名录页 + 竞赛通知栏目），请稍等…';
   try{
     const r = await CTX.api('/api/calc/activities/refresh', {
@@ -176,19 +177,19 @@ export async function refreshOnline(){
     fillFilters(); renderCompetitionHead(); renderActivities();
     const c = r.counts||{}, d = r.diff||{};
     if(r.ok){
-      st.innerHTML = `<span class="ok-line">✔ 联网刷新完成（${esc(r.fetched_at||'')}）：`
+      st.innerHTML = `<span class="ok-line">${icon('checkCircle', {cls:'ic-ok'})} 联网刷新完成（${esc(r.fetched_at||'')}）：`
         + `名录 ${c.catalog_total||0} 条`
         + ((d.added||[]).length?`，<b>官方新增 ${d.added.length} 项</b>`:'')
         + ((d.renamed||[]).length?`，改名 ${d.renamed.length} 项`:'')
         + `，通知线索 ${c.clues||0} 条</span>`;
     }else{
-      st.innerHTML = '<span class="err-line">✘ 自动刷新没抓到可用数据，仍用内置数据。'
+      st.innerHTML = `<span class="err-line">${icon('xCircle', {cls:'ic-err'})} 自动刷新没抓到可用数据，仍用内置数据。`
         + '常见原因：不在校园网 / 官网改版 / 代理阻断。可以展开下面的结果看每个源的报错。</span>';
     }
   }catch(e){
-    st.innerHTML = `<span class="err-line">✘ 刷新失败：${esc(e.message)}（内置数据不受影响）</span>`;
+    st.innerHTML = `<span class="err-line">${icon('xCircle', {cls:'ic-err'})} 刷新失败：${esc(e.message)}（内置数据不受影响）</span>`;
   }finally{
-    btn.disabled = false; btn.textContent = old;
+    btn.disabled = false; btn.innerHTML = old;
   }
 }
 

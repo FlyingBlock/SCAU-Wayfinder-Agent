@@ -45,6 +45,8 @@ function applySub() {
   });
   $$('#side-nav a.sub').forEach(a => a.classList.toggle(
     'on', a.dataset.sub === SUB && a.dataset.view === VIEW));
+  const docs = $('#side-docs');
+  if (docs) docs.classList.toggle('on', VIEW === 'calc' && SUB === 'rules');
   renderSub();
 }
 
@@ -64,6 +66,9 @@ export function nav(view, sub) {
   if (Object.keys(subsOf(VIEW)).length) {
     applySub();
     runHook(VIEW, 'boot');
+  } else {
+    const docs = $('#side-docs');
+    if (docs) docs.classList.remove('on');
   }
   if (VIEW === 'chat') runHook('chat', 'sync');
   document.title = (meta(VIEW).title || '') + ' · SCAU Wayfinder · 学生发展信息助手';

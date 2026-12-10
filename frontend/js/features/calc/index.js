@@ -2,6 +2,7 @@
 import { $, $$, esc } from '../../shared/dom.js';
 import { n2 } from '../../shared/format.js';
 import { requestJSON } from '../../shared/api.js';
+import { icon } from '../../shared/icons.js';
 import { state, save, loadState, onBasketChanged } from './state.js';
 import {
   chanUnit, configureActivities, fillFilters, refreshOnline,
@@ -112,7 +113,7 @@ function setMajor(){
            要按自己的培养方案调整，改 <code>calcdata/majors.json</code> 即可，代码不用动。</div>`
         : '')
     + (MAJOR.confidence && MAJOR.confidence !== 'verified'
-        ? `<div class="note" style="margin-top:8px">⚠️ 课程学分与开课学期标为「${esc(MAJOR.confidence)}」，用于规划估算。
+        ? `<div class="note" style="margin-top:8px">${icon('alertTriangle', {cls:'ic-warn'})} 课程学分与开课学期标为「${esc(MAJOR.confidence)}」，用于规划估算。
            毕业总学分与学位信息已对照官方培养方案核验，但逐门课的学分请用教务系统核对。</div>`
         : '');
 }
@@ -268,7 +269,7 @@ function renderLive(d){
 /* ============================== 活动篮列表 ============================== */
 function renderBasket(d){
   $('#basket-count').textContent = state.basket.length + ' 项';  if(!state.basket.length){
-    $('#basket-list').innerHTML = '<div class="note">还没有添加活动。到「③ 活动篮」里挑。</div>';
+    $('#basket-list').innerHTML = '<div class="note">还没有添加活动。到「活动篮」里挑。</div>';
     return;
   }
   const lines = (d && d.basket.items) || [];
@@ -282,9 +283,9 @@ function renderBasket(d){
       <div class="n"><b>${esc(it.name || line.name || it.activity_id)}</b>
         <span>${esc(ach)} × ${it.quantity} · <span class="pts ${pts?'':'zero'}">+${n2(pts,2)}</span></span>
         ${detail?`<span class="src">${detail}</span>`:''}</div>
-      <button class="ghost mini" data-q="-${i}">−</button>
-      <button class="ghost mini" data-q="+${i}">＋</button>
-      <button class="ghost mini" data-q="x${i}">×</button>
+      <button class="ghost mini" data-q="-${i}" title="减少">${icon('minus')}</button>
+      <button class="ghost mini" data-q="+${i}" title="增加">${icon('plus')}</button>
+      <button class="ghost mini" data-q="x${i}" title="移除">${icon('close')}</button>
     </div>`;
   }).join('');
   $$('#basket-list button[data-q]').forEach(b=>{
@@ -322,7 +323,11 @@ function renderGoals(d){
     const cls = g.hard_passed===true?'ok':(g.hard_passed===false?'no':'unk');
     const txt = g.hard_passed===true?'硬性门槛全部满足':(g.hard_passed===false?'有硬性门槛未达标':'部分数据未填，无法判定');
     const rows = g.checks.map(c=>{
-      const mark = c.passed===true?'✅':(c.passed===false?(c.hard?'❌':'⚠️'):'❓');
+      const mark = c.passed===true
+        ? icon('checkCircle', {cls:'ic-ok'})
+        : (c.passed===false
+          ? (c.hard ? icon('xCircle', {cls:'ic-err'}) : icon('alertTriangle', {cls:'ic-warn'}))
+          : icon('helpCircle', {cls:'ic-mut'}));
       const mx = c.actual==null?'—':n2(c.actual,3);
       return `<tr>
         <td style="width:22px">${mark}</td>
@@ -412,7 +417,7 @@ function renderRules(){
     <div class="note">
       <b>内置 vs 联网</b>：内置名录来自 <code>calcdata/competitions.json</code>，
       源头是 <a href="${esc((cm.catalog_page||{}).url||'')}" target="_blank" rel="noopener">${esc((cm.catalog_page||{}).title||'')}</a>
-      （${esc((cm.catalog_page||{}).published||'')} 发布）。点「活动篮」页的「🔄 刷新联网」会重新抓这张名录页
+      （${esc((cm.catalog_page||{}).published||'')} 发布）。点「活动篮」页的「刷新联网」会重新抓这张名录页
       与几个竞赛通知栏目，逐条对账（新增 / 改名 / 级别变化 / 官方移除），结果缓存在
       <code>data/cache/calc_competitions.json</code>；联网失败或官网改版时自动回退到内置数据，
       <b>计算器不联网也能用</b>。<br>
@@ -464,15 +469,6 @@ function renderRules(){
 
 /* ============================== 事件绑定 ============================== */
 function bindTop(){
-  $$('.tabs button').forEach(b=>{
-    b.onclick = ()=>{
-      $$('.tabs button').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      ['profile','goals','acts','rules'].forEach(t=>{
-        $('#tab-'+t).classList.toggle('hide', t!==b.dataset.tab);
-      });
-    };
-  });
   $('#grade').value = state.grade||'';
   $('#grade').oninput = ()=>{ state.grade = $('#grade').value.trim(); save(); };
   $('#cohort').value = state.cohort_size||'';

@@ -24,6 +24,9 @@ from ..core.config import ROOT
 from ..protocol.http import Request, Response, Router, json_response
 
 FRONTEND_DIR = ROOT / "frontend"
+TRAY_ICON_FILE = ROOT / "assets" / "tray-icon.ico"
+mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("image/x-icon", ".ico")
 
 
 def file_response(path: Path) -> Response:
@@ -137,6 +140,8 @@ class Handler(BaseHTTPRequestHandler):
 
         if req.method == "GET":
             if req.path == "/favicon.ico":
+                if TRAY_ICON_FILE.is_file():
+                    return Response(status=200, body=TRAY_ICON_FILE.read_bytes(), content_type="image/x-icon")
                 return Response(status=204, body=b"", content_type="image/x-icon")
             if req.path.startswith("/assets/"):
                 return self._static(req.path[len("/assets/"):])
@@ -209,14 +214,22 @@ def port_free(host: str, port: int) -> bool:
 
 
 def serve(router: Router, *, host: str = "127.0.0.1", port: int = 8848,
-          open_browser: bool = True) -> int:
-    """传输层入口：建服务器、打印地址、阻塞运行。"""
+          open_browser: bool = True, tray: bool = False) -> int:
+    """传输层入口：建服务器、打印地址、阻塞运行（或托管到 Windows 托盘）。"""
+    url = f"http://{host}:{port}/"
     if not port_free(host, port):
+        if tray and open_browser:
+            webbrowser.open(url)
+            return 0
         print(f"端口 {port} 已被占用。换一个： python -m wayfinder web --port 8849",
               file=sys.stderr)
         return 2
     httpd = ApplicationServer((host, port), router)
-    url = f"http://{host}:{port}/"
+    if tray and sys.platform == "win32":
+        from .tray import serve_with_tray
+
+        print(f"SCAU Wayfinder 托盘服务已启动： {url}")
+        return serve_with_tray(httpd, url, open_browser=open_browser)
     print("=" * 70)
     print(f"SCAU Wayfinder 已启动： {url}")
     print("  Ctrl+C 停止")

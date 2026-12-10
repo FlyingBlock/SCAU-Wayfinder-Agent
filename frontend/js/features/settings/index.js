@@ -1,8 +1,14 @@
-/* ===================== ⚙️ 设置：模型 / OCR / 账号登录 ===================== */
+/* ===================== 设置：模型 / OCR / 账号登录 ===================== */
 import { $, $$, esc } from '../../shared/dom.js';
 import { getJSON, postJSON } from '../../shared/api.js';
 import { toast } from '../../shared/toast.js';
 import { emit, on } from '../../shared/events.js';
+import { icon } from '../../shared/icons.js';
+
+const icOk = () => icon('checkCircle', {cls:'ic-ok'});
+const icErr = () => icon('xCircle', {cls:'ic-err'});
+const icWarn = () => icon('alertTriangle', {cls:'ic-warn'});
+const icSearch = () => icon('search', {cls:'ic-warn'});
 
 function setMsg(html, kind){
   const el=$('#set-msg');
@@ -15,6 +21,8 @@ function setBusy(on, what){
 }
 function openSettings(){
   $('#set-bd').classList.remove('hide');
+  const sb = $('#settings-btn');
+  if(sb) sb.classList.add('on');
   setMsg(''); ocrMsg(''); authMsg(''); authCaptcha(false);
   $('#set-base').value=''; $('#set-model').value=''; $('#set-key').value='';
   $('#set-presets').innerHTML='';
@@ -52,7 +60,11 @@ function openSettings(){
     $('#set-base').focus();
   }).catch(e=>{ setBusy(false); setMsg('读取配置失败：'+esc(String(e)),'err'); });
 }
-function closeSettings(){ $('#set-bd').classList.add('hide'); }
+function closeSettings(){
+  $('#set-bd').classList.add('hide');
+  const sb = $('#settings-btn');
+  if(sb) sb.classList.remove('on');
+}
 
 /* ---------- 设置弹窗的三个分页 ---------- */
 function setTab(name){
@@ -117,13 +129,13 @@ async function saveOcr(verify){
     const d = r.d;
     ocrBusy(false);
     if(d.ok){
-      ocrMsg('✅ ' + esc(d.message || '已保存') + (d.warning ? '<br>'+esc(d.warning) : ''),
+      ocrMsg(icOk() + ' ' + esc(d.message || '已保存') + (d.warning ? '<br>'+esc(d.warning) : ''),
              d.warning ? 'warn' : 'ok');
       $('#ocr-key').value=''; $('#ocr-secret').value='';
       loadOcrSettings();
       emit('status:refresh');
     }else{
-      ocrMsg('❌ ' + esc(d.error || ('HTTP '+r.status)) +
+      ocrMsg(icErr() + ' ' + esc(d.error || ('HTTP '+r.status)) +
              (d.hint ? '<br><span class="small">'+esc(d.hint)+'</span>' : ''), 'err');
     }
   }catch(e){ ocrBusy(false); ocrMsg('保存失败：'+esc(String(e)),'err'); }
@@ -133,8 +145,8 @@ async function testOcr(){
   try{
     const r = await postSettings('/api/settings/ocr/test', ocrPayload());
     const d = r.d; ocrBusy(false);
-    if(d.ok) ocrMsg('✅ ' + esc(d.message),'ok');
-    else ocrMsg('❌ ' + esc(d.error || ('HTTP '+r.status)),'err');
+    if(d.ok) ocrMsg(icOk() + ' ' + esc(d.message),'ok');
+    else ocrMsg(icErr() + ' ' + esc(d.error || ('HTTP '+r.status)),'err');
   }catch(e){ ocrBusy(false); ocrMsg('测试失败：'+esc(String(e)),'err'); }
 }
 async function clearOcr(){
@@ -142,12 +154,12 @@ async function clearOcr(){
   try{
     const r = await postSettings('/api/settings/ocr/clear', {});
     const d = r.d; ocrBusy(false);
-    ocrMsg(d.ok ? '✅ 已清除 OCR 凭据' : ('❌ ' + esc(d.error||'清除失败')), d.ok?'ok':'err');
+    ocrMsg(d.ok ? (icOk() + ' 已清除 OCR 凭据') : (icErr() + ' ' + esc(d.error||'清除失败')), d.ok?'ok':'err');
     loadOcrSettings();
   }catch(e){ ocrBusy(false); ocrMsg('清除失败：'+esc(String(e)),'err'); }
 }
 
-/* ---------- 🔐 账号与登录 ---------- */
+/* ---------- 账号与登录 ---------- */
 let AUTH_CAP_TOKEN = '';
 function authMsg(html, kind){
   const el=$('#auth-msg'); if(!el) return;
@@ -198,9 +210,9 @@ function authFill(d){
   $('#auth-auto').checked = !!g.auto_login;
   $('#auth-ocr').checked = !!g.ocr_captcha;
   $('#auth-save-pw').checked = true;
-  $('#auth-ocr-hint').textContent = d.ocr_configured
+  $('#auth-ocr-hint').innerHTML = d.ocr_configured
     ? 'OCR 已配置，验证码可以直接自动识别。'
-    : ('⚠️ 还没配 OCR（「🖼 附件与 OCR」分页）—— 没有它的话，遇到验证码只能在这里手填一次，'
+    : (icWarn() + ' 还没配 OCR（「附件与 OCR」分页）—— 没有它的话，遇到验证码只能在这里手填一次，'
        + '采集时也没法自动过。');
   const bits = [];
   if(s.cookies_alive) bits.push('会话有效：' + s.cookies_alive + ' 个 cookie');
@@ -226,13 +238,13 @@ function loadAuthSettings(){
   }).catch(e=>{ authBusy(false); authMsg('读取登录配置失败：'+esc(String(e)),'err'); });
 }
 function authResultMessage(d){
-  if(d.ok && d.verified) return '✅ ' + esc(d.message || '登录成功');
+  if(d.ok && d.verified) return icOk() + ' ' + esc(d.message || '登录成功');
   if(d.need_captcha) return '';
   if(d.ok && !d.verified){
-    return (d.error ? '⚠️ ' + esc(d.message || '') + '<br>' + esc(d.error)
-                    : '✅ ' + esc(d.message || '已保存'));
+    return (d.error ? icWarn() + ' ' + esc(d.message || '') + '<br>' + esc(d.error)
+                    : icOk() + ' ' + esc(d.message || '已保存'));
   }
-  return '❌ ' + esc(d.error || '登录失败');
+  return icErr() + ' ' + esc(d.error || '登录失败');
 }
 async function saveAuth(verify){
   authBusy(true);
@@ -245,7 +257,7 @@ async function saveAuth(verify){
     authFill(d);
     if(d.need_captcha){
       authCaptcha(true, d.captcha_image || '', d.token || '');
-      authMsg('🔎 ' + esc(d.error || 'OCR 没认出验证码') +
+      authMsg(icSearch() + ' ' + esc(d.error || 'OCR 没认出验证码') +
               (d.hint ? '<br><span class="small">' + esc(d.hint) + '</span>' : ''), 'warn');
       const t = $('#auth-cap-text'); if(t) t.focus();
       return;
@@ -256,7 +268,7 @@ async function saveAuth(verify){
               d.warning ? 'warn' : 'ok');
       $('#auth-pass').value = '';
       emit('status:refresh');
-      if(d.verified) toast('✅ 已登录统一身份认证，采集会带着这个会话');
+      if(d.verified) toast(icOk() + ' 已登录统一身份认证，采集会带着这个会话');
     }else{
       authMsg(authResultMessage(d) + (d.hint ? '<br><span class="small">'+esc(d.hint)+'</span>' : ''),
               'err');
@@ -275,11 +287,11 @@ async function submitCaptcha(retryOnly){
       const d = r.d; authBusy(false); authFill(d);
       if(d.need_captcha){
         authCaptcha(true, d.captcha_image || '', d.token || '');
-        authMsg('🔎 这是新的一张，照着填。','warn');
+        authMsg(icSearch() + ' 这是新的一张，照着填。','warn');
       }else if(d.ok && d.verified){
-        authCaptcha(false); $('#auth-pass').value=''; authMsg('✅ ' + esc(d.message||'已登录'),'ok');
+        authCaptcha(false); $('#auth-pass').value=''; authMsg(icOk() + ' ' + esc(d.message||'已登录'),'ok');
       }else{
-        authCaptcha(false); authMsg('❌ ' + esc(d.error||d.message||'这次没成'),'err');
+        authCaptcha(false); authMsg(icErr() + ' ' + esc(d.error||d.message||'这次没成'),'err');
       }
       return;
     }
@@ -288,17 +300,17 @@ async function submitCaptcha(retryOnly){
     const d = r.d; authBusy(false); authFill(d);
     if(d.ok){
       authCaptcha(false); $('#auth-pass').value='';
-      authMsg('✅ ' + esc(d.message||'已登录') +
+      authMsg(icOk() + ' ' + esc(d.message||'已登录') +
               (d.warning ? '<br>'+esc(d.warning) : ''), d.warning?'warn':'ok');
       emit('status:refresh');
-      toast('✅ 已登录统一身份认证，采集会带着这个会话');
+      toast(icOk() + ' 已登录统一身份认证，采集会带着这个会话');
     }else if(d.need_captcha){
       authCaptcha(true, d.captcha_image||'', d.token||'');
-      authMsg('🔎 ' + esc(d.error||'验证码不对') +
+      authMsg(icSearch() + ' ' + esc(d.error||'验证码不对') +
               (d.hint ? '<br><span class="small">'+esc(d.hint)+'</span>' : ''), 'warn');
     }else{
       authCaptcha(false);
-      authMsg('❌ ' + esc(d.error||'登录失败') +
+      authMsg(icErr() + ' ' + esc(d.error||'登录失败') +
               (d.hint ? '<br><span class="small">'+esc(d.hint)+'</span>' : ''), 'err');
     }
   }catch(e){ authBusy(false); authMsg('提交失败：'+esc(String(e)),'err'); }
@@ -308,7 +320,7 @@ async function clearAuth(){
   try{
     const r = await postSettings('/api/settings/auth/clear', {});
     const d = r.d; authBusy(false); authFill(d); authCaptcha(false);
-    authMsg(d.ok ? '✅ ' + esc(d.message) : ('❌ ' + esc(d.error||'清除失败')), d.ok?'ok':'err');
+    authMsg(d.ok ? (icOk() + ' ' + esc(d.message)) : (icErr() + ' ' + esc(d.error||'清除失败')), d.ok?'ok':'err');
   }catch(e){ authBusy(false); authMsg('清除失败：'+esc(String(e)),'err'); }
 }
 async function logoutAuth(){
@@ -316,7 +328,7 @@ async function logoutAuth(){
   try{
     const r = await postSettings('/api/settings/auth/logout', {});
     const d = r.d; authBusy(false); authFill(d);
-    authMsg(d.ok ? '✅ ' + esc(d.message) : ('❌ ' + esc(d.error||'失败')), d.ok?'ok':'err');
+    authMsg(d.ok ? (icOk() + ' ' + esc(d.message)) : (icErr() + ' ' + esc(d.error||'失败')), d.ok?'ok':'err');
     emit('status:refresh');
   }catch(e){ authBusy(false); authMsg('失败：'+esc(String(e)),'err'); }
 }
@@ -344,13 +356,13 @@ async function saveSettings(verify){
     const d = r.d;
     setBusy(false);
     if(d.ok){
-      setMsg('✅ ' + esc(d.message || '已保存') +
+      setMsg(icOk() + ' ' + esc(d.message || '已保存') +
              (d.warning ? '<br>' + esc(d.warning) : ''), d.warning ? 'warn' : 'ok');
       $('#set-key').value='';
       if(d.api_key_set) $('#set-key').placeholder = '已保存 '+d.api_key_masked+'，留空表示不改动';
       emit('status:refresh');
     }else{
-      setMsg('❌ ' + esc(d.error || ('HTTP '+r.status)) +
+      setMsg(icErr() + ' ' + esc(d.error || ('HTTP '+r.status)) +
              (d.hint ? '<br><span class="small">'+esc(d.hint)+'</span>' : '') +
              (verify ? '<br><span class="lnk" id="set-force">跳过验证，仍然保存</span>' : ''), 'err');
       bindForceSave();
@@ -364,9 +376,9 @@ async function testSettings(){
     const d = r.d;
     setBusy(false);
     if(d.ok){
-      setMsg('✅ 连接成功：<b>'+esc(d.model)+'</b> 回复「'+esc(d.reply)+'」（'+d.ms+' ms）','ok');
+      setMsg(icOk() + ' 连接成功：<b>'+esc(d.model)+'</b> 回复「'+esc(d.reply)+'」（'+d.ms+' ms）','ok');
     }else{
-      setMsg('❌ 连接失败：'+esc(d.error || ('HTTP '+r.status)) +
+      setMsg(icErr() + ' 连接失败：'+esc(d.error || ('HTTP '+r.status)) +
              (d.ms ? '（'+d.ms+' ms）' : ''), 'err');
     }
   }catch(e){ setBusy(false); setMsg('测试失败：'+esc(String(e)),'err'); }

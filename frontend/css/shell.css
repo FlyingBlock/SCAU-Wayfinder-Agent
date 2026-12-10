@@ -24,7 +24,9 @@
             justify-content:center;font-size:15px}
   .menu-btn:hover{background:var(--hover);color:var(--fg)}
   .brand{font-weight:650;font-size:14.5px;white-space:nowrap;flex:1;min-width:0;overflow:hidden;
-         text-overflow:ellipsis}
+         text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+  .brand .ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+             flex:0 0 20px;color:var(--ok)}
   .side-nav{flex:1;overflow-y:auto;padding:9px 10px 14px}
   .nv-group{margin:10px 0 5px;padding:0 9px;font-size:11.5px;font-weight:700;color:var(--mut);
             letter-spacing:.06em;white-space:nowrap}
@@ -32,20 +34,26 @@
   .side-nav a{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;
               color:var(--fg);text-decoration:none;font-size:13.5px;margin:1px 0;cursor:pointer;
               white-space:nowrap;overflow:hidden}
-  .side-nav a .ic{flex:0 0 20px;width:20px;text-align:center;font-size:14.5px}
+  .side-nav a .ic{flex:0 0 20px;width:20px;height:20px;display:inline-flex;align-items:center;
+                  justify-content:center;font-size:16px;color:var(--mut)}
   .side-nav a .lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .side-nav a:hover{background:var(--hover)}
+  .side-nav a:hover .ic{color:var(--fg)}
   .side-nav a.on{background:var(--active);color:var(--acc);font-weight:650}
+  .side-nav a.on .ic{color:var(--acc)}
   .side-nav a.sub{padding-left:14px;font-size:13px}
-  .side-nav a.sub .ic{width:16px;flex-basis:16px;font-size:11px;color:var(--mut);
-                      font-family:ui-monospace,Consolas,monospace}
+  .side-nav a.sub .ic{width:18px;height:18px;flex-basis:18px;font-size:15px;color:var(--mut)}
   .side-nav a.sub.on .ic{color:var(--acc)}
   .side-bot{border-top:1px solid var(--bd);padding:9px 10px;display:flex;flex-direction:column;gap:2px}
   .side-btn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;
             border:0;color:var(--fg);padding:8px 9px;border-radius:8px;font:inherit;font-size:13.5px;
-            cursor:pointer;white-space:nowrap}
+            cursor:pointer;white-space:nowrap;text-decoration:none}
   .side-btn:hover{background:var(--hover)}
-  .side-btn .ic{flex:0 0 20px;text-align:center}
+  .side-btn .ic{flex:0 0 20px;width:20px;height:20px;display:inline-flex;align-items:center;
+                justify-content:center;font-size:16px;color:var(--mut)}
+  .side-btn:hover .ic{color:var(--fg)}
+  .side-btn.on{background:var(--active);color:var(--acc);font-weight:650}
+  .side-btn.on .ic{color:var(--acc)}
   .side-foot{padding:7px 15px 11px;font-size:11px;color:var(--mut);white-space:nowrap;
              border-top:1px solid var(--bd)}
   /* 收起态：只留图标 */
@@ -90,15 +98,18 @@
   .chat-empty .sub2{font-size:13.5px;margin-bottom:20px}
   .chat-sugs{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
   .sug{border:1px solid var(--bd);background:var(--bg);border-radius:99px;padding:7px 14px;
-       font-size:13px;color:var(--fg);cursor:pointer}
+       font-size:13px;color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .sug .ic{display:inline-flex;align-items:center;color:var(--mut)}
   .sug:hover{border-color:var(--accbd);background:var(--accbg);color:var(--acc)}
+  .sug:hover .ic{color:var(--acc)}
   .msgs{display:flex;flex-direction:column;gap:16px}
   .msg-u{display:flex;justify-content:flex-end}
   .msg-u .bub{background:var(--accbg);border:1px solid var(--accbd);border-radius:14px;
               padding:9px 14px;max-width:84%;white-space:pre-wrap;word-break:break-word}
   .msg-a{display:flex;gap:11px;align-items:flex-start}
-  .av{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--soft);
-      border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .av{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--okbg);
+      border:1px solid #b7e0c2;color:var(--ok);display:flex;align-items:center;
+      justify-content:center;font-size:16px}
   .ans{flex:1;min-width:0;padding-top:2px;overflow-wrap:break-word;word-break:break-word}
   .ans>*:first-child{margin-top:0}
   .ans h2,.ans h3{font-size:15.5px;margin:18px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
@@ -132,7 +143,7 @@
   .sources-head{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:13px 12px 11px;
                 border-bottom:1px solid var(--bd)}
   .sources-head .t{flex:1;min-width:0;font-weight:650;font-size:13.5px;white-space:nowrap;
-                   overflow:hidden;text-overflow:ellipsis}
+                   overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:6px}
   .sources-head .n{font-weight:400;color:var(--mut);font-size:12px}
   .src-toggle{flex:0 0 auto;width:26px;height:26px;padding:0;border:1px solid transparent;
               background:none;color:var(--mut);border-radius:7px;cursor:pointer;font-size:13px;
@@ -293,7 +304,7 @@
       padding:52px 16px;display:flex;justify-content:center;align-items:flex-start}
   .modal{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:20px 22px;
          width:100%;max-width:580px;box-shadow:0 14px 38px rgba(31,35,40,.22)}
-  .modal h2{font-size:16px;margin:0 0 6px;font-weight:650}
+  .modal h2{font-size:16px;margin:0 0 6px;font-weight:650;display:flex;align-items:center;gap:7px}
   .modal .fld{margin-top:13px}
   .modal .fld label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
   .modal input{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit}
@@ -311,8 +322,9 @@
   .set-tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--bd);
             padding-bottom:8px}
   .set-tabs button{background:transparent;color:var(--mut);border:1px solid transparent;
-                   border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
-  .set-tabs button.on{background:var(--soft);color:var(--fg);border-color:var(--bd)}
+                   border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;
+                   display:inline-flex;align-items:center;gap:6px}
+  .set-tabs button.on{background:var(--active);color:var(--acc);border-color:var(--accbd)}
   .modal select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
                 font:inherit;background:var(--bg);color:var(--fg)}
   .modal .chk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut);
@@ -322,3 +334,18 @@
          font-weight:600;cursor:pointer}
   button.ghost{background:var(--bg);color:var(--fg);border:1px solid var(--bd);font-weight:500}
   button:disabled{opacity:.5;cursor:not-allowed}
+
+  /* ============================ SVG 线性/填充图标 ============================ */
+  .svg-ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;flex-shrink:0}
+  .svg-ic .ic-f{display:none}
+  .side-nav a.on .svg-ic .ic-o,.side-btn.on .svg-ic .ic-o,.set-tabs button.on .svg-ic .ic-o,
+  button.on .svg-ic .ic-o,.active .svg-ic .ic-o,.svg-ic.filled .ic-o{display:none}
+  .side-nav a.on .svg-ic .ic-f,.side-btn.on .svg-ic .ic-f,.set-tabs button.on .svg-ic .ic-f,
+  button.on .svg-ic .ic-f,.active .svg-ic .ic-f,.svg-ic.filled .ic-f{display:inline}
+  .ic-ok{color:var(--ok)}
+  .ic-err{color:var(--err)}
+  .ic-warn{color:var(--warn)}
+  .ic-mut{color:var(--mut)}
+  .ic-acc{color:var(--acc)}
+  .acard .foot a.mini,.acard .foot button,.att-box .foot a.mini,
+  #refresh-online{display:inline-flex;align-items:center;gap:5px}

@@ -1,63 +1,54 @@
 @echo off
+chcp 65001 >nul
 rem =====================================================================
-rem  SCAU Wayfinder - Æô¶¯ Web ½çÃæ
+rem  SCAU Wayfinder - æ— æŽ§åˆ¶å°çª—å£å¯åŠ¨ Web ç•Œé¢ï¼ˆç³»ç»Ÿæ‰˜ç›˜è¿è¡Œï¼‰
 rem
-rem  Ë«»÷±¾ÎÄ¼þ¼´¿É¡£ä¯ÀÀÆ÷»á×Ô¶¯´ò¿ª http://127.0.0.1:8848/
-rem  Í£Ö¹£ºÔÚÕâ¸ö´°¿Ú°´ Ctrl+C£¬»òÖ±½Ó¹Øµô´°¿Ú
+rem  åŒå‡»æœ¬æ–‡ä»¶å³å¯ï¼šä¸ä¼šä¿ç•™æŽ§åˆ¶å°çª—å£ï¼Œå³ä¸‹è§’ä¼šå‡ºçŽ°æ‰˜ç›˜å›¾æ ‡ã€‚
+rem  å³é”®æ‰˜ç›˜å›¾æ ‡å¯é€‰æ‹©ã€Œæ‰“å¼€é¡µé¢ã€æˆ–ã€Œé€€å‡ºæœåŠ¡ã€ï¼ŒåŒå‡»å›¾æ ‡å¯ç›´æŽ¥æ‰“å¼€é¡µé¢ã€‚
 rem =====================================================================
 setlocal
-chcp 936 >nul
-title SCAU Wayfinder
 
 set "PORT=8848"
 set "PROJ=%~dp0"
 
-rem --- ÕÒ Python£ºÓÅÏÈ PATH£¬Æä´Î DSH ×Ô´øÔËÐÐÊ± -------------------------
-set "PY="
-where python >nul 2>nul && set "PY=python"
-if not defined PY for /d %%D in ("%USERPROFILE%\.dsh\dsh-runtimes\*") do if not defined PY if exist "%%~fD\dependencies\python\python.exe" set "PY=%%~fD\dependencies\python\python.exe"
+rem --- æŸ¥æ‰¾ pythonw.exeï¼ˆæ— æŽ§åˆ¶å°ï¼‰ï¼šä¼˜å…ˆ PATHï¼Œå…¶æ¬¡ DSH è¿è¡Œæ—¶ --------
+set "PYW="
+for /f "delims=" %%I in ('where pythonw 2^>nul') do if not defined PYW set "PYW=%%~fI"
+if not defined PYW for /f "delims=" %%I in ('where python 2^>nul') do if not defined PYW (
+  if exist "%%~dpIpythonw.exe" (set "PYW=%%~dpIpythonw.exe") else (set "PYW=%%~fI")
+)
+if not defined PYW for /d %%D in ("%USERPROFILE%\.dsh\dsh-runtimes\*") do if not defined PYW (
+  if exist "%%~fD\dependencies\python\pythonw.exe" (set "PYW=%%~fD\dependencies\python\pythonw.exe") else if exist "%%~fD\dependencies\python\python.exe" (set "PYW=%%~fD\dependencies\python\python.exe")
+)
 
-if not defined PY goto nopython
+if not defined PYW goto nopython
 if not exist "%PROJ%wayfinder\main.py" goto noproject
 
-rem --- ÒÑ¾­Æô¶¯£ºÖ»´ò¿ªä¯ÀÀÆ÷£¬²»ÖØ¸´¿ª·þÎñ -----------------------------
+rem --- å·²ç»å¯åŠ¨ï¼šåªæ‰“å¼€æµè§ˆå™¨ï¼Œä¸é‡å¤å¼€æœåŠ¡ ----------------------------
 netstat -ano | find "127.0.0.1:%PORT%" | find "LISTENING" >nul
 if not errorlevel 1 (
   start "" "http://127.0.0.1:%PORT%/"
   exit /b 0
 )
 
-rem --- Ã»ÅäÄ£ÐÍ key Ê±ÌáÊ¾Ò»´Î£¨²»Ó°ÏìÆô¶¯Óë¼ÆËãÆ÷£© ---------------------
-if not exist "%PROJ%.env" if not defined LLM_API_KEY if not defined DEEPSEEK_API_KEY (
-  echo.
-  echo   [ÌáÊ¾] »¹Ã»ÓÐÅäÖÃÄ£ÐÍ API key£ºÎÊ´ð»áÊ§°Ü£¬¼ÆËãÆ÷²»ÊÜÓ°Ïì¡£
-  echo          ÅäÖÃÃüÁî£º"%PY%" -m wayfinder setup-key
-)
-
+rem --- ä»¥æ— æŽ§åˆ¶å°çª—å£æ–¹å¼å¯åŠ¨ç³»ç»Ÿæ‰˜ç›˜æœåŠ¡å¹¶ç«‹å³å…³é—­å¯åŠ¨è„šæœ¬ ------------
 cd /d "%PROJ%"
-echo.
-echo   ÕýÔÚÆô¶¯ SCAU Wayfinder ...  ä¯ÀÀÆ÷»á×Ô¶¯´ò¿ª http://127.0.0.1:%PORT%/
-echo   Í£Ö¹£ºCtrl+C£¬»òÖ±½Ó¹Ø±Õ±¾´°¿Ú¡£
-echo.
-"%PY%" -m wayfinder web --port %PORT%
-echo.
-echo   ·þÎñÒÑÍË³ö¡£
-pause
+start "" "%PYW%" -m wayfinder web --tray --port %PORT%
 exit /b 0
 
 :nopython
 echo.
-echo   [´íÎó] ÕÒ²»µ½ Python¡£
-echo   Çë°²×° Python 3.10+ ²¢¼ÓÈë PATH£¬»ò°Ñ±¾ÎÄ¼þÀïµÄ PY ¸Ä³É python.exe µÄÂ·¾¶¡£
+echo   [é”™è¯¯] æ‰¾ä¸åˆ° Pythonã€‚
+echo   è¯·å®‰è£… Python 3.10+ å¹¶åŠ å…¥ PATHï¼Œæˆ–æŠŠæœ¬æ–‡ä»¶é‡Œçš„ PYW æ”¹æˆ pythonw.exe çš„è·¯å¾„ã€‚
 echo.
 pause
 exit /b 1
 
 :noproject
 echo.
-echo   [´íÎó] ÕÒ²»µ½ÏîÄ¿ÎÄ¼þ£º
+echo   [é”™è¯¯] æ‰¾ä¸åˆ°é¡¹ç›®æ–‡ä»¶ï¼š
 echo     %PROJ%wayfinder\main.py
-echo   Çë°Ñ±¾ÎÄ¼þ·ÅÔÚ²Ö¿â¸ùÄ¿Â¼£¨Óë wayfinder\ Í¬¼¶£©¡£
+echo   è¯·æŠŠæœ¬æ–‡ä»¶æ”¾åœ¨ä»“åº“æ ¹ç›®å½•ï¼ˆä¸Ž wayfinder\ åŒçº§ï¼‰ã€‚
 echo.
 pause
 exit /b 1

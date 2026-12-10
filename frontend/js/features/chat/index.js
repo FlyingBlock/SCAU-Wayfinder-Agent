@@ -2,6 +2,7 @@
 import { $, esc } from '../../shared/dom.js';
 import { getJSON } from '../../shared/api.js';
 import { emit, on } from '../../shared/events.js';
+import { icon } from '../../shared/icons.js';
 import { currentView } from '../../router.js';
 import {
   mdChat, SBOX, SOURCES, chatSourcesRender, chatSourcesToggle,
@@ -28,7 +29,7 @@ function chatPills(){
     p.push(`<span class="pill ${d.articles?'ok':''}">语料 ${d.articles} 篇 / ${d.sites} 栏目</span>`);
     p.push(`<span class="pill llm ${d.llm_configured?'ok':'err'}" style="cursor:pointer"
              title="点这里改 base URL / 模型名 / API key（${esc(d.llm_base_url||'')}）"
-             >LLM ${d.llm_configured?esc(d.llm_model):'未配置 ⚙️'}</span>`);
+             >LLM ${d.llm_configured?esc(d.llm_model):`未配置 ${icon('settings')}`}</span>`);
     p.push(`<span class="pill ${d.web_search==='none'?'warn':'ok'}">公网 ${d.web_search==='none'?'已关闭':esc(d.web_search)}</span>`);
     if(d.with_date) p.push(`<span class="pill">带日期 ${d.with_date}</span>`);
     if(d.last_crawl) p.push(`<span class="pill">最近抓取 ${esc(d.last_crawl)}</span>`);
@@ -40,7 +41,7 @@ function chatPills(){
     }
     const hint = $('#chat-hint');
     if(hint) hint.textContent = `库内 ${d.articles} 篇 · ${d.sites} 个栏目`
-      + (d.llm_configured ? '' : ' · 还没配模型，点左侧「⚙️ 设置 → 🧠 模型」');
+      + (d.llm_configured ? '' : ' · 还没配模型，点左侧「设置 → 模型」');
   }).catch(()=>{ const box=$('#pill-chat'); if(box) box.innerHTML='<span class="pill err">状态读取失败</span>'; });
 }
 
@@ -78,7 +79,7 @@ function chatAnswer(){
   const box = $('#msgs'); if(!box) return {};
   const el = document.createElement('div');
   el.className = 'msg-a';
-  el.innerHTML = '<div class="av">🌾</div><div class="ans">'
+  el.innerHTML = `<div class="av">${icon('brand')}</div><div class="ans">`
     + '<div class="wait"><span class="spin"></span> 正在检索校内语料与公网…</div>'
     + '<div class="body"></div><div class="cards-wrap"></div>'
     + '</div>';
@@ -98,7 +99,7 @@ function chatLog(a, text){
 function chatBusy(on){
   CHAT_STATE.busy = on;
   const go = $('#go'), find = $('#find');
-  if(go){ go.disabled = on; go.textContent = on ? '■' : '➤'; }
+  if(go){ go.disabled = on; go.innerHTML = icon(on ? 'stop' : 'send'); }
   if(find) find.disabled = on;
 }
 

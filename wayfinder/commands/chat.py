@@ -122,4 +122,5 @@ def cmd_web(args: argparse.Namespace) -> int:
     # Web 的装配在 app.py（组装根）；CLI 只负责把参数递过去。
     from ..app import run_web
 
-    return run_web(host=args.host, port=args.port, open_browser=not args.no_open)
+    tray = True if getattr(args, "tray", False) else (False if getattr(args, "no_tray", False) else None)
+    return run_web(host=args.host, port=args.port, open_browser=not args.no_open, tray=tray)

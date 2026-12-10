@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCAU Wayfinder · 学生发展信息助手</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/assets/css/shell.css">
 <link rel="stylesheet" href="/assets/css/calc.css">
 </head>
@@ -13,26 +14,26 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="side-top">
-      <button class="menu-btn" id="menu-btn" type="button" title="收起 / 展开侧边栏">☰</button>
-      <div class="brand">🌾 SCAU Wayfinder</div>
+      <button class="menu-btn" id="menu-btn" type="button" title="收起 / 展开侧边栏" data-icon="menu"></button>
+      <div class="brand"><span class="ic" data-icon="brand"></span><span>SCAU Wayfinder</span></div>
     </div>
     <nav class="side-nav" id="side-nav">
     <div class="nv-group">对话与计算</div>
-    <a href="#/chat" data-view="chat" data-sub=""><span class="ic">💬</span><span class="lb">主页对话</span></a>
-    <a href="#/calc/scores" data-view="calc" data-sub="scores"><span class="ic">📊</span><span class="lb">绩点计算器</span></a>
+    <a href="#/chat" data-view="chat" data-sub=""><span class="ic" data-icon="chat"></span><span class="lb">主页对话</span></a>
+    <a href="#/calc/scores" data-view="calc" data-sub="scores"><span class="ic" data-icon="calc"></span><span class="lb">绩点计算器</span></a>
     <div class="nv-group">绩点计算器</div>
-    <a href="#/calc/scores" class="sub" data-view="calc" data-sub="scores"><span class="ic">①</span><span class="lb">我的成绩</span></a>
-    <a href="#/calc/goals" class="sub" data-view="calc" data-sub="goals"><span class="ic">②</span><span class="lb">门槛对照</span></a>
-    <a href="#/calc/acts" class="sub" data-view="calc" data-sub="acts"><span class="ic">③</span><span class="lb">活动篮</span></a>
-    <a href="#/calc/rules" class="sub" data-view="calc" data-sub="rules"><span class="ic">④</span><span class="lb">计算口径</span></a>
+    <a href="#/calc/scores" class="sub" data-view="calc" data-sub="scores"><span class="ic" data-icon="scores"></span><span class="lb">我的成绩</span></a>
+    <a href="#/calc/goals" class="sub" data-view="calc" data-sub="goals"><span class="ic" data-icon="goals"></span><span class="lb">门槛对照</span></a>
+    <a href="#/calc/acts" class="sub" data-view="calc" data-sub="acts"><span class="ic" data-icon="basket"></span><span class="lb">活动篮</span></a>
+    <a href="#/calc/rules" class="sub" data-view="calc" data-sub="rules"><span class="ic" data-icon="rules"></span><span class="lb">计算口径</span></a>
     </nav>
     <div class="side-bot">
       <button type="button" class="side-btn" id="settings-btn"
               title="模型 / 附件与 OCR / 账号与登录">
-        <span class="ic">⚙️</span><span class="lb">设置</span></button>
+        <span class="ic" data-icon="settings"></span><span class="lb">设置</span></button>
       <a class="side-btn" id="side-docs" href="#/calc/rules"
-         title="计算器数据口径说明（④ 计算口径 里也有）">
-        <span class="ic">📐</span><span class="lb">数据口径说明</span></a>
+         title="计算器数据口径说明（计算口径里也有）">
+        <span class="ic" data-icon="docs"></span><span class="lb">数据口径说明</span></a>
     </div>
     <div class="side-foot">华南农业大学 · 本地运行</div>
   </aside>
@@ -50,10 +51,10 @@
               <div class="sub2">华南农大校内通知与公开信息检索 · 正文只标 [n] 引用 ·
                 找到的链接全在右侧「引用来源」栏 · 计算器在左侧栏</div>
               <div class="chat-sugs">
-                <button class="sug" type="button" data-q="生物专业可以参加什么竞赛？走什么发展路线？">🧭 生物专业竞赛与发展路线</button>
-                <button class="sug" type="button" data-q="生命科学学院保研条件和时间线是什么？">🎓 保研条件与时间线</button>
-                <button class="sug" type="button" data-q="生物化学实验技能大赛怎么报名？往年什么时候办？">🧪 生化大赛怎么报名</button>
-                <button class="sug" type="button" data-q="大创项目什么时候申报？需要什么条件？">💡 大创申报</button>
+                <button class="sug" type="button" data-q="生物专业可以参加什么竞赛？走什么发展路线？"><span class="ic" data-icon="compass"></span>生物专业竞赛与发展路线</button>
+                <button class="sug" type="button" data-q="生命科学学院保研条件和时间线是什么？"><span class="ic" data-icon="gradCap"></span>保研条件与时间线</button>
+                <button class="sug" type="button" data-q="生物化学实验技能大赛怎么报名？往年什么时候办？"><span class="ic" data-icon="flask"></span>生化大赛怎么报名</button>
+                <button class="sug" type="button" data-q="大创项目什么时候申报？需要什么条件？"><span class="ic" data-icon="bulb"></span>大创申报</button>
               </div>
             </div>
             <div class="msgs" id="msgs"></div>
@@ -63,7 +64,7 @@
           <div class="inner">
             <div class="cbox">
               <textarea id="q" rows="1" placeholder="给 SCAU Wayfinder 发送消息，例如：生物专业可以参加什么竞赛？"></textarea>
-              <button class="send" id="go" title="发送（Enter）">➤</button>
+              <button class="send" id="go" title="发送（Enter）" data-icon="send"></button>
             </div>
             <div class="crow">
               <button type="button" id="find">只检索不生成</button>
@@ -81,9 +82,9 @@
       <aside class="sources" id="sources">
         <div class="sources-head">
           <span class="rlb">引用来源</span>
-          <span class="t">🔗 引用来源 <span class="n" id="sources-count"></span></span>
+          <span class="t"><span data-icon="link"></span> 引用来源 <span class="n" id="sources-count"></span></span>
           <button type="button" class="src-toggle" id="sources-toggle"
-                  title="收起 / 展开「引用来源」栏">⟨</button>
+                  title="收起 / 展开「引用来源」栏" data-icon="chevronLeft"></button>
         </div>
         <div class="sources-body" id="sources-body">
           <div class="src-item ghost">还没有检索结果 —— 提一个问题，找到的资料链接会全部列在这里。</div>
@@ -95,12 +96,6 @@
 
 <section class="view" id="view-calc">
   <div class="vwrap">
-    <div class="tabs">
-      <button data-tab="profile" class="on">① 我的成绩</button>
-      <button data-tab="goals">② 门槛对照</button>
-      <button data-tab="acts">③ 活动篮</button>
-      <button data-tab="rules">④ 计算口径</button>
-    </div>
     <div class="pills" id="pill-calc"><span class="pill">加载中…</span></div>
     <div class="wrap">
       <div id="left">
@@ -161,7 +156,7 @@
         <h2>具体赛事名录 <span class="sub" id="comp-sub">加载中…</span></h2>
         <div class="note" id="comp-basis"></div>
         <div class="row" style="margin-top:10px;align-items:flex-start">
-          <button id="refresh-online" title="抓取学校官网名录页与竞赛通知栏目，和内置数据对账">🔄 刷新联网</button>
+          <button id="refresh-online" title="抓取学校官网名录页与竞赛通知栏目，和内置数据对账"><span data-icon="refresh"></span><span>刷新联网</span></button>
           <div id="refresh-status" class="sub" style="flex:1;min-width:220px;font-size:12.5px;color:var(--mut)"></div>
         </div>
         <div id="comp-online"></div>
@@ -208,7 +203,7 @@
     </div>
     <div class="card">
       <h2>活动篮 <span class="sub" id="basket-count">0 项</span></h2>
-      <div id="basket-list"><div class="note">还没有添加活动。到「③ 活动篮」里挑。</div></div>
+      <div id="basket-list"><div class="note">还没有添加活动。到「活动篮」里挑。</div></div>
       <div class="row" style="margin-top:10px">
         <button class="ghost mini" id="basket-clear">清空活动篮</button>
         <button class="ghost mini" id="export">导出 JSON</button>
@@ -221,17 +216,17 @@
   </div>
 </div>
 
-<!-- ===================== ⚙️ 设置：模型 + 附件/OCR ===================== -->
+<!-- ===================== 设置：模型 + 附件/OCR ===================== -->
 <div class="bd hide" id="set-bd">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="set-title">
     <div class="set-tabs">
-      <button type="button" class="on" data-tab="llm">🧠 模型</button>
-      <button type="button" data-tab="ocr">🖼 附件与 OCR</button>
-      <button type="button" data-tab="auth">🔐 账号与登录</button>
+      <button type="button" class="on" data-tab="llm"><span data-icon="cpu"></span>模型</button>
+      <button type="button" data-tab="ocr"><span data-icon="imageScan"></span>附件与 OCR</button>
+      <button type="button" data-tab="auth"><span data-icon="shieldLock"></span>账号与登录</button>
     </div>
 
     <section id="set-pane-llm">
-    <h2 id="set-title">🧠 模型设置</h2>
+    <h2 id="set-title"><span data-icon="cpu"></span>模型设置</h2>
     <div class="small">任何 <b>OpenAI 兼容</b>端点都能接：填 base URL、模型名、API key。
       保存后立即生效，同时写入仓库根的 <span class="mono">.env</span>（下次启动仍然有效）。</div>
 
@@ -267,7 +262,7 @@
     </section>
 
     <section id="set-pane-ocr" class="hide">
-    <h2>🖼 附件与 OCR</h2>
+    <h2><span data-icon="imageScan"></span>附件与 OCR</h2>
     <div class="small">通知的 <span class="mono">.pdf / .doc / .docx / .xls / .xlsx / .ppt / 压缩包</span>
       会被自动下载到项目内的 <span class="mono" id="ocr-dir">data/attachments/</span> 并抽出正文与表格，
       正文参与检索与回答。图片、扫描件里的文字需要 OCR —— 填百度智能云的
@@ -310,7 +305,7 @@
     </section>
 
     <section id="set-pane-auth" class="hide">
-    <h2>🔐 账号与登录</h2>
+    <h2><span data-icon="shieldLock"></span>账号与登录</h2>
     <div class="small">校内有一部分栏目在<b>统一身份认证</b>（CAS）后面。在这里填一次学号与密码，
       之后抓取撞到登录墙会<b>自动登录</b>；登录页有图形验证码时，脚本会把验证码图下载下来交给
       <b>OCR</b> 识别再填回去，认错就换一张重试。<br>
