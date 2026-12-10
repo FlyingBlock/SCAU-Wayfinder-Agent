@@ -31,6 +31,7 @@ def status(req: Request, svc: Services) -> Response:
         "attachments": stats.get("attachments", 0),
         "attachments_with_text": stats.get("attachments_with_text", 0),
         "ocr_configured": svc.settings.ocr.configured,
+        "official_channels": len(svc.official_channels(limit=200)),
     })
 
 
@@ -47,6 +48,7 @@ def search(req: Request, svc: Services) -> Response:
                          since=req.query.get("since") or None) if query else []
     finally:
         st.close()
+    channels = svc.official_channels(query, limit=8) if (query and not hits) else []
     return json_response({
         "total": total,
         "hits": [
@@ -55,6 +57,7 @@ def search(req: Request, svc: Services) -> Response:
              "site_name": h.site_name, "topic": h.topic, "score": round(h.score, 3)}
             for h in hits
         ],
+        "channels": channels,
     })
 
 

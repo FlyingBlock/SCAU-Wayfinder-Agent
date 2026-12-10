@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "全网权威官网与专题站点白名单（含华农校内、iGEM 官网、iGEM-SCAU 战队历年 Wiki、国家级竞赛官网、教育部/省教育厅及学术权威域名），用于 Agent 定向权威搜索与资料权威性评分。"
+  },
+  "sources": [
+    {
+      "id": "igem-official",
+      "name": "iGEM 国际基因工程机器大赛官网",
+      "domains": ["igem.org", "competition.igem.org", "teams.igem.org", "registry.igem.org", "jamboree.igem.org"],
+      "urls": [
+        "https://igem.org/",
+        "https://competition.igem.org/",
+        "https://teams.igem.org/"
+      ],
+      "tier": "S",
+      "score": 96,
+      "category": "competition",
+      "keywords": ["igem", "国际基因工程机器大赛", "合成生物学", "jamboree", "parts", "biobrick"],
+      "can_find": "iGEM 官方赛制规则、奖牌评审标准（金/银/铜牌）、赛道设置、时间表、全球战队列表与标准生物元件库。"
+    },
+    {
+      "id": "igem-scau",
+      "name": "iGEM SCAU-China 华农战队历年官网（Wiki）",
+      "domains": ["igem.wiki"],
+      "url_patterns": ["scau-china", "scau_china", "scau"],
+      "urls": [
+        "https://2025.igem.wiki/scau-china/",
+        "https://2024.igem.wiki/scau-china/",
+        "https://2023.igem.wiki/scau-china/",
+        "https://2026.igem.wiki/scau-china/"
+      ],
+      "tier": "S",
+      "score": 94,
+      "category": "competition",
+      "keywords": ["igem", "scau-china", "scau", "华农igem", "igem战队", "华南农业大学igem", "蚁后刺客", "合成生物学"],
+      "can_find": "华南农业大学 SCAU-China 战队历年参赛项目官网：项目背景、湿实验/干实验建模、人类实践（HP）、团队成员构成与获奖成果。"
+    },
+    {
+      "id": "culsc-official",
+      "name": "全国大学生生命科学竞赛（CULSC）官网",
+      "domains": ["culsc.cn"],
+      "urls": ["https://culsc.cn/"],
+      "tier": "S",
+      "score": 96,
+      "category": "competition",
+      "keywords": ["生命科学竞赛", "culsc", "科学探究类", "创新创业类", "生科竞赛"],
+      "can_find": "全国大学生生命科学竞赛官方章程、科学探究类与创新创业类报名时间、评审细则、省赛/国赛获奖名单。"
+    },
+    {
+      "id": "ncss-innovation",
+      "name": "中国国际大学生创新大赛（原互联网+）官网",
+      "domains": ["cy.ncss.cn", "ncss.cn"],
+      "urls": ["https://cy.ncss.cn/"],
+      "tier": "S",
+      "score": 96,
+      "category": "competition",
+      "keywords": ["中国国际大学生创新大赛", "互联网+", "国创大赛", "高教主赛道", "红旅"],
+      "can_find": "教育部主办的中国国际大学生创新大赛官方通知、赛道规则、评审标准与报名入口。"
+    },
+    {
+      "id": "tiaozhanbei-official",
+      "name": "“挑战杯”全国大学生课外学术科技作品/创业计划竞赛官网",
+      "domains": ["tiaozhanbei.net"],
+      "urls": ["https://www.tiaozhanbei.net/"],
+      "tier": "S",
+      "score": 95,
+      "category": "competition",
+      "keywords": ["挑战杯", "大挑", "小挑", "课外学术科技作品", "创业计划竞赛"],
+      "can_find": "团中央“挑战杯”官方章程、评审规则、赛事周期与历届获奖作品信息。"
+    },
+    {
+      "id": "synbio-challenges",
+      "name": "中国大学生合成生物学创新赛（Synbio Challenges）官网",
+      "domains": ["synbiochallenges.com", "synbio-challenges.org", "synbio-challenges.com"],
+      "urls": ["https://www.synbiochallenges.com/"],
+      "tier": "S",
+      "score": 93,
+      "category": "competition",
+      "keywords": ["合成生物学创新赛", "synbio", "合成生物学竞赛", "细菌博弈", "蛋白设计"],
+      "can_find": "中国大学生合成生物学创新赛官方赛制、常规/特色赛道说明、时间安排与报名方式。"
+    },
+    {
+      "id": "career-planning-official",
+      "name": "全国大学生职业规划大赛官网（学信网/教育部）",
+      "domains": ["zgs.chsi.com.cn", "chsi.com.cn"],
+      "urls": ["https://zgs.chsi.com.cn/"],
+      "tier": "S",
+      "score": 96,
+      "category": "competition",
+      "keywords": ["职业规划大赛", "职规赛", "成长赛道", "就业赛道", "学信网"],
+      "can_find": "教育部全国大学生职业规划大赛官方赛程、成长/就业赛道评审标准与报名平台。"
+    },
+    {
+      "id": "cumcm-official",
+      "name": "全国大学生数学建模竞赛官网",
+      "domains": ["mcm.edu.cn", "comap.com"],
+      "urls": ["https://www.mcm.edu.cn/"],
+      "tier": "S",
+      "score": 95,
+      "category": "competition",
+      "keywords": ["数学建模", "国赛", "美赛", "cumcm", "mcm", "icm"],
+      "can_find": "全国大学生数学建模竞赛（高教社杯）及美国大学生数学建模竞赛官方赛题、时间与规则。"
+    },
+    {
+      "id": "unipus-fltrp",
+      "name": "“外研社·国才杯”理解当代中国全国大学生外语能力大赛官网",
+      "domains": ["uchallenge.unipus.cn"],
+      "urls": ["https://uchallenge.unipus.cn/"],
+      "tier": "S",
+      "score": 93,
+      "category": "competition",
+      "keywords": ["外研社", "国才杯", "外语能力大赛", "英语演讲", "笔译", "口译"],
+      "can_find": "外研社·国才杯各分赛项（综合能力/演讲/笔译/口译/短视频）章程与赛程。"
+    },
+    {
+      "id": "neccs-official",
+      "name": "全国大学生英语竞赛（NECCS）官网",
+      "domains": ["chinaneccs.cn"],
+      "urls": ["http://www.chinaneccs.cn/"],
+      "tier": "S",
+      "score": 92,
+      "category": "competition",
+      "keywords": ["neccs", "大英赛", "全国大学生英语竞赛"],
+      "can_find": "全国大学生英语竞赛官方通知、A/B/C/D 类别划分与初赛/决赛时间。"
+    },
+    {
+      "id": "bme-official",
+      "name": "全国大学生生物医学工程创新设计竞赛官网",
+      "domains": ["bmedesign.cn"],
+      "urls": ["https://bmedesign.cn/"],
+      "tier": "S",
+      "score": 92,
+      "category": "competition",
+      "keywords": ["生物医学工程", "生医工", "创新设计竞赛"],
+      "can_find": "中国生物医学工程学会主办的全国大学生生物医学工程创新设计竞赛章程与赛程。"
+    },
+    {
+      "id": "gov-education",
+      "name": "教育部 / 广东省教育厅 / 研招网官方渠道",
+      "domains": ["moe.gov.cn", "edu.gd.gov.cn", "yz.chsi.com.cn", "gdcyl.org"],
+      "urls": ["https://www.moe.gov.cn/", "https://edu.gd.gov.cn/", "https://yz.chsi.com.cn/"],
+      "tier": "S",
+      "score": 96,
+      "category": "policy",
+      "keywords": ["教育部", "教育厅", "推免", "考研", "研招网", "攀登计划", "政策"],
+      "can_find": "国家与广东省教育政策、考研统考与推免服务系统官方政策、攀登计划通知。"
+    }
+  ],
+  "domain_rules": {
+    "tier_s_suffixes": [".scau.edu.cn", ".gov.cn"],
+    "tier_s_exact": [
+      "scau.edu.cn", "igem.org", "culsc.cn", "cy.ncss.cn", "zgs.chsi.com.cn",
+      "chsi.com.cn", "tiaozhanbei.net", "mcm.edu.cn", "nature.com", "science.org",
+      "cell.com", "pubmed.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov"
+    ],
+    "tier_a_suffixes": [".edu.cn", ".ac.cn", ".edu"],
+    "tier_a_exact": [
+      "igem.wiki", "unipus.cn", "lanqiao.cn", "comap.com", "synbiochallenges.com",
+      "chinaneccs.cn", "bmedesign.cn", "gdcyl.org", "eol.cn", "news.cn",
+      "people.com.cn", "gmw.cn", "xinhuanet.com", "sciencenet.cn"
+    ],
+    "tier_b_domains": [
+      "mp.weixin.qq.com", "github.com", "zhihu.com", "csdn.net", "bilibili.com",
+      "baike.baidu.com", "sohu.com", "163.com", "qq.com", "sina.com.cn"
+    ],
+    "low_trust_keywords": [
+      "代写", "保过", "包过", "买奖", "代做", "论文润色广告", "点击领资料", "加微信领"
+    ]
+  }
+}

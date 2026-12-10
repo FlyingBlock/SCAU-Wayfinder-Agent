@@ -703,6 +703,32 @@ class Store:
             total = self.conn.execute("SELECT COUNT(*) c FROM attachment").fetchone()["c"]
         return {"total": total, "by_kind": [dict(r) for r in rows]}
 
+    def recent_articles(self, *, limit: int = 15, college: str = "",
+                        topic: str = "") -> list[dict]:
+        """按发布时间倒序列出最新校内通知（支持按学院/主题过滤）。"""
+        conds = ["title IS NOT NULL", "title <> ''"]
+        params: list = []
+        if college:
+            conds.append("(college LIKE ? OR site_host LIKE ?)")
+            like = f"%{college.strip()}%"
+            params.extend([like, like])
+        if topic:
+            conds.append("topic = ?")
+            params.append(topic.strip())
+        params.append(max(1, min(int(limit or 15), 50)))
+        sql = f"""
+            SELECT a.id, a.title, a.url, a.pub_date, a.college, a.topic,
+                   COALESCE(s.name, '') AS site_name, a.char_count
+            FROM article a
+            LEFT JOIN site s ON s.id = a.site_id
+            WHERE {' AND '.join(conds)}
+            ORDER BY COALESCE(NULLIF(a.pub_date,''), '0000-00-00') DESC, a.id DESC
+            LIMIT ?
+        """
+        with self._lock:
+            rows = self.conn.execute(sql, params).fetchall()
+        return [dict(r) for r in rows]
+
     def close(self) -> None:
         with self._lock:
             self.conn.close()

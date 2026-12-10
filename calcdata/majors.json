@@ -1,23 +1,18 @@
 {
   "_comment": [
-    "专业培养方案数据。",
-    "！重要！ 课程清单来源于学科通行课程体系与 SCAU 生命科学学院公开课表，",
-    "学分/学期为**规划用近似值**，confidence 标为 provisional_adjustable 的条目",
-    "请务必用你自己的培养方案（教务系统『培养方案查询』）替换后再依赖它做决策。",
-    "替换方法：改本文件即可，代码不用动。",
-    "",
-    "confidence 取值：",
-    "  verified             = 已对照官方培养方案原文",
-    "  provisional          = 有公开依据但未逐条核验",
-    "  provisional_adjustable = 规划用近似值，请自行替换"
+    "华南农业大学生命科学学院本科专业培养方案数据（2024年版，2026-03-03 官网发布）。",
+    "覆盖生命科学学院全部 3 个本科专业：生物技术（160学分）、生物科学（155学分）、生物科学（国家生物学理科基地班，155学分）。",
+    "所有课程代码、学分、开课学期均直接对照官方 PDF《生命科学学院本科人才培养方案（2024年版）》进程表Ⅰ—Ⅳ核验。",
+    "原文页面：https://life.scau.edu.cn/2026/0303/c10107a428525/page.htm",
+    "如需本地个性化微调而不影响 git，可复制到 data/calc/majors.json 覆盖。"
   ],
   "meta": {
-    "updated": "2026",
+    "updated": "2026-12",
     "colleges": [
       "生命科学学院"
     ],
-    "note": "目前只适配生物技术、生物科学两个专业。要加专业，往 majors 数组里追加一项即可。",
-    "disclaimer": "课程学分与开课学期用于规划估算，不是学籍依据。请以教务系统里的本人培养方案为准。"
+    "note": "已完整适配生命科学学院全部 3 个专业（生物技术、生物科学、生物科学（国家生物学理科基地班）），均对照 2024 版官方培养方案核验。",
+    "disclaimer": "拓展选修列出完整可选课程池，只需录入你实际修读的课程成绩即可；请以教务系统本人年级培养方案为准。"
   },
   "majors": [
     {
@@ -27,50 +22,50 @@
       "degree": "理学学士",
       "years": 4,
       "total_credits": 160.0,
-      "_total_credits_note": "= 下方 courses 学分合计。若你按本人培养方案替换了课程列表，请同步改这个数。",
-      "source": "《生物技术专业人才培养方案》（生命科学学院）https://life.scau.edu.cn/_upload/article/files/b8/21/3356232e435d9a8748ee9b034672/962c3284-71b7-4ac5-8a6f-2fa23a95a1e5.pdf",
-      "confidence": "provisional_adjustable",
+      "source": "《生命科学学院本科人才培养方案（2024年版）·生物技术》（2026-03-03 发布）https://life.scau.edu.cn/2026/0303/c10107a428525/page.htm ｜ PDF：https://life.scau.edu.cn/_upload/article/files/fb/20/17ebd84641568946f977c44c8d79/13932e3e-cf4b-4e44-bb47-4d9e090c24fb.pdf",
+      "confidence": "verified",
       "credit_groups": [
         {
           "id": "general_required",
           "name": "通识必修",
-          "credits": 34.5,
+          "credits": 36,
           "counts_toward_ranking": true,
-          "note": "思政、外语、体育、计算机、军事理论等"
+          "note": "思政、国家安全、心理、大学英语、体育、就业与创新创业基础"
         },
         {
           "id": "general_elective",
           "name": "通识选修",
-          "credits": 8,
+          "credits": 15,
           "counts_toward_ranking": false,
-          "note": "通识选修。官方原文：『已选的通识教育选修课程均参与学期末学分绩点的计算』（《华南农业大学本科通识教育选修课程管理规定》华南农办〔2023〕1号 第十六条），所以计入平均学分绩点；但多数学院的推免学业成绩排名口径不含它。"
+          "note": "四史、美育、语言选修、数据库应用、全校公选等；按华南农办〔2023〕1号第十六条计入学期末学分绩点，但多数学院推免排名口径不含通识选修"
         },
         {
-          "id": "basic",
-          "name": "学科基础",
-          "credits": 39.5,
+          "id": "major_required",
+          "name": "专业必修",
+          "credits": 47,
           "counts_toward_ranking": true,
-          "note": "数学、物理、化学、生物学的共同基础"
-        },
-        {
-          "id": "core",
-          "name": "专业核心",
-          "credits": 44.5,
-          "counts_toward_ranking": true,
-          "note": "生物化学、分子生物学、细胞生物学、遗传学、微生物学等"
+          "note": "专业导学、专业基础与专业核心必修课"
         },
         {
           "id": "elective",
-          "name": "专业选修",
-          "credits": 28,
-          "counts_toward_ranking": true
+          "name": "拓展选修",
+          "credits": 21,
+          "counts_toward_ranking": true,
+          "note": "学科前沿、方向模块与跨学科选修课池（只需修满规定选修学分）"
+        },
+        {
+          "id": "lab",
+          "name": "实验教学",
+          "credits": 18,
+          "counts_toward_ranking": true,
+          "note": "独立设课的专业技能实验"
         },
         {
           "id": "practice",
-          "name": "实践环节（实验教学 + 其它实践）",
-          "credits": 25,
+          "name": "其它实践",
+          "credits": 23,
           "counts_toward_ranking": false,
-          "note": "实验、实习、毕业论文（设计）。毕业论文通常是取得学位的必要条件。；官方教学计划把实践拆成「实验教学」与「其它实践」两类，这里合并成一行方便看"
+          "note": "军训、耕读教育、劳动教育、课程实习、科研创新训练、毕业实习与毕业论文"
         }
       ],
       "requirements": [
@@ -78,23 +73,30 @@
           "label": "毕业总学分",
           "op": ">=",
           "value": 160.0,
-          "note": "取自官方培养方案（已核验 PDF）"
+          "note": "2024版培养方案毕业要求（必修83 + 选修36 + 实践41）"
+        },
+        {
+          "label": "必修课程学分",
+          "op": ">=",
+          "value": 83.0,
+          "note": "通识必修 36 + 专业必修 47"
+        },
+        {
+          "label": "选修课程学分",
+          "op": ">=",
+          "value": 36.0,
+          "note": "通识选修 15 + 拓展选修 21"
         },
         {
           "label": "实践环节学分",
           "op": ">=",
-          "value": 25,
-          "note": "实验、实习、毕业论文合计"
-        },
-        {
-          "label": "通识选修学分",
-          "op": ">=",
-          "value": 8
+          "value": 41.0,
+          "note": "实验教学 18 + 其它实践 23"
         }
       ],
       "courses": [
         {
-          "code": "G1001",
+          "code": "610004",
           "name": "思想道德与法治",
           "credits": 3,
           "group": "general_required",
@@ -103,62 +105,26 @@
           "counts_toward_gpa": true
         },
         {
-          "code": "G1002",
+          "code": "600796",
           "name": "中国近现代史纲要",
           "credits": 3,
           "group": "general_required",
-          "term": 2,
+          "term": 1,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "G1003",
-          "name": "马克思主义基本原理",
-          "credits": 3,
-          "group": "general_required",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1004",
-          "name": "毛泽东思想和中国特色社会主义理论体系概论",
-          "credits": 3,
-          "group": "general_required",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1005",
+          "code": "602851",
           "name": "习近平新时代中国特色社会主义思想概论",
           "credits": 3,
           "group": "general_required",
-          "term": 4,
+          "term": 2,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "G1006",
-          "name": "形势与政策",
-          "credits": 2,
-          "group": "general_required",
-          "term": 5,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1101",
-          "name": "大学英语（一）",
-          "credits": 3,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1102",
-          "name": "大学英语（二）",
+          "code": "602489",
+          "name": "国家安全教育与军事理论",
           "credits": 3,
           "group": "general_required",
           "term": 2,
@@ -166,8 +132,8 @@
           "counts_toward_gpa": true
         },
         {
-          "code": "G1103",
-          "name": "大学英语（三）",
+          "code": "602852",
+          "name": "毛泽东思想和中国特色社会主义理论体系概论",
           "credits": 3,
           "group": "general_required",
           "term": 3,
@@ -175,559 +141,883 @@
           "counts_toward_gpa": true
         },
         {
-          "code": "G1104",
-          "name": "大学英语（四）",
-          "credits": 2,
-          "group": "general_required",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1201",
-          "name": "体育（一）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1202",
-          "name": "体育（二）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1203",
-          "name": "体育（三）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1204",
-          "name": "体育（四）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1301",
-          "name": "军事理论",
-          "credits": 2,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1302",
-          "name": "军事技能训练",
-          "credits": 1,
-          "group": "general_required",
-          "term": 1,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1401",
-          "name": "大学生计算机基础",
-          "credits": 2,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1402",
-          "name": "Python 程序设计",
+          "code": "610001",
+          "name": "马克思主义基本原理",
           "credits": 3,
           "group": "general_required",
-          "term": 2,
+          "term": 4,
           "kind": "必修",
-          "note": "生物信息方向的基础课，建议考高分",
           "counts_toward_gpa": true
         },
         {
-          "code": "G1501",
-          "name": "大学生心理健康教育",
-          "credits": 2,
+          "code": "610005",
+          "name": "形势与政策Ⅰ",
+          "credits": 0.5,
           "group": "general_required",
-          "term": 2,
+          "term": 1,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "第1、2学期修读"
         },
         {
-          "code": "G1502",
-          "name": "职业发展与就业指导",
-          "credits": 1,
-          "group": "general_required",
-          "term": 6,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1503",
-          "name": "创新创业基础",
-          "credits": 2,
+          "code": "610006",
+          "name": "形势与政策Ⅱ",
+          "credits": 0.5,
           "group": "general_required",
           "term": 3,
           "kind": "必修",
           "counts_toward_gpa": true,
-          "note": "部分学校把这门课折成创新创业学分"
+          "note": "第3、4学期修读"
         },
         {
-          "code": "B2001",
-          "name": "高等数学（一）",
-          "credits": 5,
-          "group": "basic",
-          "term": 1,
+          "code": "610007",
+          "name": "形势与政策Ⅲ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 5,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "第5、6学期修读"
         },
         {
-          "code": "B2002",
-          "name": "高等数学（二）",
-          "credits": 4,
-          "group": "basic",
-          "term": 2,
+          "code": "610008",
+          "name": "形势与政策Ⅳ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 7,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "第7、8学期修读"
         },
         {
-          "code": "B2003",
-          "name": "线性代数",
-          "credits": 2.5,
-          "group": "basic",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2004",
-          "name": "概率论与数理统计",
-          "credits": 3,
-          "group": "basic",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2005",
-          "name": "大学物理",
-          "credits": 4,
-          "group": "basic",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2006",
-          "name": "大学物理实验",
-          "credits": 1,
-          "group": "basic",
-          "term": 2,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2101",
-          "name": "无机及分析化学",
-          "credits": 4,
-          "group": "basic",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2102",
-          "name": "无机及分析化学实验",
-          "credits": 1.5,
-          "group": "basic",
-          "term": 1,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2103",
-          "name": "有机化学",
-          "credits": 4,
-          "group": "basic",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2104",
-          "name": "有机化学实验",
-          "credits": 1.5,
-          "group": "basic",
-          "term": 2,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2105",
-          "name": "物理化学",
-          "credits": 3,
-          "group": "basic",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2201",
-          "name": "普通生物学",
-          "credits": 3,
-          "group": "basic",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2202",
-          "name": "生物统计学",
-          "credits": 3,
-          "group": "basic",
-          "term": 4,
-          "kind": "必修",
-          "note": "做科研、读论文的基础，很多学院把它算进专业核心",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3001",
-          "name": "生物化学（一）",
-          "credits": 3,
-          "group": "core",
-          "term": 3,
-          "kind": "必修",
-          "note": "生物类专业的核心课，考研初试常考，学分高影响绩点大",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3002",
-          "name": "生物化学（二）",
-          "credits": 3,
-          "group": "core",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3003",
-          "name": "生物化学实验",
+          "code": "602642",
+          "name": "大学生心理健康教育",
           "credits": 2,
-          "group": "core",
-          "term": 4,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3004",
-          "name": "分子生物学",
-          "credits": 3,
-          "group": "core",
-          "term": 5,
-          "kind": "必修",
-          "note": "考研初试常见科目",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3005",
-          "name": "分子生物学实验",
-          "credits": 1.5,
-          "group": "core",
-          "term": 5,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3006",
-          "name": "细胞生物学",
-          "credits": 3,
-          "group": "core",
-          "term": 4,
+          "group": "general_required",
+          "term": 1,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3007",
-          "name": "细胞生物学实验",
-          "credits": 1.5,
-          "group": "core",
-          "term": 4,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3008",
-          "name": "遗传学",
-          "credits": 3,
-          "group": "core",
-          "term": 5,
+          "code": "610013",
+          "name": "大学英语Ⅰ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 1,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3009",
-          "name": "遗传学实验",
-          "credits": 1.5,
-          "group": "core",
-          "term": 5,
-          "kind": "实践",
+          "code": "610014",
+          "name": "大学英语Ⅱ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3010",
+          "code": "610015",
+          "name": "大学英语Ⅲ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610016",
+          "name": "大学英语Ⅳ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610021",
+          "name": "体育Ⅰ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "610022",
+          "name": "体育Ⅱ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "610023",
+          "name": "体育Ⅲ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "610024",
+          "name": "体育Ⅳ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "600804",
+          "name": "大学生职业生涯发展与就业力提升",
+          "credits": 1,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600805",
+          "name": "大学生创新创业基础",
+          "credits": 1,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602495",
+          "name": "四史系列课程",
+          "credits": 1,
+          "group": "general_elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "GE_ART",
+          "name": "美育课程（全校选修）",
+          "credits": 2,
+          "group": "general_elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "非艺术类专业必选 2 学分"
+        },
+        {
+          "code": "603069",
+          "name": "语言类课程选修课（英语/汉语/日语等）",
+          "credits": 2,
+          "group": "general_elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603066",
+          "name": "数据库应用（公共课）",
+          "credits": 4,
+          "group": "general_elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "GE_UNI",
+          "name": "全校性公选课（含A系列选修课程）",
+          "credits": 6,
+          "group": "general_elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "选修 6 学分，其中可选修规定平台慕课 2 学分"
+        },
+        {
+          "code": "613314",
+          "name": "生命科学导论",
+          "credits": 1,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610038",
+          "name": "大学数学Ⅰ",
+          "credits": 4,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610062",
+          "name": "无机及分析化学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610102",
+          "name": "动物学",
+          "credits": 2,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610039",
+          "name": "大学数学Ⅱ",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610044",
+          "name": "大学物理B",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610066",
+          "name": "有机化学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610075",
+          "name": "植物学",
+          "credits": 2,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610583",
+          "name": "生物化学",
+          "credits": 4,
+          "group": "major_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610133",
           "name": "微生物学",
           "credits": 3,
-          "group": "core",
+          "group": "major_required",
           "term": 4,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3011",
-          "name": "微生物学实验",
-          "credits": 1.5,
-          "group": "core",
+          "code": "610684",
+          "name": "细胞生物学",
+          "credits": 3,
+          "group": "major_required",
           "term": 4,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3012",
-          "name": "植物学",
-          "credits": 3,
-          "group": "core",
-          "term": 3,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3013",
-          "name": "动物学",
+          "code": "610368",
+          "name": "分子生物学",
           "credits": 3,
-          "group": "core",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3014",
-          "name": "植物学与动物学实验",
-          "credits": 2,
-          "group": "core",
-          "term": 3,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3015",
-          "name": "基因工程",
-          "credits": 3,
-          "group": "core",
+          "group": "major_required",
           "term": 5,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3016",
-          "name": "基因工程实验",
-          "credits": 2,
-          "group": "core",
+          "code": "614358",
+          "name": "遗传学",
+          "credits": 3,
+          "group": "major_required",
           "term": 5,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3017",
-          "name": "蛋白质与酶工程",
-          "credits": 3,
-          "group": "core",
-          "term": 6,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3018",
-          "name": "细胞工程",
-          "credits": 3,
-          "group": "core",
-          "term": 6,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3019",
+          "code": "610126",
           "name": "发酵工程",
-          "credits": 3,
-          "group": "core",
+          "credits": 2,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611458",
+          "name": "蛋白质与酶工程",
+          "credits": 2,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613371",
+          "name": "生物工程下游技术",
+          "credits": 2,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610461",
+          "name": "基因工程",
+          "credits": 2,
+          "group": "major_required",
           "term": 6,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4001",
-          "name": "生物信息学",
+          "code": "610763",
+          "name": "植物细胞工程",
+          "credits": 2,
+          "group": "major_required",
+          "term": 6,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "BIO_FRONT",
+          "name": "生命科学前沿",
+          "credits": 1,
+          "group": "elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "学科前沿选修 1-2 学分"
+        },
+        {
+          "code": "604024",
+          "name": "生物学术英语与论文写作",
+          "credits": 2,
+          "group": "elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613501",
+          "name": "实验室安全",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603114",
+          "name": "生物安全学导论",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612773",
+          "name": "免疫学基础",
           "credits": 3,
           "group": "elective",
-          "term": 5,
-          "kind": "限选",
+          "term": 4,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4002",
-          "name": "基因组学",
-          "credits": 2.5,
-          "group": "elective",
-          "term": 6,
-          "kind": "限选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4003",
-          "name": "蛋白质组学",
-          "credits": 2,
-          "group": "elective",
-          "term": 6,
-          "kind": "任选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4004",
-          "name": "生物技术制药",
-          "credits": 2.5,
-          "group": "elective",
-          "term": 6,
-          "kind": "任选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4005",
-          "name": "免疫学",
-          "credits": 2.5,
-          "group": "elective",
-          "term": 5,
-          "kind": "限选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4006",
-          "name": "发育生物学",
-          "credits": 2.5,
-          "group": "elective",
-          "term": 6,
-          "kind": "限选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4007",
-          "name": "进化生物学",
-          "credits": 2,
-          "group": "elective",
-          "term": 7,
-          "kind": "任选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4008",
-          "name": "生态学",
-          "credits": 2.5,
-          "group": "elective",
-          "term": 5,
-          "kind": "限选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4009",
-          "name": "现代生物技术专题",
-          "credits": 2,
-          "group": "elective",
-          "term": 7,
-          "kind": "任选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4010",
-          "name": "生物安全与伦理",
+          "code": "612472",
+          "name": "结构植物学",
           "credits": 1.5,
           "group": "elective",
-          "term": 7,
-          "kind": "任选",
+          "term": 4,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4011",
-          "name": "文献检索与科技论文写作",
+          "code": "614660",
+          "name": "植物制片与形态解剖技术",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614639",
+          "name": "植物逆境生理",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614627",
+          "name": "植物发育生理",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614644",
+          "name": "植物信号转导",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613389",
+          "name": "生物信息学",
           "credits": 2,
           "group": "elective",
-          "term": 6,
-          "kind": "限选",
+          "term": 5,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4012",
-          "name": "专业英语",
+          "code": "622069",
+          "name": "表观遗传学",
           "credits": 2,
           "group": "elective",
-          "term": 6,
-          "kind": "限选",
+          "term": 5,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "P5001",
-          "name": "生物技术综合实验",
+          "code": "604178",
+          "name": "分子进化",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614107",
+          "name": "现代生物学实验介绍",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612081",
+          "name": "核素应用技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614446",
+          "name": "应用微生物",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611181",
+          "name": "病原微生物",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610140",
+          "name": "微生物生理学",
+          "credits": 3.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615239",
+          "name": "植物生理学",
           "credits": 3,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610753",
+          "name": "植物生理研究技术",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "604189",
+          "name": "药用植物资源与利用",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600790",
+          "name": "植物分类学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613550",
+          "name": "试验统计学实验",
+          "credits": 0.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603112",
+          "name": "细胞的语言-细胞通讯导论",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613362",
+          "name": "生物材料学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615479",
+          "name": "基因组学",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615365",
+          "name": "可视生物学（双语）",
+          "credits": 2.5,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614816",
+          "name": "资源植物学",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613339",
+          "name": "生态学（双语）",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613346",
+          "name": "生态学实习",
+          "credits": 1,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610147",
+          "name": "食品营养学",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612902",
+          "name": "农业经济学",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610067",
+          "name": "基础化学实验Ⅰ",
+          "credits": 1,
+          "group": "lab",
+          "term": 1,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610103",
+          "name": "动物学实验",
+          "credits": 0.5,
+          "group": "lab",
+          "term": 1,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610040",
+          "name": "数学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610045",
+          "name": "大学物理实验B",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610068",
+          "name": "基础化学实验Ⅱ",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610076",
+          "name": "植物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610586",
+          "name": "生物化学实验",
+          "credits": 1.5,
+          "group": "lab",
+          "term": 3,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610135",
+          "name": "微生物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 4,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610685",
+          "name": "细胞生物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 4,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614363",
+          "name": "遗传学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610365",
+          "name": "发酵工程实验技术",
+          "credits": 1,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613373",
+          "name": "生物工程下游技术实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600915",
+          "name": "蛋白质与酶工程实验技术",
+          "credits": 2,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610768",
+          "name": "植物细胞工程实验技术",
+          "credits": 2,
+          "group": "lab",
+          "term": 6,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610464",
+          "name": "基因工程实验技术",
+          "credits": 2,
+          "group": "lab",
+          "term": 6,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600799",
+          "name": "军事训练",
+          "credits": 2,
+          "group": "practice",
+          "term": 1,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "610101",
+          "name": "动物学课程实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 1,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614648",
+          "name": "植物学实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 2,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602315",
+          "name": "劳动教育Ⅰ",
+          "credits": 1,
+          "group": "practice",
+          "term": 3,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "614272",
+          "name": "研究创新性实验",
+          "credits": 2,
+          "group": "practice",
+          "term": 4,
+          "kind": "实践",
+          "counts_toward_gpa": true,
+          "note": "第3—6学期修读"
+        },
+        {
+          "code": "612878",
+          "name": "农事技能通识训练（耕读教育B）",
+          "credits": 1,
+          "group": "practice",
+          "term": 5,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603067",
+          "name": "科研与创新创业训练",
+          "credits": 2,
           "group": "practice",
           "term": 6,
           "kind": "实践",
           "counts_toward_gpa": true
         },
         {
-          "code": "P5002",
-          "name": "专业实习",
+          "code": "602316",
+          "name": "劳动教育Ⅱ",
+          "credits": 1,
+          "group": "practice",
+          "term": 7,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "617021",
+          "name": "毕业实习(理学)",
           "credits": 4,
           "group": "practice",
-          "term": 7,
+          "term": 8,
           "kind": "实践",
           "counts_toward_gpa": true
         },
         {
-          "code": "P5003",
-          "name": "科研训练",
-          "credits": 3,
-          "group": "practice",
-          "term": 7,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "P5004",
-          "name": "毕业论文（设计）",
-          "credits": 10,
+          "code": "617002",
+          "name": "毕业论文(理学)",
+          "credits": 8,
           "group": "practice",
           "term": 8,
           "kind": "实践",
           "counts_toward_gpa": true,
-          "note": "通常以五级制或通过/不通过记分，不计入平均学分绩点"
+          "note": "第5—8学期修读"
         }
-      ],
-      "credits_official": 160.0,
-      "group_credits_official": {
-        "必修": 83.0,
-        "选修": 36.0,
-        "实践": 41.0
-      },
-      "total_credits_note": "官方培养方案的毕业总学分。本文件的 courses 列表是按公开课程信息整理的规划表，具体到某一门课的学分请以教务系统里本人的培养方案为准。"
+      ]
     },
     {
       "id": "bioscience",
@@ -736,48 +1026,50 @@
       "degree": "理学学士",
       "years": 4,
       "total_credits": 155.0,
-      "_total_credits_note": "= 下方 courses 学分合计。",
-      "source": "《生物科学专业人才培养方案》（生命科学学院）https://life.scau.edu.cn/_upload/article/files/fb/20/17ebd84641568946f977c44c8d79/13932e3e-cf4b-4e44-bb47-4d9e090c24fb.pdf",
-      "confidence": "provisional_adjustable",
+      "source": "《生命科学学院本科人才培养方案（2024年版）·生物科学》（2026-03-03 发布）https://life.scau.edu.cn/2026/0303/c10107a428525/page.htm ｜ PDF：https://life.scau.edu.cn/_upload/article/files/fb/20/17ebd84641568946f977c44c8d79/13932e3e-cf4b-4e44-bb47-4d9e090c24fb.pdf",
+      "confidence": "verified",
       "credit_groups": [
         {
           "id": "general_required",
           "name": "通识必修",
-          "credits": 34.5,
-          "counts_toward_ranking": true
+          "credits": 36,
+          "counts_toward_ranking": true,
+          "note": "思政、国家安全、心理、大学英语、体育、就业与创新创业基础"
         },
         {
           "id": "general_elective",
           "name": "通识选修",
-          "credits": 8,
+          "credits": 15,
           "counts_toward_ranking": false,
-          "note": "通识选修。官方原文：『已选的通识教育选修课程均参与学期末学分绩点的计算』（《华南农业大学本科通识教育选修课程管理规定》华南农办〔2023〕1号 第十六条），所以计入平均学分绩点；但多数学院的推免学业成绩排名口径不含它。"
+          "note": "四史、美育、语言选修、数据库应用、全校公选等；按华南农办〔2023〕1号第十六条计入学期末学分绩点，但多数学院推免排名口径不含通识选修"
         },
         {
-          "id": "basic",
-          "name": "学科基础",
-          "credits": 40,
-          "counts_toward_ranking": true
-        },
-        {
-          "id": "core",
-          "name": "专业核心",
-          "credits": 45,
+          "id": "major_required",
+          "name": "专业必修",
+          "credits": 46.5,
           "counts_toward_ranking": true,
-          "note": "比生物技术更偏基础生物学：植物学、动物学、生态学、进化生物学"
+          "note": "专业导学、专业基础与专业核心必修课"
         },
         {
           "id": "elective",
-          "name": "专业选修",
-          "credits": 26,
-          "counts_toward_ranking": true
+          "name": "拓展选修",
+          "credits": 24,
+          "counts_toward_ranking": true,
+          "note": "学科前沿、方向模块与跨学科选修课池（只需修满规定选修学分）"
+        },
+        {
+          "id": "lab",
+          "name": "实验教学",
+          "credits": 11.5,
+          "counts_toward_ranking": true,
+          "note": "独立设课的专业技能实验"
         },
         {
           "id": "practice",
-          "name": "实践环节（实验教学 + 其它实践）",
-          "credits": 23,
+          "name": "其它实践",
+          "credits": 22,
           "counts_toward_ranking": false,
-          "note": "官方教学计划把实践拆成「实验教学」与「其它实践」两类，这里合并成一行方便看"
+          "note": "军训、耕读教育、劳动教育、课程实习、科研创新训练、毕业实习与毕业论文"
         }
       ],
       "requirements": [
@@ -785,22 +1077,30 @@
           "label": "毕业总学分",
           "op": ">=",
           "value": 155.0,
-          "note": "取自官方培养方案（已核验 PDF）"
+          "note": "2024版培养方案毕业要求（必修82.5 + 选修39 + 实践33.5）"
+        },
+        {
+          "label": "必修课程学分",
+          "op": ">=",
+          "value": 82.5,
+          "note": "通识必修 36 + 专业必修 46.5"
+        },
+        {
+          "label": "选修课程学分",
+          "op": ">=",
+          "value": 39.0,
+          "note": "通识选修 15 + 拓展选修 24"
         },
         {
           "label": "实践环节学分",
           "op": ">=",
-          "value": 23
-        },
-        {
-          "label": "通识选修学分",
-          "op": ">=",
-          "value": 8
+          "value": 33.5,
+          "note": "实验教学 11.5 + 其它实践 22"
         }
       ],
       "courses": [
         {
-          "code": "G1001",
+          "code": "610004",
           "name": "思想道德与法治",
           "credits": 3,
           "group": "general_required",
@@ -809,179 +1109,120 @@
           "counts_toward_gpa": true
         },
         {
-          "code": "G1002",
+          "code": "600796",
           "name": "中国近现代史纲要",
           "credits": 3,
           "group": "general_required",
-          "term": 2,
+          "term": 1,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "G1003",
-          "name": "马克思主义基本原理",
-          "credits": 3,
-          "group": "general_required",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1004",
-          "name": "毛泽东思想和中国特色社会主义理论体系概论",
-          "credits": 3,
-          "group": "general_required",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1005",
+          "code": "602851",
           "name": "习近平新时代中国特色社会主义思想概论",
           "credits": 3,
           "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602489",
+          "name": "国家安全教育与军事理论",
+          "credits": 3,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602852",
+          "name": "毛泽东思想和中国特色社会主义理论体系概论",
+          "credits": 3,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610001",
+          "name": "马克思主义基本原理",
+          "credits": 3,
+          "group": "general_required",
           "term": 4,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "G1006",
-          "name": "形势与政策",
-          "credits": 2,
+          "code": "610005",
+          "name": "形势与政策Ⅰ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "第1、2学期修读"
+        },
+        {
+          "code": "610006",
+          "name": "形势与政策Ⅱ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "第3、4学期修读"
+        },
+        {
+          "code": "610007",
+          "name": "形势与政策Ⅲ",
+          "credits": 0.5,
           "group": "general_required",
           "term": 5,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "第5、6学期修读"
         },
         {
-          "code": "G1101",
-          "name": "大学英语（一）",
-          "credits": 3,
+          "code": "610008",
+          "name": "形势与政策Ⅳ",
+          "credits": 0.5,
           "group": "general_required",
-          "term": 1,
+          "term": 7,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "第7、8学期修读"
         },
         {
-          "code": "G1102",
-          "name": "大学英语（二）",
-          "credits": 3,
-          "group": "general_required",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1103",
-          "name": "大学英语（三）",
-          "credits": 3,
-          "group": "general_required",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1104",
-          "name": "大学英语（四）",
-          "credits": 2,
-          "group": "general_required",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1201",
-          "name": "体育（一）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1202",
-          "name": "体育（二）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1203",
-          "name": "体育（三）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1204",
-          "name": "体育（四）",
-          "credits": 1,
-          "group": "general_required",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1301",
-          "name": "军事理论",
-          "credits": 2,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1302",
-          "name": "军事技能训练",
-          "credits": 1,
-          "group": "general_required",
-          "term": 1,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1401",
-          "name": "大学生计算机基础",
-          "credits": 2,
-          "group": "general_required",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1402",
-          "name": "Python 程序设计",
-          "credits": 3,
-          "group": "general_required",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1501",
+          "code": "602642",
           "name": "大学生心理健康教育",
           "credits": 2,
           "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610013",
+          "name": "大学英语Ⅰ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610014",
+          "name": "大学英语Ⅱ",
+          "credits": 2,
+          "group": "general_required",
           "term": 2,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "G1502",
-          "name": "职业发展与就业指导",
-          "credits": 1,
-          "group": "general_required",
-          "term": 6,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "G1503",
-          "name": "创新创业基础",
+          "code": "610015",
+          "name": "大学英语Ⅲ",
           "credits": 2,
           "group": "general_required",
           "term": 3,
@@ -989,436 +1230,2002 @@
           "counts_toward_gpa": true
         },
         {
-          "code": "B2001",
-          "name": "高等数学（一）",
-          "credits": 5,
-          "group": "basic",
+          "code": "610016",
+          "name": "大学英语Ⅳ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610021",
+          "name": "体育Ⅰ",
+          "credits": 1,
+          "group": "general_required",
           "term": 1,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
         },
         {
-          "code": "B2002",
-          "name": "高等数学（二）",
-          "credits": 4,
-          "group": "basic",
+          "code": "610022",
+          "name": "体育Ⅱ",
+          "credits": 1,
+          "group": "general_required",
           "term": 2,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
         },
         {
-          "code": "B2003",
-          "name": "线性代数",
-          "credits": 2.5,
-          "group": "basic",
-          "term": 2,
+          "code": "610023",
+          "name": "体育Ⅲ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 3,
           "kind": "必修",
-          "counts_toward_gpa": true
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
         },
         {
-          "code": "B2004",
-          "name": "概率论与数理统计",
-          "credits": 3,
-          "group": "basic",
+          "code": "610024",
+          "name": "体育Ⅳ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "600804",
+          "name": "大学生职业生涯发展与就业力提升",
+          "credits": 1,
+          "group": "general_required",
           "term": 3,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "B2005",
-          "name": "大学物理",
-          "credits": 4,
-          "group": "basic",
-          "term": 2,
+          "code": "600805",
+          "name": "大学生创新创业基础",
+          "credits": 1,
+          "group": "general_required",
+          "term": 4,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "B2006",
-          "name": "大学物理实验",
+          "code": "602495",
+          "name": "四史系列课程",
           "credits": 1,
-          "group": "basic",
+          "group": "general_elective",
           "term": 2,
-          "kind": "实践",
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "B2101",
+          "code": "GE_ART",
+          "name": "美育课程（全校选修）",
+          "credits": 2,
+          "group": "general_elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "非艺术类专业必选 2 学分"
+        },
+        {
+          "code": "603069",
+          "name": "语言类课程选修课（英语/汉语/日语等）",
+          "credits": 2,
+          "group": "general_elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603066",
+          "name": "数据库应用（公共课）",
+          "credits": 4,
+          "group": "general_elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "GE_UNI",
+          "name": "全校性公选课（含A系列选修课程）",
+          "credits": 6,
+          "group": "general_elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "选修 6 学分，其中可选修规定平台慕课 2 学分"
+        },
+        {
+          "code": "613314",
+          "name": "生命科学导论",
+          "credits": 1,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610038",
+          "name": "大学数学Ⅰ",
+          "credits": 4,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610062",
           "name": "无机及分析化学",
-          "credits": 4,
-          "group": "basic",
+          "credits": 3,
+          "group": "major_required",
           "term": 1,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "B2102",
-          "name": "无机及分析化学实验",
-          "credits": 1.5,
-          "group": "basic",
-          "term": 1,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2103",
-          "name": "有机化学",
-          "credits": 4,
-          "group": "basic",
-          "term": 2,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2104",
-          "name": "有机化学实验",
-          "credits": 1.5,
-          "group": "basic",
-          "term": 2,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2105",
-          "name": "物理化学",
-          "credits": 3,
-          "group": "basic",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2201",
-          "name": "普通生物学",
-          "credits": 3,
-          "group": "basic",
-          "term": 1,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "B2202",
-          "name": "生物统计学",
-          "credits": 3,
-          "group": "basic",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3001",
-          "name": "生物化学（一）",
-          "credits": 3,
-          "group": "core",
-          "term": 3,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3002",
-          "name": "生物化学（二）",
-          "credits": 3,
-          "group": "core",
-          "term": 4,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3003",
-          "name": "生物化学实验",
+          "code": "610102",
+          "name": "动物学",
           "credits": 2,
-          "group": "core",
-          "term": 4,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3004",
-          "name": "分子生物学",
-          "credits": 3,
-          "group": "core",
-          "term": 5,
+          "group": "major_required",
+          "term": 1,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3005",
-          "name": "分子生物学实验",
-          "credits": 1.5,
-          "group": "core",
-          "term": 5,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3006",
-          "name": "细胞生物学",
+          "code": "610039",
+          "name": "大学数学Ⅱ",
           "credits": 3,
-          "group": "core",
-          "term": 4,
+          "group": "major_required",
+          "term": 2,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3007",
-          "name": "细胞生物学实验",
-          "credits": 1.5,
-          "group": "core",
-          "term": 4,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3008",
-          "name": "遗传学",
+          "code": "610044",
+          "name": "大学物理B",
           "credits": 3,
-          "group": "core",
-          "term": 5,
+          "group": "major_required",
+          "term": 2,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3009",
-          "name": "遗传学实验",
-          "credits": 1.5,
-          "group": "core",
-          "term": 5,
-          "kind": "实践",
+          "code": "610066",
+          "name": "有机化学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3010",
+          "code": "610073",
+          "name": "植物学",
+          "credits": 3.5,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610583",
+          "name": "生物化学",
+          "credits": 4,
+          "group": "major_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610133",
           "name": "微生物学",
           "credits": 3,
-          "group": "core",
+          "group": "major_required",
           "term": 4,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3011",
-          "name": "微生物学实验",
-          "credits": 1.5,
-          "group": "core",
+          "code": "610684",
+          "name": "细胞生物学",
+          "credits": 3,
+          "group": "major_required",
           "term": 4,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3012",
-          "name": "植物学",
-          "credits": 3,
-          "group": "core",
-          "term": 3,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3013",
-          "name": "动物学",
+          "code": "610104",
+          "name": "动物生理学A",
           "credits": 3,
-          "group": "core",
-          "term": 3,
+          "group": "major_required",
+          "term": 4,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3014",
-          "name": "植物学与动物学实验",
-          "credits": 2,
-          "group": "core",
-          "term": 3,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3020",
-          "name": "生态学",
+          "code": "610368",
+          "name": "分子生物学",
           "credits": 3,
-          "group": "core",
+          "group": "major_required",
           "term": 5,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3021",
-          "name": "生态学实验",
-          "credits": 1.5,
-          "group": "core",
+          "code": "614358",
+          "name": "遗传学",
+          "credits": 3,
+          "group": "major_required",
           "term": 5,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3022",
-          "name": "进化生物学",
-          "credits": 3,
-          "group": "core",
-          "term": 6,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3023",
-          "name": "发育生物学",
-          "credits": 3,
-          "group": "core",
-          "term": 6,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "C3024",
+          "code": "615239",
           "name": "植物生理学",
           "credits": 3,
-          "group": "core",
+          "group": "major_required",
           "term": 5,
           "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "C3025",
-          "name": "动物生理学",
-          "credits": 3,
-          "group": "core",
-          "term": 5,
-          "kind": "必修",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4001",
-          "name": "生物信息学",
-          "credits": 3,
-          "group": "elective",
-          "term": 5,
-          "kind": "限选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4002",
-          "name": "基因组学",
-          "credits": 2.5,
-          "group": "elective",
+          "code": "613339",
+          "name": "生态学（双语）",
+          "credits": 2,
+          "group": "major_required",
           "term": 6,
-          "kind": "限选",
+          "kind": "必修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4005",
-          "name": "免疫学",
-          "credits": 2.5,
+          "code": "BIO_FRONT",
+          "name": "生命科学前沿",
+          "credits": 1,
           "group": "elective",
-          "term": 5,
-          "kind": "限选",
-          "counts_toward_gpa": true
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "学科前沿选修 1-2 学分"
         },
         {
-          "code": "E4009",
-          "name": "现代生物技术专题",
+          "code": "604024",
+          "name": "生物学术英语与论文写作",
           "credits": 2,
           "group": "elective",
-          "term": 7,
-          "kind": "任选",
+          "term": 3,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4010",
-          "name": "生物安全与伦理",
+          "code": "613501",
+          "name": "实验室安全",
+          "credits": 1,
+          "group": "elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611458",
+          "name": "蛋白质与酶工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600915",
+          "name": "蛋白质与酶工程实验技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611180",
+          "name": "病毒学",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600914",
+          "name": "免疫学基础",
+          "credits": 3,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614639",
+          "name": "植物逆境生理",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614627",
+          "name": "植物发育生理",
           "credits": 1.5,
           "group": "elective",
-          "term": 7,
-          "kind": "任选",
+          "term": 4,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4011",
-          "name": "文献检索与科技论文写作",
+          "code": "614644",
+          "name": "植物信号转导",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612472",
+          "name": "结构植物学",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610107",
+          "name": "动物生理学实验B",
+          "credits": 0.5,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615432",
+          "name": "海洋生物多样性与保护",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615791",
+          "name": "水生生物多样性与保护",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610677",
+          "name": "文献检索",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603114",
+          "name": "生物安全学导论",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610147",
+          "name": "食品营养学",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612902",
+          "name": "农业经济学",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613389",
+          "name": "生物信息学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "604178",
+          "name": "分子进化",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600811",
+          "name": "合成生物学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "622069",
+          "name": "表观遗传学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610140",
+          "name": "微生物生理学",
+          "credits": 3.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614446",
+          "name": "应用微生物",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610126",
+          "name": "发酵工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610365",
+          "name": "发酵工程实验技术",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611181",
+          "name": "病原微生物",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610763",
+          "name": "植物细胞工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610768",
+          "name": "植物细胞工程实验技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600790",
+          "name": "植物分类学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611621",
+          "name": "动物营养学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613548",
+          "name": "试验统计学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613550",
+          "name": "试验统计学实验",
+          "credits": 0.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614107",
+          "name": "现代生物学实验介绍",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603112",
+          "name": "细胞的语言-细胞通讯导论",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612081",
+          "name": "核素应用技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613362",
+          "name": "生物材料学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611611",
+          "name": "动物细胞与胚胎工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "622048",
+          "name": "功能食品学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610461",
+          "name": "基因工程",
           "credits": 2,
           "group": "elective",
           "term": 6,
-          "kind": "限选",
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4012",
-          "name": "专业英语",
+          "code": "610464",
+          "name": "基因工程实验技术",
           "credits": 2,
           "group": "elective",
           "term": 6,
-          "kind": "限选",
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4013",
-          "name": "保护生物学",
-          "credits": 2,
-          "group": "elective",
-          "term": 7,
-          "kind": "任选",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "E4014",
-          "name": "生物多样性",
+          "code": "615479",
+          "name": "基因组学",
           "credits": 2,
           "group": "elective",
           "term": 6,
-          "kind": "任选",
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "E4015",
-          "name": "资源植物学",
+          "code": "615365",
+          "name": "可视生物学（双语）",
+          "credits": 2.5,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "604189",
+          "name": "药用植物资源与利用",
           "credits": 2,
           "group": "elective",
-          "term": 7,
-          "kind": "任选",
+          "term": 6,
+          "kind": "选修",
           "counts_toward_gpa": true
         },
         {
-          "code": "P5001",
-          "name": "生物科学综合实验",
-          "credits": 3,
+          "code": "610067",
+          "name": "基础化学实验Ⅰ",
+          "credits": 1,
+          "group": "lab",
+          "term": 1,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610103",
+          "name": "动物学实验",
+          "credits": 0.5,
+          "group": "lab",
+          "term": 1,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610040",
+          "name": "数学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610045",
+          "name": "大学物理实验B",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610068",
+          "name": "基础化学实验Ⅱ",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610076",
+          "name": "植物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610586",
+          "name": "生物化学实验",
+          "credits": 1.5,
+          "group": "lab",
+          "term": 3,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610135",
+          "name": "微生物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 4,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610685",
+          "name": "细胞生物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 4,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614363",
+          "name": "遗传学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610753",
+          "name": "植物生理研究技术",
+          "credits": 1.5,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600799",
+          "name": "军事训练",
+          "credits": 2,
+          "group": "practice",
+          "term": 1,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "610101",
+          "name": "动物学课程实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 1,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614648",
+          "name": "植物学实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 2,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602315",
+          "name": "劳动教育Ⅰ",
+          "credits": 1,
+          "group": "practice",
+          "term": 3,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "612878",
+          "name": "农事技能通识训练（耕读教育B）",
+          "credits": 1,
+          "group": "practice",
+          "term": 5,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603067",
+          "name": "科研与创新创业训练",
+          "credits": 2,
           "group": "practice",
           "term": 6,
           "kind": "实践",
           "counts_toward_gpa": true
         },
         {
-          "code": "P5002",
-          "name": "专业实习",
+          "code": "613346",
+          "name": "生态学实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 6,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602316",
+          "name": "劳动教育Ⅱ",
+          "credits": 1,
+          "group": "practice",
+          "term": 7,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "617021",
+          "name": "毕业实习(理学)",
           "credits": 4,
-          "group": "practice",
-          "term": 7,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "P5003",
-          "name": "科研训练",
-          "credits": 3,
-          "group": "practice",
-          "term": 7,
-          "kind": "实践",
-          "counts_toward_gpa": true
-        },
-        {
-          "code": "P5004",
-          "name": "毕业论文（设计）",
-          "credits": 10,
           "group": "practice",
           "term": 8,
           "kind": "实践",
           "counts_toward_gpa": true
+        },
+        {
+          "code": "617002",
+          "name": "毕业论文(理学)",
+          "credits": 8,
+          "group": "practice",
+          "term": 8,
+          "kind": "实践",
+          "counts_toward_gpa": true,
+          "note": "第5—8学期修读"
+        }
+      ]
+    },
+    {
+      "id": "bioscience_base",
+      "name": "生物科学（国家生物学理科基地班）",
+      "college": "生命科学学院",
+      "degree": "理学学士",
+      "years": 4,
+      "total_credits": 155.0,
+      "source": "《生命科学学院本科人才培养方案（2024年版）·生物科学（理科基地班）》（2026-03-03 发布）https://life.scau.edu.cn/2026/0303/c10107a428525/page.htm ｜ PDF：https://life.scau.edu.cn/_upload/article/files/fb/20/17ebd84641568946f977c44c8d79/13932e3e-cf4b-4e44-bb47-4d9e090c24fb.pdf",
+      "confidence": "verified",
+      "credit_groups": [
+        {
+          "id": "general_required",
+          "name": "通识必修",
+          "credits": 36,
+          "counts_toward_ranking": true,
+          "note": "思政、国家安全、心理、大学英语、体育、就业与创新创业基础"
+        },
+        {
+          "id": "general_elective",
+          "name": "通识选修",
+          "credits": 17,
+          "counts_toward_ranking": false,
+          "note": "四史、美育、语言选修、数据库应用、全校公选等；按华南农办〔2023〕1号第十六条计入学期末学分绩点，但多数学院推免排名口径不含通识选修"
+        },
+        {
+          "id": "major_required",
+          "name": "专业必修",
+          "credits": 47.5,
+          "counts_toward_ranking": true,
+          "note": "专业导学、专业基础与专业核心必修课"
+        },
+        {
+          "id": "elective",
+          "name": "拓展选修",
+          "credits": 19.5,
+          "counts_toward_ranking": true,
+          "note": "学科前沿、方向模块与跨学科选修课池（只需修满规定选修学分）"
+        },
+        {
+          "id": "lab",
+          "name": "实验教学",
+          "credits": 12,
+          "counts_toward_ranking": true,
+          "note": "独立设课的专业技能实验"
+        },
+        {
+          "id": "practice",
+          "name": "其它实践",
+          "credits": 23,
+          "counts_toward_ranking": false,
+          "note": "军训、耕读教育、劳动教育、课程实习、科研创新训练、毕业实习与毕业论文"
         }
       ],
-      "credits_official": 155.0,
-      "group_credits_official": {
-        "必修": 82.5,
-        "选修": 39.0,
-        "实践": 33.5
-      },
-      "total_credits_note": "官方培养方案的毕业总学分。本文件的 courses 列表是按公开课程信息整理的规划表，具体到某一门课的学分请以教务系统里本人的培养方案为准。"
+      "requirements": [
+        {
+          "label": "毕业总学分",
+          "op": ">=",
+          "value": 155.0,
+          "note": "2024版培养方案毕业要求（通识必修36 + 专业必修47.5 + 通识选修17 + 拓展选修19.5 + 实验12 + 其它实践23）"
+        },
+        {
+          "label": "通识与专业必修学分",
+          "op": ">=",
+          "value": 83.5,
+          "note": "通识必修 36 + 专业必修 47.5（含生物信息学、基因工程、基因组学、生物学术英语、发明理论与创新方法）"
+        },
+        {
+          "label": "选修课程学分",
+          "op": ">=",
+          "value": 36.5,
+          "note": "通识选修 17 + 拓展选修 19.5"
+        },
+        {
+          "label": "实践环节学分",
+          "op": ">=",
+          "value": 35.0,
+          "note": "实验教学 12 + 其它实践 23（含卢永根书院暑期实践与特色科研创新训练）"
+        }
+      ],
+      "courses": [
+        {
+          "code": "610004",
+          "name": "思想道德与法治",
+          "credits": 3,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600796",
+          "name": "中国近现代史纲要",
+          "credits": 3,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602851",
+          "name": "习近平新时代中国特色社会主义思想概论",
+          "credits": 3,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602489",
+          "name": "国家安全教育与军事理论",
+          "credits": 3,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602852",
+          "name": "毛泽东思想和中国特色社会主义理论体系概论",
+          "credits": 3,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610001",
+          "name": "马克思主义基本原理",
+          "credits": 3,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610005",
+          "name": "形势与政策Ⅰ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "第1、2学期修读"
+        },
+        {
+          "code": "610006",
+          "name": "形势与政策Ⅱ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "第3、4学期修读"
+        },
+        {
+          "code": "610007",
+          "name": "形势与政策Ⅲ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "第5、6学期修读"
+        },
+        {
+          "code": "610008",
+          "name": "形势与政策Ⅳ",
+          "credits": 0.5,
+          "group": "general_required",
+          "term": 7,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "第7、8学期修读"
+        },
+        {
+          "code": "602642",
+          "name": "大学生心理健康教育",
+          "credits": 2,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610013",
+          "name": "大学英语Ⅰ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610014",
+          "name": "大学英语Ⅱ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610015",
+          "name": "大学英语Ⅲ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610016",
+          "name": "大学英语Ⅳ",
+          "credits": 2,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610021",
+          "name": "体育Ⅰ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "610022",
+          "name": "体育Ⅱ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "610023",
+          "name": "体育Ⅲ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "610024",
+          "name": "体育Ⅳ",
+          "credits": 1,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "含阳光体育"
+        },
+        {
+          "code": "600804",
+          "name": "大学生职业生涯发展与就业力提升",
+          "credits": 1,
+          "group": "general_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600805",
+          "name": "大学生创新创业基础",
+          "credits": 1,
+          "group": "general_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602495",
+          "name": "四史系列课程",
+          "credits": 1,
+          "group": "general_elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "GE_ART",
+          "name": "美育课程（全校选修）",
+          "credits": 2,
+          "group": "general_elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "非艺术类专业必选 2 学分"
+        },
+        {
+          "code": "603069",
+          "name": "语言类课程选修课（英语/汉语/日语等）",
+          "credits": 2,
+          "group": "general_elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603066",
+          "name": "数据库应用（公共课）",
+          "credits": 4,
+          "group": "general_elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "GE_UNI",
+          "name": "全校性公选课（含A系列选修课程）",
+          "credits": 6,
+          "group": "general_elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "选修 6 学分，其中可选修规定平台慕课 2 学分"
+        },
+        {
+          "code": "602893",
+          "name": "人际交往与沟通技巧",
+          "credits": 1,
+          "group": "general_elective",
+          "term": 1,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602894",
+          "name": "领导力与高效管理",
+          "credits": 1,
+          "group": "general_elective",
+          "term": 1,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613314",
+          "name": "生命科学导论",
+          "credits": 1,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610038",
+          "name": "大学数学Ⅰ",
+          "credits": 4,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610062",
+          "name": "无机及分析化学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610102",
+          "name": "动物学",
+          "credits": 2,
+          "group": "major_required",
+          "term": 1,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610039",
+          "name": "大学数学Ⅱ",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610044",
+          "name": "大学物理B",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610066",
+          "name": "有机化学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610073",
+          "name": "植物学",
+          "credits": 3.5,
+          "group": "major_required",
+          "term": 2,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610583",
+          "name": "生物化学",
+          "credits": 4,
+          "group": "major_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "604024",
+          "name": "生物学术英语与论文写作",
+          "credits": 2,
+          "group": "major_required",
+          "term": 3,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610133",
+          "name": "微生物学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610684",
+          "name": "细胞生物学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 4,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610368",
+          "name": "分子生物学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614358",
+          "name": "遗传学",
+          "credits": 3,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613389",
+          "name": "生物信息学",
+          "credits": 2,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602972",
+          "name": "发明理论与创新方法",
+          "credits": 1,
+          "group": "major_required",
+          "term": 5,
+          "kind": "必修",
+          "counts_toward_gpa": true,
+          "note": "卢永根书院开设"
+        },
+        {
+          "code": "610461",
+          "name": "基因工程",
+          "credits": 2,
+          "group": "major_required",
+          "term": 6,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615479",
+          "name": "基因组学",
+          "credits": 2,
+          "group": "major_required",
+          "term": 6,
+          "kind": "必修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "BIO_FRONT",
+          "name": "生命科学前沿",
+          "credits": 1,
+          "group": "elective",
+          "term": 3,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "学科前沿选修 1-2 学分"
+        },
+        {
+          "code": "613501",
+          "name": "实验室安全",
+          "credits": 1,
+          "group": "elective",
+          "term": 2,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611458",
+          "name": "蛋白质与酶工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600915",
+          "name": "蛋白质与酶工程实验技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611180",
+          "name": "病毒学",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600914",
+          "name": "免疫学基础",
+          "credits": 3,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614639",
+          "name": "植物逆境生理",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614627",
+          "name": "植物发育生理",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614644",
+          "name": "植物信号转导",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610104",
+          "name": "动物生理学A",
+          "credits": 3,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610107",
+          "name": "动物生理学实验B",
+          "credits": 0.5,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615432",
+          "name": "海洋生物多样性与保护",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615791",
+          "name": "水生生物多样性与保护",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610677",
+          "name": "文献检索",
+          "credits": 1,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603114",
+          "name": "生物安全学导论",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610147",
+          "name": "食品营养学",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612902",
+          "name": "农业经济学",
+          "credits": 2,
+          "group": "elective",
+          "term": 4,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "604178",
+          "name": "分子进化",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600811",
+          "name": "合成生物学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "622069",
+          "name": "表观遗传学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614446",
+          "name": "应用微生物",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610126",
+          "name": "发酵工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610365",
+          "name": "发酵工程实验技术",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611181",
+          "name": "病原微生物",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613371",
+          "name": "生物工程下游技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613373",
+          "name": "生物工程下游技术实验",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610140",
+          "name": "微生物生理学",
+          "credits": 3.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610763",
+          "name": "植物细胞工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610768",
+          "name": "植物细胞工程实验技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615239",
+          "name": "植物生理学",
+          "credits": 3,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610753",
+          "name": "植物生理研究技术",
+          "credits": 1.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600790",
+          "name": "植物分类学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611621",
+          "name": "动物营养学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615339",
+          "name": "畜牧学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615418",
+          "name": "水族科学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614107",
+          "name": "现代生物学实验介绍",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613548",
+          "name": "试验统计学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613550",
+          "name": "试验统计学实验",
+          "credits": 0.5,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "604189",
+          "name": "药用植物资源与利用",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "612081",
+          "name": "核素应用技术",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603112",
+          "name": "细胞的语言-细胞通讯导论",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "622048",
+          "name": "功能食品学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "611611",
+          "name": "动物细胞与胚胎工程",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613362",
+          "name": "生物材料学",
+          "credits": 2,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602973",
+          "name": "科技前沿与行业发展",
+          "credits": 1,
+          "group": "elective",
+          "term": 5,
+          "kind": "选修",
+          "counts_toward_gpa": true,
+          "note": "卢永根书院开设"
+        },
+        {
+          "code": "614816",
+          "name": "资源植物学",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613339",
+          "name": "生态学（双语）",
+          "credits": 2,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "613346",
+          "name": "生态学实习",
+          "credits": 1,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "615365",
+          "name": "可视生物学（双语）",
+          "credits": 2.5,
+          "group": "elective",
+          "term": 6,
+          "kind": "选修",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610067",
+          "name": "基础化学实验Ⅰ",
+          "credits": 1,
+          "group": "lab",
+          "term": 1,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610103",
+          "name": "动物学实验",
+          "credits": 0.5,
+          "group": "lab",
+          "term": 1,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610040",
+          "name": "数学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610045",
+          "name": "大学物理实验B",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610068",
+          "name": "基础化学实验Ⅱ",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610076",
+          "name": "植物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 2,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610586",
+          "name": "生物化学实验",
+          "credits": 1.5,
+          "group": "lab",
+          "term": 3,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610135",
+          "name": "微生物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 4,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610685",
+          "name": "细胞生物学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 4,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614363",
+          "name": "遗传学实验",
+          "credits": 1,
+          "group": "lab",
+          "term": 5,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "610464",
+          "name": "基因工程实验技术",
+          "credits": 2,
+          "group": "lab",
+          "term": 6,
+          "kind": "实验",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "600799",
+          "name": "军事训练",
+          "credits": 2,
+          "group": "practice",
+          "term": 1,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "610101",
+          "name": "动物学课程实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 1,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "614648",
+          "name": "植物学实习",
+          "credits": 1,
+          "group": "practice",
+          "term": 2,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602975",
+          "name": "暑期实践（卢永根书院）",
+          "credits": 2,
+          "group": "practice",
+          "term": 2,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "602315",
+          "name": "劳动教育Ⅰ",
+          "credits": 1,
+          "group": "practice",
+          "term": 3,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "612878",
+          "name": "农事技能通识训练（耕读教育B）",
+          "credits": 1,
+          "group": "practice",
+          "term": 5,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "603067A",
+          "name": "科研与创新创业训练（学科创新创业比赛）",
+          "credits": 1,
+          "group": "practice",
+          "term": 6,
+          "kind": "实践",
+          "counts_toward_gpa": true,
+          "note": "卢永根书院特色实践课"
+        },
+        {
+          "code": "603067B",
+          "name": "科研与创新创业训练（8次永根大讲堂等活动）",
+          "credits": 1,
+          "group": "practice",
+          "term": 6,
+          "kind": "实践",
+          "counts_toward_gpa": true,
+          "note": "卢永根书院特色实践课"
+        },
+        {
+          "code": "602316",
+          "name": "劳动教育Ⅱ",
+          "credits": 1,
+          "group": "practice",
+          "term": 7,
+          "kind": "实践",
+          "counts_toward_gpa": false
+        },
+        {
+          "code": "617021",
+          "name": "毕业实习(理学)",
+          "credits": 4,
+          "group": "practice",
+          "term": 8,
+          "kind": "实践",
+          "counts_toward_gpa": true
+        },
+        {
+          "code": "617002",
+          "name": "毕业论文(理学)",
+          "credits": 8,
+          "group": "practice",
+          "term": 8,
+          "kind": "实践",
+          "counts_toward_gpa": true,
+          "note": "第5—8学期修读"
+        }
+      ]
     }
   ]
 }

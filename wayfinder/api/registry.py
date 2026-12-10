@@ -22,6 +22,10 @@ def build_router(services: Services) -> Router:
     r.get("/api/search", _bind(corpus.search, services))
     r.get("/api/article", _bind(corpus.article, services))
     r.get("/api/ask", _bind(chat.ask, services))
+    r.post("/api/chat", _bind(chat.chat, services))
+    r.post("/api/chat/upload", _bind(chat.upload, services))
+    r.post("/api/chat/cancel", _bind(chat.cancel, services))
+    r.get("/api/channels", _bind(chat.channels, services))
 
     # ---- 附件 ----
     r.get("/api/attachment", _bind(corpus.attachment, services))

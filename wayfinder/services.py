@@ -74,13 +74,101 @@ class Services:
     def agent(self, store: Store) -> Agent:
         if self._agent_factory is not None:
             return self._agent_factory(store)
-        return Agent(store, self.llm(), self.searcher(), self.settings)
+        try:
+            calc = self.calculator()
+        except Exception:
+            calc = None
+        return Agent(store, self.llm(), self.searcher(), self.settings, calculator=calc)
 
     def attachment_dir(self):
         """附件落盘目录；API 只通过容器取路径，不直接 import documents。"""
         from .documents.attachments import ATTACH_DIR
 
         return ATTACH_DIR
+
+    def upload_dir(self):
+        """对话上传文档的暂存目录（按 crawl.data_dir 隔离，测试不污染真实数据）。"""
+        d = self.settings.crawl.data_dir / "uploads"
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+
+    def save_upload(self, name: str, data: bytes, *, max_bytes: int = 25_000_000) -> dict:
+        """校验、落盘并解析一份用户上传的文档（Word/Excel/PPT/PDF/TXT/图片/ZIP）。"""
+        import hashlib
+        import json
+        import time
+
+        from .documents import docparse
+        from .documents.attachments import safe_stem
+
+        if not data:
+            return {"ok": False, "error": "文件内容为空"}
+        if len(data) > max_bytes:
+            return {"ok": False, "error": f"文件过大（上限 {max_bytes // 1_000_000} MB）"}
+
+        clean_name = safe_stem(name or "document.txt")
+        digest = hashlib.sha1(data).hexdigest()[:12]
+        fid = f"{int(time.time())}_{digest}"
+        up_dir = self.upload_dir()
+        stored_name = f"{fid}_{clean_name}"
+        bin_path = up_dir / stored_name
+        bin_path.write_bytes(data)
+
+        parsed = docparse.parse_bytes(data, clean_name, use_ocr=self.settings.ocr.configured)
+        meta = {
+            "file_id": fid,
+            "doc_id": f"upload:{fid}",
+            "name": name or clean_name,
+            "stored": stored_name,
+            "kind": parsed.kind or docparse.ext_of(clean_name),
+            "bytes": len(data),
+            "chars": len(parsed.text),
+            "pages": parsed.pages,
+            "tables": len(parsed.tables),
+            "images": len(parsed.images),
+            "ocr_used": parsed.ocr_used,
+            "parser": parsed.parser,
+            "note": parsed.note,
+            "error": parsed.error,
+            "text": parsed.text,
+        }
+        (up_dir / f"{fid}.json").write_text(
+            json.dumps(meta, ensure_ascii=False), encoding="utf-8"
+        )
+        return {
+            "ok": not bool(parsed.error),
+            "file_id": fid,
+            "doc_id": f"upload:{fid}",
+            "name": meta["name"],
+            "kind": meta["kind"],
+            "bytes": meta["bytes"],
+            "chars": meta["chars"],
+            "pages": meta["pages"],
+            "tables": meta["tables"],
+            "images": meta["images"],
+            "ocr_used": meta["ocr_used"],
+            "parser": meta["parser"],
+            "note": meta["note"],
+            "error": meta["error"],
+            "preview": (parsed.text or "")[:240],
+        }
+
+    def official_channels(
+        self,
+        query: str = "",
+        *,
+        category: str = "",
+        unit: str = "",
+        scope: str = "",
+        limit: int = 100,
+    ) -> list[dict]:
+        """查询华南农业大学官方通知/竞赛/活动列表页存档。"""
+        from .qa import channels as ch_mod
+
+        hits = ch_mod.find_channels(
+            query, category=category, unit=unit, scope=scope, limit=limit
+        )
+        return [c.as_dict() for c in hits]
 
     def refresh_competitions(self, *, timeout: int = 12) -> dict:
         """联网刷新赛事名录，并让问答卡片缓存失效。"""

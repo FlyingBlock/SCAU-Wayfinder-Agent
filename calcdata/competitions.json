@@ -17,7 +17,7 @@
     "再改，即可本地覆盖而不影响仓库版本。"
   ],
   "meta": {
-    "updated": "2026-10-15",
+    "updated": "2026-12-10",
     "basis": "《华南农业大学学生竞赛奖励办法》华南农办〔2022〕38号 附件学科竞赛名录；加分档位取生命科学学院综测细则（华南农生科党发〔2026〕4号）与推免综合评价细则（2026年修订）",
     "catalog_page": {
       "title": "《华南农业大学学生竞赛奖励办法》规定的学科竞赛名录",
@@ -25,7 +25,7 @@
       "published": "2026-09-26",
       "site": "外国语学院 · 下载中心"
     },
-    "disclaimer": "名录只界定「这个赛事属于 T/A/B 哪一类」；每一类的具体分值来自学院细则。同一赛事在综测与推免两套表里分值不同，卡片上分开显示。A 类（研究生系列）与高职赛道的本科生适用范围需看当年通知。",
+    "disclaimer": "名录覆盖《华南农业大学学生竞赛奖励办法》（华南农办〔2022〕38号）附录1–3共110项，以及面向生命科学学院三个专业（生物技术、生物科学、国家生物学理科基地班）本科生补充的10项高频赛事（附录4）。已标注 undergrad_eligible（本科生可直接参赛）与 bio_relevance（生科院相关性）。",
     "refresh_sources": [
       {
         "title": "《学生竞赛奖励办法》学科竞赛名录（内置数据来源）",
@@ -285,6 +285,185 @@
       "source": "综测：B 类档位按非生物类 50% 折算（一等奖负责人 6→3、成员 4→2、三等奖成员 1→0.5）。推免：推免细则 B 类行（4/2/1）。",
       "note": "广东省十大学科竞赛里除生化大赛外基本是非生物类，按 50% 折算。",
       "confidence": "provisional"
+    },
+    "igem": {
+      "label": "国际顶级生物赛 · iGEM（T2 档）",
+      "channels": {
+        "智育加分": 8,
+        "创新能力": 6
+      },
+      "rubric": {
+        "智育加分": "综测",
+        "创新能力": "推免"
+      },
+      "discount": "none",
+      "achieve_map": {
+        "iGEM 队长": {
+          "综测": 8,
+          "推免": 6
+        },
+        "iGEM 副队长/秘书": {
+          "综测": 8,
+          "推免": 4.2
+        },
+        "iGEM 组长": {
+          "综测": 8,
+          "推免": 2.4
+        },
+        "iGEM 其余成员": {
+          "综测": 6,
+          "推免": 1.2
+        },
+        "参赛未获奖": {
+          "综测": 0.1,
+          "推免": 0
+        }
+      },
+      "source": "华南农办〔2022〕38号 第四条（二）9 单列按科技竞赛标准奖励；生科院2026推免细则明确 iGEM 为 T2 级（队长×1、副队长/秘书×0.7、组长×0.4、其余×0.2）",
+      "note": "生命科学学院每年联合组建 SCAU-China 校队参赛，按生物类全值计分。",
+      "confidence": "verified"
+    },
+    "bio-a": {
+      "label": "A 类 · 生物专业赛事（如合成生物学创新赛）",
+      "channels": {
+        "智育加分": 6,
+        "创新能力": 7
+      },
+      "rubric": {
+        "智育加分": "综测",
+        "创新能力": "推免"
+      },
+      "discount": "none",
+      "achieve_map": {
+        "A 类 一等奖 负责人": {
+          "综测": 6,
+          "推免": 7
+        },
+        "A 类 一等奖 成员": {
+          "综测": 4,
+          "推免": 4
+        },
+        "A 类 二等奖 负责人": {
+          "综测": 3,
+          "推免": 2.8
+        },
+        "A 类 三等奖 负责人": {
+          "综测": 2,
+          "推免": 2
+        },
+        "参赛未获奖": {
+          "综测": 0.1,
+          "推免": 0
+        }
+      },
+      "source": "生科院综测细则第七条4（2）团体项目加分表 + 生科院2026推免综合评价细则 A 类行（一等奖负责人 7 / 成员 4，二等奖负责人 2.8）",
+      "note": "生物类专业赛事按全值计分（不折半）。",
+      "confidence": "verified"
+    },
+    "prov-scitech": {
+      "label": "省级科创 / 专项培育项目（如攀登计划）",
+      "channels": {
+        "智育加分": 6,
+        "创新能力": 1
+      },
+      "rubric": {
+        "智育加分": "综测",
+        "创新能力": "推免"
+      },
+      "discount": "none",
+      "achieve_map": {
+        "重点项目 负责人": {
+          "综测": 6,
+          "推免": 1.0
+        },
+        "重点项目 成员": {
+          "综测": 4,
+          "推免": 0.6
+        },
+        "一般项目 负责人": {
+          "综测": 3,
+          "推免": 0.6
+        },
+        "一般项目 成员": {
+          "综测": 2,
+          "推免": 0.36
+        },
+        "院内推荐/立项参与": {
+          "综测": 0.5,
+          "推免": 0
+        }
+      },
+      "source": "生科院综测细则第七条4与项目类条款 + 推免细则省级大创/科创项目行（省级项目 0.6，国家级 1.0）",
+      "note": "广东省“攀登计划”由团省委立项资助，常与挑战杯/大创成果联动；具体认定时按当年学院细则核对。",
+      "confidence": "provisional"
+    },
+    "school-comp": {
+      "label": "校级重点学术科技 / 双创赛事（如丁颖杯 / 创客杯）",
+      "channels": {
+        "智育加分": 3,
+        "创新能力": 0.3
+      },
+      "rubric": {
+        "智育加分": "综测",
+        "创新能力": "推免"
+      },
+      "discount": "none",
+      "achieve_map": {
+        "校级 一等奖 负责人": {
+          "综测": 3,
+          "推免": 0.3
+        },
+        "校级 一等奖 成员": {
+          "综测": 2,
+          "推免": 0.18
+        },
+        "校级 二等奖 负责人": {
+          "综测": 2,
+          "推免": 0.21
+        },
+        "校级 三等奖 负责人": {
+          "综测": 1,
+          "推免": 0.15
+        },
+        "参赛未获奖": {
+          "综测": 0.1,
+          "推免": 0
+        }
+      },
+      "source": "生科院综测细则第七条4市/校级行（3/2/1）+ 生科院2026推免细则校级竞赛基础分 0.3",
+      "note": "“丁颖杯”优胜项目直接推荐参加“挑战杯”省赛/国赛，“创客杯”衔接中国国际大学生创新大赛；晋级后按更高奖项取最高值，不重复累计。",
+      "confidence": "verified"
+    },
+    "college-bio": {
+      "label": "生命科学学院院级专业技能赛",
+      "channels": {
+        "智育加分": 2
+      },
+      "rubric": {
+        "智育加分": "综测"
+      },
+      "discount": "none",
+      "achieve_map": {
+        "院级 第1名/一等奖": {
+          "综测": 2,
+          "推免": 0
+        },
+        "院级 第2名/二等奖": {
+          "综测": 1,
+          "推免": 0
+        },
+        "院级 第3名/三等奖": {
+          "综测": 0.5,
+          "推免": 0
+        },
+        "参赛未获奖": {
+          "综测": 0.1,
+          "推免": 0
+        }
+      },
+      "source": "生科院综测细则第七条4院级竞赛档（2 / 1 / 0.5）；院级竞赛不计入推免创新能力分",
+      "note": "仅计入综测智育/活动加分，适合大一大二同学入门积累科研实验与参赛经验。",
+      "confidence": "verified"
     }
   },
   "competitions": [
@@ -303,13 +482,16 @@
         "生物类"
       ],
       "aliases": [
-        "互联网+",
-        "互联网＋",
+        "中国国际“互联网+”大学生创新创业大赛",
         "中国国际大学生创新大赛",
+        "互联网+",
         "互联网+大学生创新创业大赛",
-        "中国国际“互联网+”大学生创新创业大赛"
+        "互联网＋",
+        "国创大赛"
       ],
-      "timing": "校级 7-9 月报名，8-10 月校赛/省赛，11 月总决赛"
+      "timing": "校级 7-9 月报名，8-10 月校赛/省赛，11 月总决赛",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core"
     },
     {
       "id": "comp-a1-02",
@@ -330,7 +512,9 @@
         "挑战杯课外学术科技作品竞赛",
         "挑战杯"
       ],
-      "timing": "两年一届，校赛一般在上半年"
+      "timing": "两年一届，校赛一般在上半年",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core"
     },
     {
       "id": "comp-a1-03",
@@ -351,7 +535,9 @@
         "挑战杯创业计划大赛",
         "创青春"
       ],
-      "timing": "两年一届（与课外学术科技作品竞赛交替）"
+      "timing": "两年一届（与课外学术科技作品竞赛交替）",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core"
     },
     {
       "id": "comp-a1-04",
@@ -366,7 +552,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-05",
@@ -386,7 +574,9 @@
         "数学建模",
         "国赛数学建模"
       ],
-      "timing": "每年 9 月比赛，校内选拔在春季"
+      "timing": "每年 9 月比赛，校内选拔在春季",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-06",
@@ -401,7 +591,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-07",
@@ -416,7 +608,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-08",
@@ -431,7 +625,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-09",
@@ -446,7 +642,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-10",
@@ -461,7 +659,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-11",
@@ -476,7 +676,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-12",
@@ -491,7 +693,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-13",
@@ -506,7 +710,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-14",
@@ -521,7 +727,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-15",
@@ -536,6 +744,13 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary",
+      "aliases": [
+        "外研社·国才杯",
+        "外研社国才杯",
+        "理解当代中国全国大学生外语能力大赛"
       ]
     },
     {
@@ -551,7 +766,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-17",
@@ -567,7 +784,9 @@
         "名录",
         "非生物类·综测折半"
       ],
-      "timing": "随大创项目结题推荐"
+      "timing": "随大创项目结题推荐",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-18",
@@ -582,7 +801,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-19",
@@ -597,7 +818,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-20",
@@ -612,7 +835,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-21",
@@ -627,7 +852,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-22",
@@ -642,7 +869,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-23",
@@ -657,7 +886,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-24",
@@ -672,7 +903,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-25",
@@ -687,7 +920,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-26",
@@ -702,7 +937,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-27",
@@ -717,7 +954,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-28",
@@ -732,7 +971,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-29",
@@ -747,7 +988,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-30",
@@ -762,7 +1005,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-31",
@@ -777,7 +1022,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-32",
@@ -792,7 +1039,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-33",
@@ -807,7 +1056,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-34",
@@ -822,7 +1073,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-35",
@@ -837,7 +1090,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-36",
@@ -854,7 +1109,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（原中国大学生机械工程创新创意大赛-过程装备实践与创新赛、铸造工艺设计赛、材料热处理创新创业赛、起重机创意赛、智能制造大赛）",
-      "raw_name": "中国大学生机械工程创新创意大赛 （原中国大学生机械工程创新创意大赛-过程装备实践与创新赛、铸造工艺设计赛、材料热处理创新创业赛、起重机创意赛、智能制造大赛）"
+      "raw_name": "中国大学生机械工程创新创意大赛 （原中国大学生机械工程创新创意大赛-过程装备实践与创新赛、铸造工艺设计赛、材料热处理创新创业赛、起重机创意赛、智能制造大赛）",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-37",
@@ -869,7 +1126,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-38",
@@ -884,7 +1143,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-39",
@@ -899,7 +1160,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-40",
@@ -916,7 +1179,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（原RoboCom机器人开发者大赛）",
-      "raw_name": "睿抗机器人开发者大赛(RAICOM) （原RoboCom机器人开发者大赛）"
+      "raw_name": "睿抗机器人开发者大赛(RAICOM) （原RoboCom机器人开发者大赛）",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-41",
@@ -933,7 +1198,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（原“大唐杯”全国大学生移动通信5G技术大赛",
-      "raw_name": "“大唐杯”全国大学生新一代信息通信技术大赛 （原“大唐杯”全国大学生移动通信5G技术大赛"
+      "raw_name": "“大唐杯”全国大学生新一代信息通信技术大赛 （原“大唐杯”全国大学生移动通信5G技术大赛",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-42",
@@ -948,7 +1215,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-43",
@@ -963,7 +1232,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-44",
@@ -984,7 +1255,9 @@
       "aliases": [
         "生命科学竞赛",
         "CULSC"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core"
     },
     {
       "id": "comp-a1-45",
@@ -999,7 +1272,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-46",
@@ -1014,7 +1289,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-47",
@@ -1029,7 +1306,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-48",
@@ -1044,7 +1323,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-49",
@@ -1059,7 +1340,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-50",
@@ -1074,7 +1357,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-51",
@@ -1089,7 +1374,9 @@
         "T 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-52",
@@ -1106,7 +1393,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（ 2023年重新纳入）",
-      "raw_name": "全国大学生节能减排社会实践与科技竞赛（ 2023年重新纳入）"
+      "raw_name": "全国大学生节能减排社会实践与科技竞赛（ 2023年重新纳入）",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-53",
@@ -1123,7 +1412,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（2023年新增）",
-      "raw_name": "“21世纪杯”全国英语演讲比赛 （2023年新增）"
+      "raw_name": "“21世纪杯”全国英语演讲比赛 （2023年新增）",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-54",
@@ -1140,7 +1431,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "iCAN大学生创新创业大赛 (2023年新增)"
+      "raw_name": "iCAN大学生创新创业大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-55",
@@ -1157,7 +1450,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "“工行杯”全国大学生金融科技创新大赛 (2023年新增)"
+      "raw_name": "“工行杯”全国大学生金融科技创新大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-56",
@@ -1174,7 +1469,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "中华经典诵写讲大赛 (2023年新增)"
+      "raw_name": "中华经典诵写讲大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-57",
@@ -1191,7 +1488,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "“外教社杯”全国高校学生跨文化能力大赛 (2023年新增)"
+      "raw_name": "“外教社杯”全国高校学生跨文化能力大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-58",
@@ -1208,7 +1507,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "百度之星·程序设计大赛 (2023年新增)"
+      "raw_name": "百度之星·程序设计大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-59",
@@ -1225,7 +1526,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生工业设计大赛(2023年新增)"
+      "raw_name": "全国大学生工业设计大赛(2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-60",
@@ -1242,7 +1545,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生水利创新设计大赛 (2023年新增)"
+      "raw_name": "全国大学生水利创新设计大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-61",
@@ -1259,7 +1564,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生化工实验大赛 (2023年新增)"
+      "raw_name": "全国大学生化工实验大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-62",
@@ -1276,7 +1583,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生化学实验创新设计大赛 (2023年新增)"
+      "raw_name": "全国大学生化学实验创新设计大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-63",
@@ -1293,7 +1602,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生计算机系统能力大赛 (2023年新增)"
+      "raw_name": "全国大学生计算机系统能力大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-64",
@@ -1310,7 +1621,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生花园设计建造竞赛 (2023年新增)"
+      "raw_name": "全国大学生花园设计建造竞赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-65",
@@ -1327,7 +1640,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生物联网设计竞赛 (2023年新增)"
+      "raw_name": "全国大学生物联网设计竞赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-66",
@@ -1344,7 +1659,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生信息安全与对抗技术竞赛 (2023年新增)"
+      "raw_name": "全国大学生信息安全与对抗技术竞赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-67",
@@ -1361,7 +1678,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生测绘学科创新创业智能大赛 (2023年新增)"
+      "raw_name": "全国大学生测绘学科创新创业智能大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-68",
@@ -1378,7 +1697,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生统计建模大赛 (2023年新增)"
+      "raw_name": "全国大学生统计建模大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-69",
@@ -1395,7 +1716,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生能源经济学术创意大赛 (2023年新增)"
+      "raw_name": "全国大学生能源经济学术创意大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-70",
@@ -1412,7 +1735,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生基础医学创新研究暨实验设计论坛（大赛） (2023年新增)"
+      "raw_name": "全国大学生基础医学创新研究暨实验设计论坛（大赛） (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-71",
@@ -1429,7 +1754,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国大学生数字媒体科技作品及创意竞赛 (2023年新增)"
+      "raw_name": "全国大学生数字媒体科技作品及创意竞赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-72",
@@ -1446,7 +1773,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国本科院校税收风险管控案例大赛 (2023年新增)"
+      "raw_name": "全国本科院校税收风险管控案例大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-73",
@@ -1463,7 +1792,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国企业模拟竞赛大赛 (2023年新增)"
+      "raw_name": "全国企业模拟竞赛大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-74",
@@ -1480,7 +1811,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "全国高等院校数智化企业经营沙盘大赛 (2023年新增)"
+      "raw_name": "全国高等院校数智化企业经营沙盘大赛 (2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-75",
@@ -1497,7 +1830,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（2023年新增）",
-      "raw_name": "全国数字建筑创新应用大赛（2023年新增）"
+      "raw_name": "全国数字建筑创新应用大赛（2023年新增）",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-76",
@@ -1514,7 +1849,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "（2023年新增）",
-      "raw_name": "全球校园人工智能算法精英大赛（2023年新增）"
+      "raw_name": "全球校园人工智能算法精英大赛（2023年新增）",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-77",
@@ -1531,7 +1868,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "国际大学生智能农业装备创新大赛(2023年新增)"
+      "raw_name": "国际大学生智能农业装备创新大赛(2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a1-78",
@@ -1548,7 +1887,9 @@
         "非生物类·综测折半"
       ],
       "tail_note": "(2023年新增)",
-      "raw_name": "“科云杯”全国大学生财会职业能力大赛(2023年新增)"
+      "raw_name": "“科云杯”全国大学生财会职业能力大赛(2023年新增)",
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-79",
@@ -1567,7 +1908,9 @@
       ],
       "tail_note": "(高职赛)",
       "raw_name": "全国职业院校技能大赛(高职赛)",
-      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。"
+      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-80",
@@ -1586,7 +1929,9 @@
       ],
       "tail_note": "(高职赛）",
       "raw_name": "全国大学生机器人大赛-RoboTac(高职赛）",
-      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。"
+      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-81",
@@ -1605,7 +1950,9 @@
       ],
       "tail_note": "（高职赛）",
       "raw_name": "世界技能大赛（高职赛）",
-      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。"
+      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-82",
@@ -1624,7 +1971,9 @@
       ],
       "tail_note": "（高职赛）",
       "raw_name": "世界技能大赛中国选拔赛（高职赛）",
-      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。"
+      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-83",
@@ -1643,7 +1992,9 @@
       ],
       "tail_note": "（2023年新增高职赛）",
       "raw_name": "一带一路暨金砖国家技能发展与技术创新大赛（2023年新增高职赛）",
-      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。"
+      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a1-84",
@@ -1662,7 +2013,9 @@
       ],
       "tail_note": "（2023年新增高职赛）",
       "raw_name": "码蹄杯全国职业院校程序设计大赛（2023年新增高职赛）",
-      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。"
+      "note": "该条为高职赛道（职业院校），本科生一般不适用，仅作名录完整性收录。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-01",
@@ -1678,7 +2031,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-02",
@@ -1694,7 +2049,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-03",
@@ -1710,7 +2067,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-04",
@@ -1726,7 +2085,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-05",
@@ -1742,7 +2103,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-06",
@@ -1758,7 +2121,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-07",
@@ -1774,7 +2139,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-08",
@@ -1790,7 +2157,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-09",
@@ -1806,7 +2175,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-10",
@@ -1822,7 +2193,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-11",
@@ -1838,7 +2211,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-12",
@@ -1854,7 +2229,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-13",
@@ -1870,7 +2247,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-14",
@@ -1886,7 +2265,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-15",
@@ -1902,7 +2283,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a2-16",
@@ -1918,7 +2301,9 @@
         "名录",
         "研究生赛事（本科生适用范围待确认）"
       ],
-      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。"
+      "note": "研究生创新实践系列大赛，主要面向研究生；本科生能否参加与计分以当年学院名录为准。",
+      "undergrad_eligible": false,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-01",
@@ -1933,7 +2318,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-02",
@@ -1948,7 +2335,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-03",
@@ -1963,7 +2352,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-04",
@@ -1978,7 +2369,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a3-05",
@@ -1996,7 +2389,9 @@
       ],
       "aliases": [
         "英语演讲比赛"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a3-06",
@@ -2011,7 +2406,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-07",
@@ -2026,7 +2423,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-08",
@@ -2041,7 +2440,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "general"
     },
     {
       "id": "comp-a3-09",
@@ -2056,7 +2457,9 @@
         "B 类",
         "名录",
         "非生物类·综测折半"
-      ]
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary"
     },
     {
       "id": "comp-a3-10",
@@ -2075,6 +2478,285 @@
       "aliases": [
         "生化大赛",
         "生物化学实验技能大赛"
+      ],
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core"
+    },
+    {
+      "id": "comp-a4-01",
+      "seq": 1,
+      "appendix": 4,
+      "tier": "T2",
+      "name": "国际基因工程机器大赛（iGEM）",
+      "raw_name": "International Genetically Engineered Machine Competition (iGEM)",
+      "aliases": [
+        "iGEM",
+        "国际基因工程机器大赛",
+        "SCAU-China"
+      ],
+      "level": "国际级",
+      "organizer": "iGEM Foundation（华农生科院牵头组建 SCAU-China 校队）",
+      "profile": "igem",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年 11–12 月校队招新，次年 10–11 月全球总决赛",
+      "eligibility": "生物技术、生物科学、理科基地班及跨学院本科生（分湿实验/干实验/人类实践/美工组）",
+      "url": "https://life.scau.edu.cn/xstz/list.htm",
+      "note": "合成生物学领域国际顶级赛事，华南农办〔2022〕38号第四条单列执行，生科院推免细则明确给分。",
+      "tags": [
+        "具体赛事",
+        "T2 类",
+        "生物核心",
+        "iGEM",
+        "生科院强烈推荐"
+      ]
+    },
+    {
+      "id": "comp-a4-02",
+      "seq": 2,
+      "appendix": 4,
+      "tier": "A",
+      "name": "中国大学生合成生物学创新赛（Synbio Challenges）",
+      "raw_name": "合成生物学创新赛",
+      "aliases": [
+        "合成生物学竞赛",
+        "Synbio Challenges",
+        "全国大学生合成生物学竞赛"
+      ],
+      "level": "国家级",
+      "organizer": "中国生物工程学会合成生物学分会等",
+      "profile": "bio-a",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年 3–5 月报名，7–8 月决赛",
+      "eligibility": "生命科学学院三个专业本科生均可组队参赛（常规赛道/细菌博弈/蛋白设计等）",
+      "url": "https://life.scau.edu.cn/xstz/list.htm",
+      "note": "生科院 2026 推免综合评价细则明确列为 A 类赛事，是生科院本科生高性价比专业赛事。",
+      "tags": [
+        "具体赛事",
+        "A 类",
+        "生物核心",
+        "合成生物学",
+        "生科院强烈推荐"
+      ]
+    },
+    {
+      "id": "comp-a4-03",
+      "seq": 3,
+      "appendix": 4,
+      "tier": "T",
+      "name": "全国大学生职业规划大赛",
+      "raw_name": "全国大学生职业规划大赛（成长赛道 / 就业赛道）",
+      "aliases": [
+        "职业规划大赛",
+        "职规赛",
+        "大学生职业规划大赛"
+      ],
+      "level": "国家级",
+      "organizer": "教育部 / 广东省教育厅 / 华南农业大学招生就业处与生科院",
+      "profile": "nonbio-t2",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary",
+      "timing": "每年 10–11 月院赛/校赛，次年 3–4 月省赛/国赛",
+      "eligibility": "大一至大三报成长赛道，大三/大四报就业赛道；全员可参加",
+      "url": "https://life.scau.edu.cn/2026/1124/c19099a452285/page.htm",
+      "note": "教育部主办的国家级常设赛事，生科院每年 10–11 月组织院赛选拔（非生物类按综测 50% 折算口径）。",
+      "tags": [
+        "具体赛事",
+        "T 类",
+        "全员可报",
+        "职业规划"
+      ]
+    },
+    {
+      "id": "comp-a4-04",
+      "seq": 4,
+      "appendix": 4,
+      "tier": "B",
+      "name": "广东省科技创新战略专项资金（“攀登计划”）",
+      "raw_name": "广东省大学生科技创新培育专项资金（攀登计划）",
+      "aliases": [
+        "攀登计划",
+        "广东省攀登计划",
+        "大学生科技创新培育专项资金"
+      ],
+      "level": "省级",
+      "organizer": "共青团广东省委员会 / 华南农业大学校团委与生命科学学院",
+      "profile": "prov-scitech",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年 11 月院内遴选推荐，次年 1–3 月省级立项资助",
+      "eligibility": "在校本科生科研团队（自然科学类学术论文、科技发明制作等），须有指导教师",
+      "url": "https://life.scau.edu.cn/2026/1109/c19099a450872/page.htm",
+      "note": "广东省高校高含金量本科生科研资助项目，生科院学生依托实验室课题申报通过率高，常与挑战杯联动。",
+      "tags": [
+        "具体赛事",
+        "省级科创",
+        "生物核心",
+        "攀登计划",
+        "生科院强烈推荐"
+      ]
+    },
+    {
+      "id": "comp-a4-05",
+      "seq": 5,
+      "appendix": 4,
+      "tier": "校级",
+      "name": "华南农业大学“丁颖杯”大学生课外学术科技作品竞赛",
+      "raw_name": "华南农业大学“丁颖杯”暨“挑战杯”校内选拔赛",
+      "aliases": [
+        "丁颖杯",
+        "华农丁颖杯"
+      ],
+      "level": "校级",
+      "organizer": "共青团华南农业大学委员会 / 生命科学学院",
+      "profile": "school-comp",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年 10–11 月院内选拔与校赛评审",
+      "eligibility": "生命科学学院本科生均可个人或团队申报（自然科学类学术论文/科技发明制作）",
+      "url": "https://life.scau.edu.cn/2026/1110/c19099a451027/page.htm",
+      "note": "华农校内最高规格学术科技竞赛，优胜项目直接推荐“挑战杯”省赛及国赛。",
+      "tags": [
+        "具体赛事",
+        "校级重点",
+        "生物核心",
+        "丁颖杯"
+      ]
+    },
+    {
+      "id": "comp-a4-06",
+      "seq": 6,
+      "appendix": 4,
+      "tier": "校级",
+      "name": "华南农业大学“创客杯”大学生创新大赛",
+      "raw_name": "华南农业大学“创客杯”大学生创新大赛（含产业命题赛道）",
+      "aliases": [
+        "创客杯",
+        "华农创客杯"
+      ],
+      "level": "校级",
+      "organizer": "华南农业大学创新创业学院",
+      "profile": "school-comp",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary",
+      "timing": "每年 6–12 月分赛道启动，衔接次年国创大赛",
+      "eligibility": "在校本科生跨学院组队参赛",
+      "url": "https://cxcyxy.scau.edu.cn/4449/list.htm",
+      "note": "创新创业学院主办的校级双创旗舰赛，为中国国际大学生创新大赛（原互联网+）提前孵化项目。",
+      "tags": [
+        "具体赛事",
+        "校级重点",
+        "双创"
+      ]
+    },
+    {
+      "id": "comp-a4-07",
+      "seq": 7,
+      "appendix": 4,
+      "tier": "B",
+      "name": "全国大学生英语竞赛（NECCS）",
+      "raw_name": "全国大学生英语竞赛（C类非英语专业本科生）",
+      "aliases": [
+        "NECCS",
+        "大英赛",
+        "全国大学生英语竞赛"
+      ],
+      "level": "国家级",
+      "organizer": "高等学校大学外语教学指导委员会 / 华南农业大学外国语学院",
+      "profile": "nonbio-b",
+      "undergrad_eligible": true,
+      "bio_relevance": "interdisciplinary",
+      "timing": "每年 2–3 月报名，4 月初赛，5 月省级决赛",
+      "eligibility": "生科院非英语专业本科生报 C 类，零门槛个人参赛",
+      "url": "https://sfs.scau.edu.cn/xstzcscj/list.htm",
+      "note": "外语类个人常规赛，生科院综测按非生物类 50% 折算，具体以当年学院综测细则为准。",
+      "tags": [
+        "具体赛事",
+        "外语竞赛",
+        "个人参赛"
+      ]
+    },
+    {
+      "id": "comp-a4-08",
+      "seq": 8,
+      "appendix": 4,
+      "tier": "B",
+      "name": "全国大学生生物医学工程创新设计竞赛",
+      "raw_name": "全国大学生生物医学工程创新设计竞赛",
+      "aliases": [
+        "生物医学工程创新设计竞赛",
+        "生医工竞赛"
+      ],
+      "level": "国家级",
+      "organizer": "中国生物医学工程学会",
+      "profile": "bio-b",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年 3–5 月报名，7–8 月决赛",
+      "eligibility": "生物技术、生物科学、理科基地班本科生组队（可与工科/信息学院联合组队）",
+      "url": "https://life.scau.edu.cn/xstz/list.htm",
+      "note": "贴近生物医药与检测仪器研发的全国性专业赛事；具体级别认定以当年学校/学院通知为准。",
+      "tags": [
+        "具体赛事",
+        "生物交叉",
+        "生物医药"
+      ]
+    },
+    {
+      "id": "comp-a4-09",
+      "seq": 9,
+      "appendix": 4,
+      "tier": "院级",
+      "name": "生命科学学院实验室安全知识与技能竞赛",
+      "raw_name": "生命科学学院实验室安全技能大赛",
+      "aliases": [
+        "实验室安全大赛",
+        "生科院实验室安全竞赛"
+      ],
+      "level": "院级",
+      "organizer": "华南农业大学生命科学学院",
+      "profile": "college-bio",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年秋季学期（9–11 月）",
+      "eligibility": "生命科学学院全体本科生（尤其推荐大一大二新生）",
+      "url": "https://life.scau.edu.cn/xstz/list.htm",
+      "note": "院级专业特色竞赛，按生科院综测细则院级档（2/1/0.5）加分。",
+      "tags": [
+        "具体赛事",
+        "院级",
+        "生物核心",
+        "新生友好"
+      ]
+    },
+    {
+      "id": "comp-a4-10",
+      "seq": 10,
+      "appendix": 4,
+      "tier": "院级",
+      "name": "生命科学学院生物绘图 / 标本制作与微景观大赛",
+      "raw_name": "生命科学学院生物绘图、微观摄影、标本制作与微景观创作大赛",
+      "aliases": [
+        "生物绘图大赛",
+        "标本制作大赛",
+        "微景观大赛",
+        "微观摄影大赛"
+      ],
+      "level": "院级",
+      "organizer": "华南农业大学生命科学学院团委学生会",
+      "profile": "college-bio",
+      "undergrad_eligible": true,
+      "bio_relevance": "life_core",
+      "timing": "每年春季/秋季学院科技文化节期间",
+      "eligibility": "生命科学学院全体本科生个人或小组参赛",
+      "url": "https://life.scau.edu.cn/10123/list.htm",
+      "note": "生科院传统科普与专业兴趣赛事，按院级竞赛/美育活动档计入综测。",
+      "tags": [
+        "具体赛事",
+        "院级",
+        "生物核心",
+        "新生友好"
       ]
     }
   ]

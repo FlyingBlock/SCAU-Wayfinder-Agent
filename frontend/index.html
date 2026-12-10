@@ -48,33 +48,69 @@
           <div class="chat-inner">
             <div class="chat-empty" id="chat-empty">
               <h2>今天想了解点什么？</h2>
-              <div class="sub2">华南农大校内通知与公开信息检索 · 正文只标 [n] 引用 ·
-                找到的链接全在右侧「引用来源」栏 · 计算器在左侧栏</div>
+              <div class="sub2">Agent 自主循环检索 · 华农官方通知列表实时抓取 · Word/Excel/PPT/PDF/TXT 解析 ·
+                无本地语料也能直接搜索 · 链接统一收在右侧「引用来源」栏</div>
               <div class="chat-sugs">
                 <button class="sug" type="button" data-q="生物专业可以参加什么竞赛？走什么发展路线？"><span class="ic" data-icon="compass"></span>生物专业竞赛与发展路线</button>
-                <button class="sug" type="button" data-q="生命科学学院保研条件和时间线是什么？"><span class="ic" data-icon="gradCap"></span>保研条件与时间线</button>
-                <button class="sug" type="button" data-q="生物化学实验技能大赛怎么报名？往年什么时候办？"><span class="ic" data-icon="flask"></span>生化大赛怎么报名</button>
-                <button class="sug" type="button" data-q="大创项目什么时候申报？需要什么条件？"><span class="ic" data-icon="bulb"></span>大创申报</button>
+                <button class="sug" type="button" data-q="帮我查一下华农本科生院教务公告最近有哪些竞赛或保研相关通知？"><span class="ic" data-icon="gradCap"></span>查教务公告最新通知</button>
+                <button class="sug" type="button" data-q="外国语学院学生通知里最近有什么外语类比赛或活动可以参加？"><span class="ic" data-icon="flask"></span>查外院近期竞赛活动</button>
+                <button class="sug" type="button" data-q="大创项目什么时候申报？按已核验名录怎么加分？"><span class="ic" data-icon="bulb"></span>大创申报与加分</button>
+              </div>
+              <div class="rag-intro">
+                <div class="rag-intro-hd">
+                  <span class="rag-dot"></span>
+                  <b>RAG 先检后答 · 每条数据可溯源</b>
+                  <span class="rag-sub">适配 4K/8K 短上下文模型</span>
+                </div>
+                <div class="rag-flow">
+                  <span class="rf-node"><b>① 实时抓取</b><span>官网 / 权威源 / 附件</span></span>
+                  <span class="rf-sep"></span>
+                  <span class="rf-node"><b>② 父子块入库</b><span>小块精准找 · 父块全语境</span></span>
+                  <span class="rf-sep"></span>
+                  <span class="rf-node"><b>③ 权威×时效精排</b><span>校园同义词 · 官方优先</span></span>
+                  <span class="rf-sep"></span>
+                  <span class="rf-node"><b>④ 数值日期核验</b><span>对照原文校验 [n]</span></span>
+                </div>
+                <details class="rag-explain">
+                  <summary>了解 RAG 真实性保障与短上下文原理</summary>
+                  <div class="rag-explain-bd">
+                    <div>• <b>先检索再作答</b>：抓取的华农通知、全网权威官网（如 iGEM 官网与战队 Wiki）及上传的 Word/Excel/PPT/PDF 会自动按页/章节切分为 <b>Parent-Child 父子块</b> 进入本次会话 RAG 知识库。</div>
+                    <div>• <b>权威与时效加权</b>：内置华农/高教同义词扩展（如「保研↔推免」「大创↔创新创业训练计划」），检索结果自动按 <b>权威分级(S/A/B/C) × 时效性</b> 重排。</div>
+                    <div>• <b>短上下文自适应</b>：遇到 4K/8K 小窗口模型时，旧轮次冗长工具输出会自动压缩为摘要，原文保留在 RAG 中按需 `rag_search` 精查，避免溢出。</div>
+                    <div>• <b>声明级核验</b>：回答生成后自动比对正文带 `[n]` 句子的日期与分值是否在对应 `[n]` 原文中真实出现，未匹配项会在右侧栏高亮提醒复核。</div>
+                  </div>
+                </details>
               </div>
             </div>
+            <div class="rag-lab" id="rag-lab" aria-label="RAG 核心算法科普演示台"></div>
             <div class="msgs" id="msgs"></div>
           </div>
         </div>
         <div class="composer">
           <div class="inner">
-            <div class="cbox">
-              <textarea id="q" rows="1" placeholder="给 SCAU Wayfinder 发送消息，例如：生物专业可以参加什么竞赛？"></textarea>
+            <div class="upload-bar hide" id="upload-bar"></div>
+            <div class="cbox" id="cbox">
+              <button type="button" class="attach-btn" id="upload-btn"
+                      title="上传文档解析（Word / Excel / PPT / PDF / TXT / 图片 / ZIP）"
+                      data-icon="paperclip"></button>
+              <input type="file" id="upload-input" multiple hidden
+                     accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx,.txt,.md,.zip,.rar,.png,.jpg,.jpeg,.webp">
+              <textarea id="q" rows="1" placeholder="给 SCAU Wayfinder Agent 发送消息，支持多轮追问或拖入 Word/Excel/PPT/PDF/TXT 文档…"></textarea>
               <button class="send" id="go" title="发送（Enter）" data-icon="send"></button>
             </div>
             <div class="crow">
+              <button type="button" class="link-btn" id="new-chat">新对话</button>
               <button type="button" id="find">只检索不生成</button>
-              <label>补检索轮数
-                <select id="rounds"><option>1</option><option selected>2</option><option>3</option></select>
+              <button type="button" class="link-btn" id="channels-btn" title="查看内置的华南农业大学官方活动/竞赛通知列表页存档">官方列表存档</button>
+              <label>最大步数
+                <select id="steps"><option value="6">6 步</option><option value="8" selected>8 步</option><option value="12">12 步</option><option value="16">16 步</option></select>
               </label>
-              <label><input type="checkbox" id="dry"> 仅检索验证（不调模型，不花 token）</label>
+              <label title="把计算器里已填的专业、成绩与活动篮发给 Agent，便于直接算 GPA/综测/门槛"><input type="checkbox" id="use-calc" checked> 结合我的成绩与活动篮</label>
+              <label title="开启或关闭界面中的 RAG 科普动画与微动效"><input type="checkbox" id="toggle-anim" checked> 显示动画</label>
+              <label><input type="checkbox" id="dry"> 仅检索验证</label>
               <span style="margin-left:auto"></span>
-              <span class="ex" data-q="生物专业毕业后主要去哪就业？">生物就业去向</span>
-              <span class="ex" data-q="推免需要哪些材料？">推免材料</span>
+              <span class="ex" data-q="帮我算一下如果我参加挑战杯拿省级一等奖，能加多少综测和推免分？">查赛事加分</span>
+              <span class="ex" data-q="华农最近有哪些创新创业学院或校团委发布的活动和竞赛？">查近期校内活动</span>
             </div>
           </div>
         </div>
@@ -89,7 +125,7 @@
         <div class="sources-body" id="sources-body">
           <div class="src-item ghost">还没有检索结果 —— 提一个问题，找到的资料链接会全部列在这里。</div>
         </div>
-        <div class="sources-foot">正文里只有 <b>[n]</b> 标号；本栏汇总本次检索命中的全部链接。</div>
+        <div class="sources-foot">正文仅留 <b>[n]</b> 标号；网页与文档均先切块入会话 <b>RAG</b>，回答中的日期与分值自动对照本栏原文核验。</div>
       </aside>
     </div>
   </section>

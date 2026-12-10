@@ -178,6 +178,24 @@ def env_file_shadowed_keys(env_file: Path | None = None, *,
             if k in env and str(env[k]).strip() != v.strip()}
 
 
+def _infer_context_window(model: str) -> int:
+    """当未显式配置 LLM_CONTEXT_WINDOW 时，按常见模型名保守估算上下文窗口大小。"""
+    m = (model or "").strip().lower()
+    if not m:
+        return 32768
+    import re as _re
+    hit = _re.search(r"(?:^|[-_/:])(\d{1,3})k(?:$|[-_/:])", m)
+    if hit:
+        k = int(hit.group(1))
+        if 2 <= k <= 256:
+            return k * 1024
+    if any(t in m for t in ("gpt-3.5", "4096", "phi-3-mini", "llama-3-8b", "llama3:8b", "gemma:2b", "gemma:7b")):
+        return 8192
+    if any(t in m for t in ("deepseek", "gpt-4o", "qwen-plus", "qwen-max", "qwen-turbo", "qwen2.5", "glm-4", "claude", "gemini")):
+        return 65536
+    return 32768
+
+
 @dataclass
 class LLMSettings:
     api_key: str = ""
@@ -189,6 +207,9 @@ class LLMSettings:
     # 8192 仍可能被截断（agent._generate 会据此翻倍重试）。想固定更大就直接设
     # LLM_MAX_TOKENS。
     max_tokens: int = 8192
+    # 模型总上下文窗口（输入 + 输出，单位 token）。用于 RAG 分块与短上下文模型自适应压缩；
+    # 4K/8K 模型可通过 LLM_CONTEXT_WINDOW=4096 或 8192 显式指定。
+    context_window: int = 32768
     timeout: int = 180
 
     @classmethod
@@ -197,12 +218,15 @@ class LLMSettings:
         key = getenv("LLM_API_KEY") or getenv("DEEPSEEK_API_KEY") or getenv("OPENAI_API_KEY")
         base = getenv("LLM_BASE_URL") or getenv("DEEPSEEK_BASE_URL") or "https://api.deepseek.com"
         model = getenv("LLM_MODEL") or getenv("DEEPSEEK_MODEL") or "deepseek-chat"
+        raw_ctx = getenv("LLM_CONTEXT_WINDOW")
+        ctx_win = int(raw_ctx) if raw_ctx.isdigit() and int(raw_ctx) >= 2048 else _infer_context_window(model)
         return cls(
             api_key=key,
             base_url=base.rstrip("/"),
             model=model,
             temperature=float(getenv("LLM_TEMPERATURE", "0") or 0),
             max_tokens=int(getenv("LLM_MAX_TOKENS", "8192") or 8192),
+            context_window=ctx_win,
         )
 
     @property

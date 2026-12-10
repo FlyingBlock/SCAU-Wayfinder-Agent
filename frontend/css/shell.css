@@ -93,7 +93,7 @@
   .chat-main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
   .chat-scroll{flex:1;min-height:0;overflow-y:auto;padding:26px 20px 8px}
   .chat-inner{max-width:760px;margin:0 auto}
-  .chat-empty{padding:5vh 4px 22px;text-align:center;color:var(--mut)}
+  .chat-empty{padding:2.5vh 0 12px;text-align:center;color:var(--mut)}
   .chat-empty h2{font-size:25px;color:var(--fg);margin:0 0 8px;font-weight:650}
   .chat-empty .sub2{font-size:13.5px;margin-bottom:20px}
   .chat-sugs{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
@@ -116,7 +116,8 @@
   .ans table{border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto}
   .ans th,.ans td{border:1px solid var(--bd);padding:6px 10px;text-align:left}
   .ans th{background:var(--soft)}
-  .ans code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .ans code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px;
+            font-family:Consolas,"Courier New",monospace}
   .ans a{color:var(--acc)}
   .ans .err-line{margin-top:10px}
   /* 正文里的 [n]：只留标号，链接点开是右栏那条来源 */
@@ -229,6 +230,13 @@
               border:1px solid #eeddaa;border-radius:7px;padding:6px 8px}
   .chipm{font-size:11.5px;padding:1px 7px;border-radius:99px;border:1px solid var(--bd);
          background:var(--soft);color:var(--mut);white-space:nowrap}
+  .chipm.tier-S{color:var(--ok);border-color:#b7e0c2;background:var(--okbg);font-weight:600}
+  .chipm.tier-A{color:var(--acc);border-color:var(--accbd);background:var(--accbg);font-weight:600}
+  .chipm.tier-B{color:var(--warn);border-color:#eeddaa;background:var(--warnbg)}
+  .chipm.tier-C{color:var(--err);border-color:#f3c0c0;background:var(--errbg)}
+  .chipm.fresh-ok{color:var(--ok);border-color:#b7e0c2;background:var(--okbg)}
+  .chipm.fresh-warn{color:var(--warn);border-color:#eeddaa;background:var(--warnbg)}
+  .chipm.trust{color:var(--fg);font-weight:600}
   .tierx{font-weight:700;font-size:11.5px;padding:1px 8px;border-radius:99px}
   .tierx.T{color:var(--err);border:1px solid #f3c0c0;background:var(--errbg)}
   .tierx.A{color:var(--warn);border:1px solid #eeddaa;background:var(--warnbg)}
@@ -297,7 +305,7 @@
         border-top-color:var(--acc);border-radius:50%;animation:r .8s linear infinite;vertical-align:-1px}
   @keyframes r{to{transform:rotate(360deg)}}
   .small{font-size:12.5px;color:var(--mut)}
-  .mono{font-family:ui-monospace,Consolas,monospace}
+  .mono{font-family:Consolas,"Courier New",monospace}
 
   /* ============================ ⚙️ 设置弹窗 ============================ */
   .bd{position:fixed;inset:0;background:rgba(31,35,40,.45);z-index:50;overflow:auto;
@@ -349,3 +357,405 @@
   .ic-acc{color:var(--acc)}
   .acard .foot a.mini,.acard .foot button,.att-box .foot a.mini,
   #refresh-online{display:inline-flex;align-items:center;gap:5px}
+
+  /* ============================ Agent 步骤、上传与官方列表 ============================ */
+  .cbox.dragover{border-color:var(--acc);background:var(--accbg)}
+  .attach-btn{flex:0 0 auto;width:32px;height:32px;padding:0;border:1px solid transparent;
+              background:none;color:var(--mut);border-radius:50%;cursor:pointer;
+              display:flex;align-items:center;justify-content:center;font-size:15px}
+  .attach-btn:hover{background:var(--hover);color:var(--acc)}
+  .link-btn{background:none;border:0;padding:0;color:var(--acc);font:inherit;cursor:pointer;
+            text-decoration:underline dotted}
+  .link-btn:disabled{color:var(--mut);cursor:not-allowed}
+  .upload-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px;padding:0 4px}
+  .up-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;
+           border:1px solid var(--accbd);background:var(--bg);font-size:12px;color:var(--fg);
+           max-width:100%}
+  .up-chip.err{border-color:#f3c0c0;background:var(--errbg);color:var(--err)}
+  .up-chip .nm{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .up-chip .mt{color:var(--mut);font-size:11px}
+  .up-chip .rm{border:0;background:none;color:var(--mut);cursor:pointer;padding:0 2px;
+               font-size:13px;line-height:1;font-weight:700}
+  .up-chip .rm:hover{color:var(--err)}
+  .agent-steps{margin-bottom:10px;border:1px solid var(--bd);border-radius:10px;
+               background:var(--bg);font-size:12.5px}
+  .agent-steps>summary{cursor:pointer;padding:7px 11px;color:var(--mut);font-weight:600;
+                       display:flex;align-items:center;gap:7px;user-select:none}
+  .agent-steps>summary .cnt-tag{margin-left:auto;font-weight:400;font-size:11.5px;color:var(--mut)}
+  .agent-steps-list{border-top:1px solid var(--bd);padding:6px 10px;display:flex;
+                    flex-direction:column;gap:5px;max-height:220px;overflow-y:auto}
+  .astep{display:flex;align-items:flex-start;gap:7px;line-height:1.45;color:var(--fg)}
+  .astep .st-ic{flex:0 0 16px;margin-top:2px;display:inline-flex;justify-content:center}
+  .astep .st-bd{flex:1;min-width:0;word-break:break-word}
+  .astep .st-lb{font-weight:600;margin-right:5px}
+  .astep .st-arg{color:var(--mut);font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+  .astep .st-res{color:var(--mut);font-size:12px;margin-top:1px}
+  .astep.fail .st-res{color:var(--err)}
+  .ch-filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .ch-filter input{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--bd);
+                   border-radius:8px;font:inherit}
+  .ch-filter select{padding:7px 8px;border:1px solid var(--bd);border-radius:8px;
+                    font:inherit;background:var(--bg);color:var(--fg)}
+
+  /* ============================ RAG 说明、流水线动画与默认折叠思考流 ============================ */
+  .rag-intro{margin-top:20px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;
+             background:var(--bg);text-align:left;width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+  .rag-intro-hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg);flex-wrap:wrap}
+  .rag-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);
+           box-shadow:0 0 0 3px var(--okbg);flex:0 0 auto}
+  .rag-sub{margin-left:auto;font-size:11.5px;color:var(--mut);background:var(--soft);
+           border:1px solid var(--bd);border-radius:99px;padding:1px 8px}
+  .rag-flow{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .rf-node{flex:1 1 120px;display:flex;flex-direction:column;gap:2px;padding:6px 8px;
+           border:1px solid var(--bd);border-radius:8px;background:var(--soft);font-size:11.5px}
+  .rf-node b{color:var(--fg);font-weight:650;font-size:12px}
+  .rf-node span{color:var(--mut);font-size:11px;line-height:1.35}
+  .rf-sep{width:14px;height:2px;border-radius:2px;background:var(--accbd);flex:0 0 14px;
+          position:relative;overflow:hidden}
+  .rf-sep::after{content:'';position:absolute;inset:0;
+                 background:linear-gradient(90deg,transparent,var(--acc),transparent);
+                 animation:ragFlow 2.6s linear infinite}
+  .rag-explain{margin-top:9px;font-size:12px;color:var(--mut)}
+  .rag-explain>summary{cursor:pointer;color:var(--acc);user-select:none;font-weight:500}
+  .rag-explain-bd{margin-top:7px;padding:8px 10px;border-radius:8px;background:var(--soft);
+                  border:1px solid var(--bd);line-height:1.65;display:flex;flex-direction:column;gap:4px}
+  .rag-explain-bd b{color:var(--fg)}
+
+  /* 工具调用框顶部 4 阶段 RAG 流水线进度轨 */
+  .rag-rail{display:flex;align-items:center;gap:5px;padding:6px 11px;
+            border-top:1px solid var(--bd);background:var(--soft);flex-wrap:wrap;font-size:11.5px}
+  .rr-step{display:inline-flex;align-items:center;gap:5px;color:var(--mut);transition:color .2s}
+  .rr-dot{width:7px;height:7px;border-radius:50%;background:var(--bd);transition:background .2s,transform .2s}
+  .rr-step.active{color:var(--acc);font-weight:600}
+  .rr-step.active .rr-dot{background:var(--acc);animation:ragPulse 1.3s ease-out infinite}
+  .rr-step.done{color:var(--ok);font-weight:550}
+  .rr-step.done .rr-dot{background:var(--ok);animation:ragPop .28s ease}
+  .rr-step.warn{color:var(--warn);font-weight:600}
+  .rr-step.warn .rr-dot{background:var(--warn);animation:ragPop .28s ease}
+  .rr-line{flex:0 1 20px;min-width:10px;height:2px;border-radius:2px;background:var(--bd);
+           position:relative;overflow:hidden;transition:background .25s}
+  .rr-line.lit{background:#9ad2a9}
+  .rr-line.flowing{background:var(--accbd)}
+  .rr-line.flowing::after{content:'';position:absolute;inset:0;
+                          background:linear-gradient(90deg,transparent,var(--acc),transparent);
+                          animation:ragFlow 1.1s linear infinite}
+  .rr-stat{margin-left:auto;font-size:11px;color:var(--mut);font-family:ui-monospace,Consolas,monospace}
+  .rr-stat.bump{animation:ragBump .35s ease;color:var(--acc)}
+
+  /* 工具调用框内的思考流式输出（默认折叠） */
+  .astep-think{border:1px solid var(--bd);border-radius:8px;background:var(--soft);
+               margin:2px 0;overflow:hidden}
+  .astep-think>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;
+                       padding:5px 9px;font-size:12px;color:var(--mut);user-select:none}
+  .astep-think>summary::-webkit-details-marker{display:none}
+  .astep-think>summary::after{content:'▸';font-size:11px;color:var(--mut);transition:transform .16s}
+  .astep-think[open]>summary::after{transform:rotate(90deg)}
+  .astep-think .tk-dot{width:7px;height:7px;border-radius:50%;background:var(--bd);flex:0 0 auto}
+  .astep-think.streaming .tk-dot{background:var(--acc);animation:ragPulse 1.2s ease-out infinite}
+  .astep-think.done .tk-dot{background:var(--ok)}
+  .astep-think .tk-lb{font-weight:600;color:var(--fg);flex:0 0 auto}
+  .astep-think .tk-prev{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+                        font-size:11.5px;color:var(--mut);opacity:.85}
+  .astep-think .tk-len{flex:0 0 auto;font-size:11px;color:var(--mut);font-family:ui-monospace,Consolas,monospace}
+  .astep-think .tk-body{border-top:1px dashed var(--bd);padding:7px 10px;background:var(--bg);
+                        max-height:160px;overflow-y:auto;font-size:12px;line-height:1.6;
+                        color:var(--mut);white-space:pre-wrap;word-break:break-word}
+  .astep-think .tk-cur{display:none;width:5px;height:.95em;background:var(--acc);
+                       vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+  .astep-think.streaming .tk-cur{display:inline-block}
+  .astep.rag-compact-note{padding:3px 6px;border-radius:6px;background:var(--accbg);
+                          animation:ragFadeIn .28s ease}
+
+  /* 右侧「引用来源」RAG 核验卡扫光、来源淡入与点击 [n] 脉冲联动 */
+  .src-item.grounding-card{position:relative;overflow:hidden;border-left-width:3px}
+  .src-item.grounding-card.verify-ok{border-left-color:var(--ok);background:linear-gradient(90deg,var(--okbg),var(--bg) 55%)}
+  .src-item.grounding-card.verify-warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warnbg),var(--bg) 55%)}
+  .src-item.grounding-card::after{content:'';position:absolute;inset:0;pointer-events:none;
+                                  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+                                  transform:translateX(-120%);animation:ragSweep .9s ease forwards}
+  .src-item.src-enter{animation:ragFadeIn .26s ease both}
+  .src-item.src-enter:nth-child(3){animation-delay:.04s}
+  .src-item.src-enter:nth-child(4){animation-delay:.08s}
+  .src-item.src-enter:nth-child(5){animation-delay:.12s}
+  .src-item.src-enter:nth-child(6){animation-delay:.16s}
+  .src-item.cite-flash{animation:citeFlash 1.2s ease}
+
+  /* 工具调用框内的实时 RAG 可视化动画舞台 + 源码科普折叠 */
+  .rag-stage{display:flex;flex-direction:column;gap:6px;padding:7px 11px;border-top:1px dashed var(--bd);
+             background:linear-gradient(90deg,var(--accbg),var(--bg) 68%);font-size:12px}
+  .rag-stage[data-mode="verify_ok"]{background:linear-gradient(90deg,var(--okbg),var(--bg) 68%)}
+  .rag-stage[data-mode="verify_warn"]{background:linear-gradient(90deg,var(--warnbg),var(--bg) 68%)}
+  .rag-stage[data-mode="compact"]{background:linear-gradient(90deg,var(--pribg),var(--bg) 68%)}
+  .rs-main{display:flex;align-items:center;gap:10px}
+  .rs-vis{flex:0 0 88px;height:26px;display:flex;align-items:center;justify-content:center;position:relative}
+  .rs-copy{flex:1;min-width:0}
+  .rs-title{font-weight:650;color:var(--fg);font-size:12px;line-height:1.35}
+  .rs-desc{color:var(--mut);font-size:11.5px;line-height:1.35;margin-top:1px}
+  .rs-code-box{border:1px solid var(--bd);border-radius:7px;background:var(--bg);font-size:11.5px;overflow:hidden}
+  .rs-code-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;
+                       padding:4px 8px;color:var(--mut);user-select:none}
+  .rs-code-box>summary::-webkit-details-marker{display:none}
+  .rs-code-box>summary::after{content:'▸';margin-left:auto;font-size:10px;transition:transform .16s}
+  .rs-code-box[open]>summary::after{transform:rotate(90deg)}
+  .rs-code-tag{font-size:10.5px;font-weight:650;padding:1px 6px;border-radius:99px;
+               background:var(--accbg);color:var(--acc);border:1px solid var(--accbd)}
+  .rs-code-file{font-family:Consolas,"Courier New",monospace;font-size:11px;color:var(--mut);
+                overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rs-code-note{padding:5px 9px;border-top:1px dashed var(--bd);color:var(--fg);background:var(--soft);line-height:1.5}
+  .rs-code-pre{margin:0;padding:8px 10px;background:#161b22;color:#e6edf3;overflow-x:auto;
+               font:11.5px/1.6 Consolas,"Courier New",monospace}
+  .ans .rs-code-pre code,.rlab-code code{background:transparent;padding:0;border-radius:0;
+                                         color:inherit;font-size:inherit;
+                                         font-family:Consolas,"Courier New",monospace}
+
+  /* ⑤ 运行中短上下文压缩微动画 */
+  .rsv-compact{display:flex;align-items:center;gap:4px;width:84px;justify-content:center}
+  .rsv-cfull{width:34px;height:14px;border-radius:4px;background:var(--pribg);border:1px solid #d8c7f5;
+             transform-origin:left;animation:ragSqueeze 1.5s ease-in-out infinite}
+  .rsv-carr{color:var(--pri);font-weight:700;font-size:11px}
+  .rsv-cmini{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--pri);color:#fff}
+
+  /* ============================ 主页与对话常驻：RAG 核心算法科普演示台 ============================ */
+  .rag-lab{margin-top:0;margin-bottom:14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);
+           text-align:left;width:100%;max-width:720px;margin-left:auto;margin-right:auto;overflow:hidden;
+           box-shadow:0 2px 10px rgba(31,35,40,.04)}
+  .rag-lab.in-chat{margin-top:0;margin-bottom:16px}
+  .rlab-top{padding:11px 14px;background:var(--bg);border-bottom:1px solid var(--bd)}
+  .rlab-title{display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap}
+  .rlab-badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;
+              background:var(--accbg);color:var(--acc);border:1px solid var(--accbd)}
+  .rlab-hint{font-size:11.5px;color:var(--mut)}
+  .rlab-play{font-size:11.5px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--fg);
+             border:1px solid var(--bd);font-weight:500;cursor:pointer}
+  .rlab-play:hover{border-color:var(--accbd);color:var(--acc)}
+  .rlab-tabs{display:flex;gap:4px;padding:7px 10px;border-bottom:1px solid var(--bd);
+             overflow-x:auto;background:var(--bg)}
+  .rlab-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;
+            border-radius:99px;border:1px solid transparent;background:var(--soft);color:var(--mut);
+            font-size:11.5px;font-weight:550;cursor:pointer;transition:all .18s}
+  .rlab-tab:hover{color:var(--fg);border-color:var(--bd)}
+  .rlab-tab.on{background:var(--accbg);color:var(--acc);border-color:var(--accbd);font-weight:650}
+  .rlab-tab .rt-no{font-family:Consolas,"Courier New",monospace;font-size:10.5px;opacity:.75}
+  .rlab-body{display:grid;grid-template-columns:1.05fr 1fr;gap:0}
+  @media (max-width:780px){.rlab-body{grid-template-columns:1fr}}
+  .rlab-left{padding:11px 13px;display:flex;flex-direction:column;gap:8px;
+             border-right:1px solid var(--bd)}
+  @media (max-width:780px){.rlab-left{border-right:0;border-bottom:1px solid var(--bd)}}
+  .rlab-shd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .rlab-shd b{font-size:12.5px;color:var(--fg);font-weight:650}
+  .rlab-file{margin-left:auto;font-family:Consolas,"Courier New",monospace;font-size:10.5px;
+             color:var(--mut);background:var(--soft);padding:1px 6px;border-radius:5px;border:1px solid var(--bd)}
+  .rlab-stage-box{min-height:112px;border:1px dashed var(--bd);border-radius:9px;
+                  background:var(--soft);padding:10px;display:flex;align-items:center;justify-content:center;
+                  overflow:hidden;position:relative}
+  .rlab-plain{font-size:11.8px;line-height:1.55;color:var(--mut)}
+  .rlab-right{display:flex;flex-direction:column;background:#161b22;min-width:0}
+  .rlab-code-hd{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0d1117;
+                border-bottom:1px solid #30363d;font-size:11px;color:#8b949e}
+  .rc-dots{display:inline-flex;gap:4px}
+  .rc-dots i{width:7px;height:7px;border-radius:50%;background:#30363d;display:block}
+  .rc-dots i:nth-child(1){background:#ff7b72}
+  .rc-dots i:nth-child(2){background:#d29922}
+  .rc-dots i:nth-child(3){background:#3fb950}
+  .rc-file{font-family:Consolas,"Courier New",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rlab-code{margin:0;padding:9px 11px;flex:1;overflow-x:auto;color:#e6edf3;
+             font:11.5px/1.6 Consolas,"Courier New",monospace}
+  .py-kw{color:#ff7b72;font-weight:600}
+  .py-str{color:#a5d6ff}
+  .py-num{color:#79c0ff}
+  .py-cmt{color:#8b949e;font-style:italic}
+  .rlab-prog{height:2px;background:var(--soft);overflow:hidden}
+  .rlab-prog-bar{display:block;height:100%;width:0;background:var(--acc)}
+  .rlab-prog-bar.run{animation:ragProg 5.2s linear infinite}
+
+  /* 6 大算法科普可视化微动画 */
+  .rlab-vis{width:100%;animation:ragFadeIn .26s ease}
+  /* 01 懒加载补入 */
+  .vis-hydrate{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .vh-box{flex:0 0 96px;padding:7px 6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);
+          text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .vh-box b{font-size:11px;color:var(--fg)}
+  .vh-box small{font-size:9.5px;color:var(--mut);line-height:1.25}
+  .vh-ic{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--accbg);color:var(--acc)}
+  .vh-ic.ok{background:var(--okbg);color:var(--ok)}
+  .vh-pipe{flex:1;position:relative;height:44px;display:flex;align-items:center;justify-content:center}
+  .vh-pipe::before{content:'';position:absolute;left:4px;right:4px;top:16px;height:2px;
+                   background:repeating-linear-gradient(90deg,var(--accbd) 0 6px,transparent 6px 11px)}
+  .vh-pkt{position:absolute;top:6px;left:0;font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;
+          background:var(--acc);color:#fff;animation:ragFly 2.2s linear infinite}
+  .vh-pkt.p2{animation-delay:.7s}
+  .vh-pkt.p3{animation-delay:1.4s}
+  .vh-cap{position:absolute;bottom:0;font-size:10px;color:var(--acc);font-weight:600;white-space:nowrap}
+
+  /* 02 父子块切分 + 前导头 */
+  .vc-parent{border:1.5px solid var(--accbd);border-radius:8px;background:var(--bg);padding:6px 8px}
+  .vc-hd{font-size:10.5px;font-weight:650;color:var(--acc);margin-bottom:5px}
+  .vc-children{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .vc-child{border:1px dashed var(--bd);border-radius:6px;padding:5px 6px;background:var(--soft);
+            display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:var(--fg)}
+  .vc-child.hit{border-style:solid;border-color:var(--ok);background:var(--okbg);
+                animation:ragPulseOk 1.8s ease-in-out infinite}
+  .vc-hdr{font-size:9.5px;color:var(--acc);background:var(--accbg);padding:1px 4px;border-radius:4px;
+          width:fit-content;font-weight:600}
+  .vc-back{margin-top:5px;font-size:10px;color:var(--ok);font-weight:650;text-align:center}
+
+  /* 03 分词 + 同义词扩展 */
+  .vis-tok{display:flex;flex-direction:column;gap:6px}
+  .vt-q{font-size:11.5px;color:var(--fg)}
+  .vt-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .vt-lbl{font-size:10px;font-weight:650;color:var(--mut);min-width:54px}
+  .vt-tok{font-size:11px;padding:2px 7px;border-radius:99px;font-weight:600;opacity:0;
+          animation:ragPopIn .45s ease forwards}
+  .vt-tok.t-base{background:var(--accbg);color:var(--acc);border:1px solid var(--accbd)}
+  .vt-tok.t-syn{background:var(--okbg);color:var(--ok);border:1px dashed #9ad2a9}
+  .vt-tok.d1{animation-delay:.05s}
+  .vt-tok.d2{animation-delay:.18s}
+  .vt-tok.d3{animation-delay:.32s}
+  .vt-tok.d4{animation-delay:.46s}
+  .vt-tok.d5{animation-delay:.6s}
+
+  /* 04 权威 × 时效精排 */
+  .vis-score{display:flex;flex-direction:column;gap:6px}
+  .vs-row{display:flex;align-items:center;gap:6px;font-size:11px;padding:4px 7px;
+          border-radius:6px;background:var(--bg);border:1px solid var(--bd)}
+  .vs-row.r-top{border-color:#9ad2a9;background:var(--okbg)}
+  .vs-tier{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;flex:0 0 auto}
+  .vs-tier.s{background:var(--ok);color:#fff}
+  .vs-tier.c{background:var(--err);color:#fff}
+  .vs-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg)}
+  .vs-bar{width:66px;height:6px;border-radius:99px;background:var(--soft);overflow:hidden;flex:0 0 66px}
+  .vs-bar i{display:block;height:100%;width:var(--p,50%);background:var(--ok);border-radius:99px;
+            transform-origin:left;animation:ragBarGrow .9s cubic-bezier(.2,.8,.2,1) both}
+  .vs-bar.low i{background:var(--err)}
+  .vs-row b{font-family:ui-monospace,Consolas,monospace;font-size:11px;min-width:28px;text-align:right}
+
+  /* 05 短上下文 4K 压缩 */
+  .vis-compact{display:flex;flex-direction:column;gap:8px}
+  .vp-head{display:flex;justify-content:space-between;font-size:11px;color:var(--fg);margin-bottom:4px}
+  .vp-head b{color:var(--ok);font-family:ui-monospace,Consolas,monospace}
+  .vp-track{height:10px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);
+            position:relative;overflow:hidden}
+  .vp-limit{position:absolute;top:0;bottom:0;left:62%;width:2px;background:var(--warn);z-index:2}
+  .vp-fill{display:block;height:100%;border-radius:99px;background:var(--ok);
+           animation:ragCompactBar 2.8s ease-in-out infinite}
+  .vp-flow{display:flex;align-items:center;gap:6px;font-size:10.5px;justify-content:center;flex-wrap:wrap}
+  .vp-old{padding:2px 7px;border-radius:6px;background:var(--errbg);color:var(--err);
+          text-decoration:line-through;border:1px solid #f3c0c0}
+  .vp-arr{color:var(--acc);font-weight:700}
+  .vp-new{padding:2px 7px;border-radius:6px;background:var(--okbg);color:var(--ok);
+          border:1px solid #9ad2a9;font-weight:600}
+
+  /* 06 声明级核验 */
+  .vis-verify{position:relative;display:flex;flex-direction:column;gap:6px;overflow:hidden;padding:2px 0}
+  .vv-scan{position:absolute;left:0;right:0;height:2px;background:var(--acc);opacity:.45;
+           box-shadow:0 0 8px var(--acc);animation:ragLaser 2.1s ease-in-out infinite;pointer-events:none}
+  .vv-line{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:6px;font-size:11px;border:1px solid var(--bd)}
+  .vv-line.ok{background:var(--okbg);border-color:#9ad2a9;color:var(--fg)}
+  .vv-line.bad{background:var(--errbg);border-color:#f3c0c0;color:var(--fg)}
+  .vv-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;flex:0 0 auto}
+  .vv-line.ok .vv-tag{background:var(--ok);color:#fff}
+  .vv-line.bad .vv-tag{background:var(--err);color:#fff}
+
+  @keyframes ragProg{from{width:0}to{width:100%}}
+  @keyframes ragFly{0%{left:2%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:78%;opacity:0}}
+  @keyframes ragPopIn{0%{opacity:0;transform:scale(.78) translateY(3px)}100%{opacity:1;transform:none}}
+  @keyframes ragPulseOk{0%,100%{box-shadow:0 0 0 0 rgba(26,127,55,.28)}50%{box-shadow:0 0 0 4px rgba(26,127,55,0)}}
+  @keyframes ragSqueeze{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.42)}}
+  @keyframes ragCompactBar{0%{width:96%;background:var(--err)}35%{width:96%;background:var(--err)}65%{width:36%;background:var(--ok)}100%{width:36%;background:var(--ok)}}
+
+  /* ① 检索扫描光束 + 标签浮入 */
+  .rsv-scan{width:84px;height:24px;border-radius:6px;border:1px solid var(--accbd);background:var(--bg);
+            position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-around;padding:0 3px}
+  .rsv-beam{position:absolute;top:0;bottom:0;width:22px;background:linear-gradient(90deg,transparent,rgba(9,105,218,.28),transparent);
+            animation:ragFlow 1.4s ease-in-out infinite}
+  .rsv-tag{font-size:9.5px;padding:1px 3px;border-radius:4px;background:var(--soft);color:var(--acc);
+           font-weight:600;animation:ragFloat 1.8s ease-in-out infinite}
+  .rsv-tag.t2{animation-delay:.3s}
+  .rsv-tag.t3{animation-delay:.6s}
+
+  /* ② Parent-Child 文本切块飞入 RAG 胶囊 */
+  .rsv-chunk{display:flex;align-items:center;gap:3px;width:84px;justify-content:center}
+  .rsv-blk{width:11px;height:14px;border-radius:3px;border:1px solid var(--accbd);background:var(--accbg);
+           animation:ragSlideIn 1.3s ease-in-out infinite}
+  .rsv-blk.b2{animation-delay:.22s}
+  .rsv-blk.b3{animation-delay:.44s}
+  .rsv-db{font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;background:var(--acc);color:#fff;
+          box-shadow:0 0 0 3px var(--accbg);animation:ragPulse 1.6s ease-out infinite}
+
+  /* ③ 权威×时效权重柱状精排动画 */
+  .rsv-rank{display:flex;align-items:flex-end;gap:5px;height:22px;padding:0 8px}
+  .rsv-bar{width:14px;border-radius:3px 3px 1px 1px;transform-origin:bottom}
+  .rsv-bar.r1{height:20px;background:var(--ok);animation:ragRankBar 1.4s ease-in-out infinite}
+  .rsv-bar.r2{height:14px;background:var(--acc);animation:ragRankBar 1.4s ease-in-out .25s infinite}
+  .rsv-bar.r3{height:8px;background:var(--warn);animation:ragRankBar 1.4s ease-in-out .5s infinite}
+
+  /* ④ 声明级核验盾牌 + 激光扫描 */
+  .rsv-verify{width:46px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;
+              position:relative;overflow:hidden;font-weight:700;font-size:13px}
+  .rsv-verify.ok{background:var(--okbg);border:1px solid #9ad2a9;color:var(--ok);animation:ragPop .35s ease}
+  .rsv-verify.warn{background:var(--warnbg);border:1px solid #eeddaa;color:var(--warn);animation:ragPop .35s ease}
+  .rsv-laser{position:absolute;left:0;right:0;height:2px;background:currentColor;opacity:.45;
+             animation:ragLaser 1.6s ease-in-out infinite}
+
+  /* 正文流式生成实时微指示条 */
+  .stream-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px;
+                border-radius:99px;border:1px solid var(--accbd);background:var(--accbg);
+                font-size:11.5px;color:var(--acc);animation:ragFadeIn .2s ease}
+  .stream-badge .sb-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);
+                        animation:ragPulse 1.1s ease-out infinite}
+
+  /* 右侧「引用来源」实时建库骨架与可信度增长条 */
+  .src-item.rag-live-card{border-left-color:var(--acc);background:var(--accbg)}
+  .rag-live-card .rl-row{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--acc);font-weight:600}
+  .rag-live-card .rl-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:0 0 auto;
+                         animation:ragPulse 1.2s ease-out infinite}
+  .rag-live-card .rl-shimmer{height:4px;border-radius:99px;margin-top:6px;background:rgba(9,105,218,.15);
+                             position:relative;overflow:hidden}
+  .rag-live-card .rl-shimmer::after{content:'';position:absolute;inset:0;width:45%;
+                                    background:linear-gradient(90deg,transparent,var(--acc),transparent);
+                                    animation:ragFlow 1.2s linear infinite}
+  .src-bar{height:3px;border-radius:99px;background:var(--soft);margin-top:5px;overflow:hidden}
+  .src-bar-fill{display:block;height:100%;width:var(--w,60%);border-radius:99px;
+                transform-origin:left;animation:ragBarGrow .6s cubic-bezier(.2,.8,.2,1) both}
+  .src-bar-fill.tier-S{background:var(--ok)}
+  .src-bar-fill.tier-A{background:var(--acc)}
+  .src-bar-fill.tier-B{background:var(--warn)}
+  .src-bar-fill.tier-C{background:var(--err)}
+
+  @keyframes ragFlow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @keyframes ragPulse{0%{box-shadow:0 0 0 0 rgba(9,105,218,.45)}70%{box-shadow:0 0 0 6px rgba(9,105,218,0)}100%{box-shadow:0 0 0 0 rgba(9,105,218,0)}}
+  @keyframes ragPop{0%{transform:scale(.6)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+  @keyframes ragBump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes ragSweep{to{transform:translateX(120%)}}
+  @keyframes ragFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes ragFloat{0%,100%{transform:translateY(0);opacity:.78}50%{transform:translateY(-2px);opacity:1}}
+  @keyframes ragSlideIn{0%{transform:translateX(-4px);opacity:.45}50%{transform:translateX(3px);opacity:1}100%{transform:translateX(-4px);opacity:.45}}
+  @keyframes ragRankBar{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1.08)}}
+  @keyframes ragLaser{0%{top:15%}50%{top:82%}100%{top:15%}}
+  @keyframes ragBarGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes citeFlash{0%{box-shadow:0 0 0 0 rgba(9,105,218,.45);background:var(--accbg)}60%{box-shadow:0 0 0 4px rgba(9,105,218,.15);background:var(--accbg)}100%{box-shadow:none;background:var(--bg)}}
+  /* 手动关闭动画开关（#toggle-anim）与系统减少动态偏好统一生效 */
+  body.no-anim .rf-sep::after,body.no-anim .rr-step.active .rr-dot,body.no-anim .rr-line.flowing::after,
+  body.no-anim .astep-think.streaming .tk-dot,body.no-anim .src-item.grounding-card::after,
+  body.no-anim .src-item.src-enter,body.no-anim .src-item.cite-flash,body.no-anim .rr-stat.bump,
+  body.no-anim .rsv-beam,body.no-anim .rsv-tag,body.no-anim .rsv-blk,body.no-anim .rsv-db,
+  body.no-anim .rsv-bar,body.no-anim .rsv-laser,body.no-anim .rsv-cfull,body.no-anim .stream-badge .sb-dot,
+  body.no-anim .rag-live-card .rl-dot,body.no-anim .rag-live-card .rl-shimmer::after,
+  body.no-anim .src-bar-fill,body.no-anim .vh-pkt,body.no-anim .vc-child.hit,
+  body.no-anim .vt-tok,body.no-anim .vs-bar i,body.no-anim .vp-fill,body.no-anim .vv-scan,
+  body.no-anim .rlab-vis{animation:none !important;opacity:1 !important}
+  body.no-anim .rag-intro,body.no-anim .rag-lab,body.no-anim .rag-stage,body.no-anim .rag-live-card{display:none !important}
+  @media (prefers-reduced-motion: reduce){
+    .rf-sep::after,.rr-step.active .rr-dot,.rr-line.flowing::after,.astep-think.streaming .tk-dot,
+    .src-item.grounding-card::after,.src-item.src-enter,.src-item.cite-flash,.rr-stat.bump,
+    .rsv-beam,.rsv-tag,.rsv-blk,.rsv-db,.rsv-bar,.rsv-laser,.rsv-cfull,.stream-badge .sb-dot,
+    .rag-live-card .rl-dot,.rag-live-card .rl-shimmer::after,.src-bar-fill,
+    .rlab-prog-bar.run,.vh-pkt,.vc-child.hit,.vt-tok,.vs-bar i,.vp-fill,.vv-scan{animation:none !important;opacity:1 !important}
+  }
+  .ch-list{max-height:54vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .ch-item{border:1px solid var(--bd);border-left:3px solid var(--acc);border-radius:8px;
+           padding:8px 11px;background:var(--bg);font-size:12.5px}
+  .ch-item .hd{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:600}
+  .ch-item .desc{color:var(--fg);margin:4px 0;line-height:1.5}
+  .ch-item .lk{color:var(--acc);text-decoration:none;font-size:11.5px;word-break:break-all}
+  .ch-item .lk:hover{text-decoration:underline}

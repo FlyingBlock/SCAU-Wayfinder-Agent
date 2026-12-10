@@ -78,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             length = 0
-        if length <= 0:
+        if length <= 0 or length > 38_000_000:
             return {}
         raw = self.rfile.read(length)
         try:
@@ -120,7 +120,9 @@ class Handler(BaseHTTPRequestHandler):
         return urllib.parse.urlsplit(origin).netloc.lower() == host
 
     def _route(self, req: Request) -> Response:
-        if req.method == "POST" and req.path.startswith("/api/settings/"):
+        if req.method == "POST" and (
+            req.path.startswith("/api/settings/") or req.path == "/api/chat/upload"
+        ):
             if not self._write_request_allowed(req):
                 return json_response(
                     {"ok": False, "code": "cross_origin", "error": "cross-origin request rejected"},
@@ -130,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
             if ctype != "application/json":
                 return json_response(
                     {"ok": False, "code": "unsupported_media_type",
-                     "error": "settings writes require application/json"},
+                     "error": "write endpoint requires application/json"},
                     415,
                 )
 

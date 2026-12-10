@@ -10,14 +10,34 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import datetime
+import json
 import re
+import threading
+import time
 from dataclasses import dataclass, field
-from typing import Callable, Iterator
+from pathlib import Path
+from typing import Any, Callable, Iterator
 
+from . import channels as ch_mod
 from . import prompts
+from ..calc import Calculator
 from ..core.config import SETTINGS, Settings, env_compat
-from .llm import LLM, LLMError, extract_json
+from .ledger import Evidence, EvidenceLedger
+from .llm import LLM, LLMError, ToolCall, ToolCallingUnsupported, TurnResult, extract_json
+from .rag import (
+    ContextBudget,
+    SessionRAGIndex,
+    audit_grounding,
+    compact_conversation,
+)
 from ..corpus.store import Hit, Store
+from .tools import (
+    DEFAULT_UPLOAD_DIR,
+    ToolContext,
+    ToolRegistry,
+    build_default_registry,
+    load_uploaded_document,
+)
 from .websearch import WebResult, WebSearcher
 
 TraceFn = Callable[[str, dict], None]
@@ -26,6 +46,8 @@ TraceFn = Callable[[str, dict], None]
 #: is_final=True 的那一次调用片段为空，表示「正文到此为止」——
 #: 前端据此把光标收掉、把「引用来源」侧栏补全。
 DeltaFn = Callable[[str, bool], None]
+#: 思考流式增量回调：`on_thought(step, 思考片段, is_final)`，流式写入工具调用框（默认折叠）。
+ThoughtFn = Callable[[int, str, bool], None]
 
 #: 生成答案时的 token 预算：默认取 LLM_MAX_TOKENS，但不低于 GENERATE_MIN_TOKENS；
 #: 万一还是被思维链吃光（正文为空 / finish_reason=length），最多加到
@@ -33,35 +55,8 @@ DeltaFn = Callable[[str, bool], None]
 #: 实测要 6000-10000 token（思考占大头），4096 那种预算必然只拿到空正文。
 GENERATE_MIN_TOKENS = 4096
 GENERATE_MAX_TOKENS = 32768
-
-
-@dataclass
-class Evidence:
-    n: int
-    title: str
-    url: str
-    pub_date: str = ""
-    snippet: str = ""
-    source: str = "site"          # site | web
-    article_id: int = 0
-    topic: str = ""
-    college: str = ""
-    site_name: str = ""
-    score: float = 0.0
-    body: str = ""
-    stale: bool = False
-    #: 命中的附件（附件正文参与检索时记录，卡片层据此展示「这条信息来自哪个附件」）
-    attach_hits: list[dict] = field(default_factory=list)
-
-    @property
-    def age_days(self) -> int | None:
-        if not self.pub_date:
-            return None
-        try:
-            d = datetime.date.fromisoformat(self.pub_date[:10])
-        except ValueError:
-            return None
-        return (datetime.date.today() - d).days
+DEFAULT_AGENT_STEPS = 8
+MAX_AGENT_STEPS = 16
 
 
 @dataclass
@@ -80,6 +75,8 @@ class Answer:
     # 对话卡片（活动/赛事、附件、关键时间）。由 wayfinder.qa.cards 从证据里确定性抽取，
     # 不经模型生成——见 cards.py 的模块说明。
     cards: dict = field(default_factory=dict)
+    # RAG 真实性/引用核验元数据（已索引片段数、有效引用编号、平均权威/时效分、上下文模式等）
+    grounding: dict = field(default_factory=dict)
 
 
 # --------------------------------------------------------------------------- #
@@ -160,12 +157,668 @@ def _condense(text: str, limit: int) -> str:
 
 
 class Agent:
-    def __init__(self, store: Store, llm: LLM, searcher: WebSearcher | None = None,
-                 settings: Settings | None = None) -> None:
+    def __init__(self, store: Store | None, llm: LLM, searcher: WebSearcher | None = None,
+                 settings: Settings | None = None,
+                 calculator: Calculator | None = None,
+                 registry: ToolRegistry | None = None) -> None:
         self.store = store
         self.llm = llm
         self.searcher = searcher
         self.s = settings or SETTINGS
+        self.calculator = calculator
+        self.registry = registry or build_default_registry()
+
+    # ------------------------------------------------------------------ #
+    # Agent 循环（多轮对话 + 自主工具调用 + 证据账本 + 确定性卡片）
+    # ------------------------------------------------------------------ #
+    def run_loop(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        max_steps: int | None = None,
+        file_ids: list[str] | None = None,
+        calc_context: dict[str, Any] | None = None,
+        trace: TraceFn | None = None,
+        dry_run: bool = False,
+        on_delta: DeltaFn | None = None,
+        on_thought: ThoughtFn | None = None,
+        cancel_event: threading.Event | None = None,
+        upload_dir: Path | None = None,
+        allow_local_urls: bool = False,
+    ) -> Answer:
+        """执行真正的 Agent 工具循环：Thought → Tool Call(s) → Observation → Answer。
+
+        · 即使本地语料库为空（0 篇），仍可通过华农官方列表页存档 + 实时浏览、
+          网页抓取、文档（Word/Excel/PPT/PDF/TXT）解析、公网搜索与计算器正常运行；
+        · 支持多轮对话历史；
+        · 端点不支持原生 OpenAI `tools` 时自动降级到结构化 ReAct JSON 协议；
+        · 过程里拿到的所有校内通知、网页、文档自动登记进 `EvidenceLedger` 分配 `[n]`，
+          收尾时复用 `cards.build_cards()` 生成确定性活动/附件/时间卡片。
+        """
+        tr = trace or (lambda step, data: None)
+        question = self._extract_latest_question(messages)
+        if dry_run:
+            return self.answer_iter(
+                question, max_rounds=0, trace=tr, dry_run=True, on_delta=on_delta
+            )
+
+        steps_limit = max(
+            1,
+            min(
+                int(max_steps if max_steps is not None else DEFAULT_AGENT_STEPS),
+                MAX_AGENT_STEPS,
+            ),
+        )
+        ledger = EvidenceLedger()
+        ctx_budget = ContextBudget.from_settings(self.s.llm)
+        rag_index = SessionRAGIndex(
+            compact=ctx_budget.compact_mode,
+            chunk_chars=ctx_budget.chunk_chars,
+        )
+        up_dir = Path(upload_dir) if upload_dir else DEFAULT_UPLOAD_DIR
+        calc = self.calculator
+        if calc is None:
+            try:
+                calc = Calculator()
+            except Exception:
+                calc = None
+
+        ctx = ToolContext(
+            store=self.store,
+            searcher=self.searcher,
+            calculator=calc,
+            settings=self.s,
+            ledger=ledger,
+            upload_dir=up_dir,
+            calc_context=dict(calc_context or {}),
+            cancel_event=cancel_event,
+            allow_local_urls=allow_local_urls,
+            rag=rag_index,
+            budget=ctx_budget,
+            user_question=question,
+        )
+
+        # 预加载用户本次对话上传的文档（登记进账本、缓存并自动切块入 RAG 索引）
+        attached_notes: list[str] = []
+        for fid in file_ids or []:
+            doc = load_uploaded_document(str(fid), up_dir, ledger, rag=rag_index)
+            if doc is not None:
+                attached_notes.append(
+                    f"- [{doc.evidence_n}] doc_id=`{doc.doc_id}` | {doc.name}（.{doc.kind}，共 {len(doc.text)} 字，已入 RAG 索引）"
+                )
+        if attached_notes:
+            tr(
+                "attachments_loaded",
+                {
+                    "count": len(attached_notes),
+                    "chunks_indexed": rag_index.count(),
+                    "parents_indexed": rag_index.parent_count(),
+                },
+            )
+            if rag_index.count() > 0:
+                tr(
+                    "rag_ingest",
+                    {
+                        "step": 0,
+                        "tool": "upload",
+                        "added": rag_index.count(),
+                        "chunks_indexed": rag_index.count(),
+                        "parents_indexed": rag_index.parent_count(),
+                        "sources": rag_index.source_count(),
+                    },
+                )
+
+        system_prompt = self._build_agent_system(ctx)
+        conv: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}]
+        conv.extend(self._sanitize_history(messages, attached_notes, budget=ctx_budget))
+
+        schemas = self.registry.openai_schemas()
+        react_mode = False
+        called_sigs: set[str] = set()
+        final_text = ""
+        error_msg = ""
+        steps_used = 0
+        budget = ctx_budget.output_tokens
+
+        for step in range(1, steps_limit + 1):
+            if cancel_event is not None and cancel_event.is_set():
+                error_msg = "已按用户请求停止本次执行。"
+                break
+            steps_used = step
+            conv, did_compact = compact_conversation(conv, ctx_budget)
+            if did_compact:
+                tr(
+                    "context_compact",
+                    {
+                        "step": step,
+                        "context_window": ctx_budget.context_window,
+                        "compact_mode": ctx_budget.compact_mode,
+                        "chunks_indexed": rag_index.count(),
+                    },
+                )
+            tr("thinking", {"step": step, "max_steps": steps_limit, "mode": "react" if react_mode else "tools"})
+
+            try:
+                if not react_mode:
+                    turn = self._call_llm_step(
+                        conv,
+                        tools=schemas,
+                        max_tokens=budget,
+                        on_delta=on_delta,
+                        on_thought=on_thought,
+                        step=step,
+                    )
+                else:
+                    turn = self._call_llm_step(
+                        conv,
+                        tools=None,
+                        max_tokens=budget,
+                        on_delta=None,
+                        on_thought=on_thought,
+                        step=step,
+                    )
+            except ToolCallingUnsupported:
+                react_mode = True
+                tr("fallback", {"reason": "endpoint_no_native_tools"})
+                conv[0]["content"] = (
+                    system_prompt
+                    + "\n"
+                    + prompts.REACT_FALLBACK_INSTRUCTION.replace(
+                        "{tools_desc}", self._tools_desc_text()
+                    )
+                )
+                try:
+                    turn = self._call_llm_step(
+                        conv,
+                        tools=None,
+                        max_tokens=budget,
+                        on_delta=None,
+                        on_thought=on_thought,
+                        step=step,
+                    )
+                except LLMError as e:
+                    error_msg = str(e)
+                    break
+            except LLMError as e:
+                error_msg = str(e)
+                break
+
+            # ---- ReAct 降级模式：从文本中解析 JSON 动作或最终回答 ----
+            if react_mode:
+                parsed_calls, react_final, react_thought = self._parse_react_reply(turn.content)
+                if react_thought:
+                    tr("thought", {"step": step, "text": react_thought[:240]})
+                if not parsed_calls:
+                    final_text = react_final or turn.content
+                    if on_delta is not None and final_text:
+                        on_delta(final_text, False)
+                        on_delta("", True)
+                    break
+                conv.append({"role": "assistant", "content": turn.content})
+                obs_parts = self._execute_tool_calls(
+                    step, parsed_calls, ctx, called_sigs, tr
+                )
+                obs_blob = "\n\n".join(
+                    f"【工具结果：{tc.name}】\n{out_text}"
+                    for tc, out_text in obs_parts
+                )
+                conv.append({"role": "user", "content": f"工具执行结果如下，请继续下一步决策或给出最终回答：\n\n{obs_blob}"})
+                continue
+
+            # ---- 原生 Function Calling 模式 ----
+            if turn.has_tool_calls:
+                if turn.content.strip():
+                    tr("thought", {"step": step, "text": turn.content.strip()[:240]})
+                elif not turn.reasoning.strip() and on_thought is not None:
+                    # 普通非推理模型不会吐出 reasoning_content：生成简短规划思考流写入折叠思考块
+                    plan_items = []
+                    for tc in turn.tool_calls:
+                        spec = self.registry.get(tc.name)
+                        lbl = spec.label if spec else tc.name
+                        args = tc.parsed_arguments()
+                        arg_hint = "，".join(f"{k}={str(v)[:28]}" for k, v in list(args.items())[:2] if v not in ("", None))
+                        plan_items.append(f"{lbl}（{arg_hint}）" if arg_hint else lbl)
+                    plan_txt = f"第 {step} 步检索规划：准备并行调用 " + "、".join(plan_items) + "，收集官方一手依据并切块入 RAG。"
+                    on_thought(step, plan_txt, False)
+                    on_thought(step, "", True)
+                conv.append({
+                    "role": "assistant",
+                    "content": turn.content or "",
+                    "tool_calls": [tc.as_openai_dict() for tc in turn.tool_calls],
+                })
+                obs_parts = self._execute_tool_calls(
+                    step, turn.tool_calls, ctx, called_sigs, tr
+                )
+                for tc, out_text in obs_parts:
+                    conv.append({
+                        "role": "tool",
+                        "tool_call_id": tc.id,
+                        "name": tc.name,
+                        "content": out_text,
+                    })
+                continue
+
+            # 没有工具调用 → 本轮即为最终答案
+            final_text = turn.content.strip()
+            break
+
+        # 步数耗尽仍未产出最终正文 → 注入 RAG 精选原文包，强制无工具收尾总结一次
+        if not final_text and not error_msg and not (cancel_event is not None and cancel_event.is_set()):
+            tr("thinking", {"step": steps_used + 1, "max_steps": steps_limit, "finalizing": True})
+            rag_pack = ""
+            if rag_index.count() > 0:
+                hits = rag_index.retrieve(
+                    question,
+                    top_k=5 if ctx_budget.compact_mode else 8,
+                    max_tokens=ctx_budget.rag_pack_tokens,
+                )
+                rag_pack = rag_index.format_context(hits, max_tokens=ctx_budget.rag_pack_tokens)
+            fin_prompt = (
+                "已达到最大检索步数。请停止调用工具，严格基于已获取的证据给出完整、清晰的中文最终回答"
+                "（每条具体数据紧跟 [n] 引用，不要贴裸 URL，找不到的事实如实说明未能证实）。"
+            )
+            if rag_pack:
+                fin_prompt += f"\n\n【会话 RAG 精选原文证据包（已按相关性与权威/时效排序）】\n{rag_pack}"
+            conv.append({"role": "user", "content": fin_prompt})
+            conv, _ = compact_conversation(conv, ctx_budget)
+            try:
+                turn = self._call_llm_step(
+                    conv,
+                    tools=None,
+                    max_tokens=budget,
+                    on_delta=on_delta,
+                    on_thought=on_thought,
+                    step=steps_used + 1,
+                )
+                final_text = turn.content.strip()
+                if react_mode:
+                    _, rf, _ = self._parse_react_reply(final_text)
+                    if rf:
+                        final_text = rf
+            except LLMError as e:
+                error_msg = str(e)
+
+        if rag_index.count() > 0:
+            tr(
+                "rag_rerank",
+                {
+                    "step": steps_used,
+                    "hits": min(rag_index.parent_count(), 6),
+                    "chunks_indexed": rag_index.count(),
+                    "parents_indexed": rag_index.parent_count(),
+                },
+            )
+        evidence = ledger.items()
+        tr("evidence", {"count": len(evidence), "chunks_indexed": rag_index.count()})
+        cards = self._build_cards(evidence)
+        tr("cards", {"stats": cards.get("stats", {})})
+        cites = self.citation_payload(evidence)
+        grounding = audit_grounding(final_text, evidence, rag_index, ctx_budget)
+        tr("grounding", grounding)
+
+        return Answer(
+            question=question,
+            text=final_text,
+            evidence=evidence,
+            rounds=steps_used,
+            error=error_msg,
+            cards=cards,
+            citations=cites,
+            grounding=grounding,
+        )
+
+    def _call_llm_step(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        tools: list[dict[str, Any]] | None,
+        max_tokens: int,
+        on_delta: DeltaFn | None,
+        on_thought: ThoughtFn | None = None,
+        step: int = 1,
+    ) -> TurnResult:
+        """执行一轮 LLM 调用（思考与正文双通道实时流式下发 + 非流式兜底）。"""
+        want_stream = (on_delta is not None) or (on_thought is not None)
+        if not want_stream:
+            turn = self.llm.chat_turn(
+                messages,
+                tools=tools,
+                tool_choice="auto" if tools else None,
+                temperature=0.2,
+                max_tokens=max_tokens,
+                stream=False,
+            )
+            if not turn.has_tool_calls and not turn.content.strip() and turn.finish_reason == "length":
+                bigger = min(max_tokens * 2, GENERATE_MAX_TOKENS)
+                if bigger > max_tokens:
+                    turn = self.llm.chat_turn(
+                        messages,
+                        tools=tools,
+                        tool_choice="auto" if tools else None,
+                        temperature=0.2,
+                        max_tokens=bigger,
+                        stream=False,
+                    )
+            return turn
+
+        # 双通道流式：
+        # 1) reasoning_content / <think> 思考段实时经 on_thought 写入工具调用框（前端默认折叠）；
+        # 2) 正式正文 content 实时经 on_delta 写入回答正文气泡，不再被 reasoning 阻塞；
+        # 3) 若端点不支持 stream（非 ToolCallingUnsupported 的 LLMError），自动退回非流式。
+        sent = False
+        thought_started = False
+        thought_closed = False
+
+        def close_thought() -> None:
+            nonlocal thought_closed
+            if thought_started and not thought_closed and on_thought is not None:
+                thought_closed = True
+                on_thought(step, "", True)
+
+        def on_reason_piece(piece: str) -> None:
+            nonlocal thought_started
+            if not piece or on_thought is None:
+                return
+            thought_started = True
+            on_thought(step, piece, False)
+
+        def on_piece(piece: str) -> None:
+            nonlocal sent
+            if not piece or on_delta is None:
+                return
+            close_thought()
+            sent = True
+            on_delta(piece, False)
+
+        try:
+            turn = self.llm.chat_turn(
+                messages,
+                tools=tools,
+                tool_choice="auto" if tools else None,
+                temperature=0.2,
+                max_tokens=max_tokens,
+                stream=True,
+                on_delta=on_piece if on_delta is not None else None,
+                on_reasoning=on_reason_piece if on_thought is not None else None,
+            )
+        except ToolCallingUnsupported:
+            close_thought()
+            raise
+        except LLMError:
+            close_thought()
+            if sent:
+                raise
+            # 端点可能不支持流式 → 退回同步调用
+            turn = self.llm.chat_turn(
+                messages,
+                tools=tools,
+                tool_choice="auto" if tools else None,
+                temperature=0.2,
+                max_tokens=max_tokens,
+                stream=False,
+            )
+            if turn.reasoning and on_thought is not None:
+                on_thought(step, turn.reasoning, False)
+                on_thought(step, "", True)
+            if not turn.has_tool_calls and turn.content and on_delta is not None:
+                on_delta(turn.content, False)
+                on_delta("", True)
+            return turn
+
+        close_thought()
+        if turn.has_tool_calls:
+            return turn
+
+        # 思维链吃满预算导致正文为空/截断且还没往外发过 → 翻倍重试
+        if (not turn.content.strip() or turn.finish_reason == "length") and not sent:
+            bigger = min(max_tokens * 2, GENERATE_MAX_TOKENS)
+            if bigger > max_tokens:
+                try:
+                    turn2 = self.llm.chat_turn(
+                        messages,
+                        tools=tools,
+                        tool_choice="auto" if tools else None,
+                        temperature=0.2,
+                        max_tokens=bigger,
+                        stream=False,
+                    )
+                    if turn2.content.strip() or turn2.has_tool_calls:
+                        turn = turn2
+                except LLMError:
+                    pass
+            if not turn.has_tool_calls and turn.content and on_delta is not None:
+                on_delta(turn.content, False)
+                on_delta("", True)
+            return turn
+
+        if not sent and turn.content and on_delta is not None:
+            on_delta(turn.content, False)
+            sent = True
+        if sent and on_delta is not None:
+            on_delta("", True)
+        return turn
+
+    def _execute_tool_calls(
+        self,
+        step: int,
+        tool_calls: list[ToolCall],
+        ctx: ToolContext,
+        called_sigs: set[str],
+        tr: TraceFn,
+    ) -> list[tuple[ToolCall, str]]:
+        """并行执行同一轮的多个工具调用，带重复调用拦截与 trace 事件推送。"""
+        indexed: list[tuple[int, ToolCall, dict[str, Any], str]] = []
+        for idx, tc in enumerate(tool_calls):
+            args = tc.parsed_arguments()
+            sig = f"{tc.name}:{json.dumps(args, ensure_ascii=False, sort_keys=True)}"
+            spec = self.registry.get(tc.name)
+            tr(
+                "tool_call",
+                {
+                    "step": step,
+                    "id": tc.id,
+                    "name": tc.name,
+                    "label": spec.label if spec else tc.name,
+                    "args": args,
+                },
+            )
+            indexed.append((idx, tc, args, sig))
+
+        def run_one(item: tuple[int, ToolCall, dict[str, Any], str]) -> tuple[int, ToolCall, str]:
+            idx, tc, args, sig = item
+            t0 = time.time()
+            if sig in called_sigs:
+                ms = int((time.time() - t0) * 1000)
+                text = "提示：本轮会话已经用完全相同的参数调用过该工具，避免重复调用。请更换参数/工具，或基于已有证据组织答案。"
+                tr(
+                    "tool_result",
+                    {
+                        "step": step,
+                        "id": tc.id,
+                        "name": tc.name,
+                        "ok": True,
+                        "summary": "跳过重复调用",
+                        "ms": ms,
+                    },
+                )
+                return idx, tc, text
+            called_sigs.add(sig)
+            before_chunks = ctx.rag.count() if ctx.rag is not None else 0
+            out = self.registry.execute(tc.name, ctx, args)
+            ms = int((time.time() - t0) * 1000)
+            spec = self.registry.get(tc.name)
+            tr(
+                "tool_result",
+                {
+                    "step": step,
+                    "id": tc.id,
+                    "name": tc.name,
+                    "label": spec.label if spec else tc.name,
+                    "ok": out.ok,
+                    "summary": out.summary or ("完成" if out.ok else "失败"),
+                    "ms": ms,
+                },
+            )
+            if ctx.rag is not None:
+                after_chunks = ctx.rag.count()
+                if after_chunks > before_chunks:
+                    tr(
+                        "rag_ingest",
+                        {
+                            "step": step,
+                            "tool": tc.name,
+                            "added": after_chunks - before_chunks,
+                            "chunks_indexed": after_chunks,
+                            "parents_indexed": ctx.rag.parent_count(),
+                            "sources": ctx.rag.source_count(),
+                        },
+                    )
+                if tc.name == "rag_search" and out.ok:
+                    tr(
+                        "rag_rerank",
+                        {
+                            "step": step,
+                            "hits": int((out.data or {}).get("hits") or 0),
+                            "hydrated": int((out.data or {}).get("hydrated") or 0),
+                            "query": str((out.data or {}).get("query") or ""),
+                            "chunks_indexed": after_chunks,
+                            "parents_indexed": ctx.rag.parent_count(),
+                        },
+                    )
+            return idx, tc, out.text
+
+        if len(indexed) == 1:
+            _, tc, text = run_one(indexed[0])
+            return [(tc, text)]
+
+        results: list[tuple[int, ToolCall, str]] = []
+        with cf.ThreadPoolExecutor(max_workers=min(4, len(indexed))) as ex:
+            for r in ex.map(run_one, indexed):
+                results.append(r)
+        results.sort(key=lambda x: x[0])
+        return [(tc, text) for _, tc, text in results]
+
+    def _build_agent_system(self, ctx: ToolContext) -> str:
+        art_count = 0
+        if ctx.store is not None:
+            try:
+                art_count = ctx.store.count_articles()
+            except Exception:
+                art_count = 0
+        if art_count > 0:
+            corpus_status = f"本地 SQLite 语料库已有 {art_count} 篇校内通知（可用 search_corpus 快速查，也可用 browse_official_list 实时查最新官网）。"
+        else:
+            corpus_status = "本地语料库当前为空（0 篇）。请直接通过 list_official_channels + browse_official_list 实时检索华农官网通知，并配合 fetch_webpage / fetch_and_parse_document / web_search / calc 工具。"
+
+        user_ctx_lines: list[str] = []
+        snap = ctx.calc_context or {}
+        if snap:
+            bits = []
+            if snap.get("major_id"):
+                bits.append(f"专业={snap['major_id']}")
+            if snap.get("grade"):
+                bits.append(f"年级={snap['grade']}")
+            if snap.get("cohort_size") or snap.get("rank"):
+                bits.append(f"排名={snap.get('rank', '?')}/{snap.get('cohort_size', '?')}")
+            if isinstance(snap.get("scores"), dict) and snap["scores"]:
+                bits.append(f"已录成绩={len(snap['scores'])}门")
+            if isinstance(snap.get("basket"), list) and snap["basket"]:
+                bits.append(f"活动篮={len(snap['basket'])}项")
+            if bits:
+                user_ctx_lines.append("【用户已授权附带的学业计算器概况】" + "；".join(bits) + "（可直接调 evaluate_academic_plan / calc_target_gpa 精确测算）。")
+
+        ch_limit = 4 if (ctx.budget is not None and ctx.budget.compact_mode) else 10
+        tpl = prompts.AGENT_SYSTEM_COMPACT if (ctx.budget is not None and ctx.budget.compact_mode) else prompts.AGENT_SYSTEM
+        return tpl.format(
+            today=datetime.date.today().isoformat(),
+            corpus_status=corpus_status,
+            channels_summary=ch_mod.summary_for_prompt(max_items=ch_limit),
+            user_context="\n".join(user_ctx_lines),
+        )
+
+    @staticmethod
+    def _sanitize_history(
+        messages: list[dict[str, Any]],
+        attached_notes: list[str],
+        *,
+        budget: ContextBudget | None = None,
+    ) -> list[dict[str, Any]]:
+        max_msgs = (budget.history_turns * 2) if budget is not None else 16
+        ast_cap = 900 if (budget is not None and budget.compact_mode) else 2600
+        cleaned: list[dict[str, Any]] = []
+        for m in (messages or [])[-max_msgs:]:
+            if not isinstance(m, dict):
+                continue
+            role = str(m.get("role") or "").strip().lower()
+            if role not in ("user", "assistant"):
+                continue
+            content = str(m.get("content") or "").strip()
+            if not content:
+                continue
+            if role == "assistant" and len(content) > ast_cap:
+                content = content[: max(200, ast_cap - 120)] + "\n…（历史回答已折叠）"
+            cleaned.append({"role": role, "content": content})
+        if not cleaned:
+            cleaned.append({"role": "user", "content": ""})
+        if attached_notes:
+            note_block = (
+                "\n\n【用户本次附带的上传文档（已自动切块入 RAG 索引，可直接调用 rag_search 或 read_document 精查）】\n"
+                + "\n".join(attached_notes)
+            )
+            # 附加到最后一条 user 消息
+            for i in range(len(cleaned) - 1, -1, -1):
+                if cleaned[i]["role"] == "user":
+                    cleaned[i]["content"] += note_block
+                    break
+        return cleaned
+
+    @staticmethod
+    def _extract_latest_question(messages: list[dict[str, Any]]) -> str:
+        for m in reversed(messages or []):
+            if isinstance(m, dict) and str(m.get("role") or "").lower() == "user":
+                text = str(m.get("content") or "").strip()
+                if text:
+                    return text
+        return ""
+
+    def _tools_desc_text(self) -> str:
+        lines = []
+        for spec in self.registry.specs():
+            props = (spec.parameters or {}).get("properties") or {}
+            args_str = ", ".join(props.keys())
+            lines.append(f"- {spec.name}({args_str}): {spec.description}")
+        return "\n".join(lines)
+
+    @staticmethod
+    def _parse_react_reply(raw: str) -> tuple[list[ToolCall], str, str]:
+        """解析 ReAct JSON 降级回复，返回 (tool_calls, final_answer, thought)。"""
+        text = (raw or "").strip()
+        if not text:
+            return [], "", ""
+        try:
+            obj = extract_json(text)
+        except LLMError:
+            return [], text, ""
+        if not isinstance(obj, dict):
+            return [], text, ""
+        thought = str(obj.get("thought") or "").strip()
+        final = str(obj.get("final_answer") or "").strip()
+        calls_raw = obj.get("tool_calls") or []
+        calls: list[ToolCall] = []
+        if isinstance(calls_raw, list):
+            for i, item in enumerate(calls_raw[:3], 1):
+                if not isinstance(item, dict):
+                    continue
+                name = str(item.get("name") or "").strip()
+                if not name:
+                    continue
+                args = item.get("arguments")
+                if isinstance(args, dict):
+                    args_str = json.dumps(args, ensure_ascii=False)
+                else:
+                    args_str = str(args or "{}")
+                calls.append(ToolCall(id=f"react_{i}", name=name, arguments=args_str))
+        return calls, final, thought
 
     # ------------------------------------------------------------------ #
     def answer(self, question: str, *, max_rounds: int | None = None,
@@ -661,9 +1314,33 @@ class Agent:
     def _answer_prompt(self, question: str, evidence: list[Evidence]) -> str:
         """把证据拼成最终回答的 prompt（_generate / _generate_stream / dry-run 共用）。
 
-        单独抽出来是为了让流式与非流式**走同一份上下文**：两条路各拼一次的话，
-        很容易出现「流式少了附件摘录」这类看不见的差异。
+        当配置为短上下文窗口模型（如 4K/8K）时，自动改走 RAG 切块检索并按 Token 预算装填，
+        确保不会溢出上下文窗口，同时每条片段仍严格附带 `[n]` 来源编号。
         """
+        ctx_budget = ContextBudget.from_settings(self.s.llm)
+        if ctx_budget.compact_mode and evidence:
+            rag = SessionRAGIndex(compact=True, chunk_chars=ctx_budget.chunk_chars)
+            for e in evidence:
+                raw = e.body or e.snippet or ""
+                if e.attach_hits:
+                    att_s = "\n".join(
+                        f"附件《{a.get('filename','')}》：{a.get('snippet','')}"
+                        for a in e.attach_hits
+                    )
+                    raw = f"{raw}\n{att_s}".strip()
+                rag.ingest(e, raw)
+            site_evs = [e for e in evidence if e.source != "web"]
+            web_evs = [e for e in evidence if e.source == "web"]
+            site_hits = [h for h in rag.retrieve(question, top_k=6, max_tokens=int(ctx_budget.rag_pack_tokens * 0.65)) if h.chunk.source != "web"]
+            web_hits = [h for h in rag.retrieve(question, top_k=4, max_tokens=int(ctx_budget.rag_pack_tokens * 0.35)) if h.chunk.source == "web"]
+            site = rag.format_context(site_hits, max_tokens=int(ctx_budget.rag_pack_tokens * 0.65)) if site_evs else ""
+            web = rag.format_context(web_hits, max_tokens=int(ctx_budget.rag_pack_tokens * 0.35)) if web_evs else ""
+            return prompts.ANSWER.format(
+                question=question,
+                site_evidence=site or "（无）",
+                web_evidence=web or "（无）",
+                today=datetime.date.today().isoformat(),
+            )
         site = "\n".join(self._fmt_site(e) for e in evidence if e.source == "site")
         web = "\n".join(self._fmt_web(e) for e in evidence if e.source == "web")
         return prompts.ANSWER.format(
@@ -719,22 +1396,41 @@ class Agent:
     # ------------------------------------------------------------------ #
     @staticmethod
     def citation_payload(evidence: list[Evidence]) -> list[dict]:
-        """引用来源的结构化数据 —— 给右侧「引用来源」侧栏渲染。
+        """引用来源的结构化数据 —— 给右侧「引用来源」侧栏渲染（含权威性与时效性评分）。"""
+        from .scoring import evaluate_source
 
-        为什么不再让前端解析 `build_citations()` 的文本：URL 里带 `|`、括号、
-        空格是常事，切字符串必然出错；结构化字段让侧栏能分开画
-        「编号 / 标题 / 网址 / 日期 / 来源」，也让正文里只留 [n] 成为可能。
-        """
         out: list[dict] = []
         for e in evidence:
+            if e.authority_tier and e.trust_score > 0:
+                a_score, a_tier, a_reason = e.authority_score, e.authority_tier, e.authority_reason
+                f_score, f_label, t_score = e.freshness_score, e.freshness_label, e.trust_score
+                stale = bool(e.stale)
+            else:
+                sc = evaluate_source(
+                    url=e.url, title=e.title, snippet=e.snippet or e.body[:300],
+                    pub_date=e.pub_date, source=e.source,
+                )
+                a_score, a_tier, a_reason = sc.authority_score, sc.authority_tier, sc.authority_reason
+                f_score, f_label, t_score = sc.freshness_score, sc.freshness_label, sc.trust_score
+                stale = bool(e.stale or sc.stale)
             out.append({
                 "n": e.n,
                 "title": e.title,
                 "url": e.url,
                 "pub_date": e.pub_date,
                 "source": e.source,
-                "tag": "公网" if e.source == "web" else (e.college or e.site_name or "校内"),
-                "stale": bool(e.stale),
+                "tag": (
+                    "上传文档" if e.source == "upload"
+                    else "公网" if e.source == "web"
+                    else (e.college or e.site_name or "校内")
+                ),
+                "stale": stale,
+                "authority_score": a_score,
+                "authority_tier": a_tier,
+                "authority_reason": a_reason,
+                "freshness_score": f_score,
+                "freshness_label": f_label,
+                "trust_score": t_score,
             })
         return out
 

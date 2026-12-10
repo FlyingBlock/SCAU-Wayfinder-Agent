@@ -55,6 +55,20 @@ export function onBasketChanged(fn) {
   return on('basket:changed', fn);
 }
 
+/** 只读快照：供主页对话 Agent 可选携带学业概况，不暴露存储键。 */
+export function getCalcSnapshot() {
+  return {
+    major_id: state.major_id || '',
+    grade: state.grade || '',
+    cohort_size: Number(state.cohort_size || 0),
+    rank: Number(state.rank || 0),
+    scores: Object.assign({}, state.scores || {}),
+    retakes: Array.isArray(state.retakes) ? state.retakes.slice() : [],
+    metrics: Object.assign({}, state.metrics || {}),
+    basket: Array.isArray(state.basket) ? state.basket.map(x => Object.assign({}, x)) : [],
+  };
+}
+
 // 对话页可能在用户第一次进入计算器之前就入篮；模块加载时先把旧状态读进来，
 // 避免用默认空对象覆盖已有成绩。
 loadState();

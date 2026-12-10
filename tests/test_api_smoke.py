@@ -106,7 +106,7 @@ def main() -> int:
               "GET /api/settings/auth")
         st, _, raw = c.get("/api/calc/catalog")
         cat = json.loads(raw)
-        check(st == 200 and len(cat.get("majors", [])) == 2
+        check(st == 200 and len(cat.get("majors", [])) == 3
               and len(cat.get("activities", [])) > 100, "GET /api/calc/catalog")
         st, _, raw = c.get("/api/calc/catalog?activities=0")
         slim = json.loads(raw)

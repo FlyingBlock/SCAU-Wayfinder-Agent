@@ -93,10 +93,11 @@ export function mdChat(src, opts){
  * 正文里只画 [n]；所有 URL 都进这一栏。
  * ------------------------------------------------------------------ */
 export const SOURCES = {
-  refs:{}, preview:{}, hits:[], trace:'', usage:'',
+  refs:{}, preview:{}, hits:[], trace:'', usage:'', grounding:null, ragLive:null, busy:false,
   stripped:0, kind:'', max:0, open:true,
   reset(){ this.refs={}; this.preview={}; this._pv={}; this._seen={}; this.hits=[];
-           this.trace=''; this.usage=''; this.stripped=0; this.kind=''; this.max=0;
+           this.trace=''; this.usage=''; this.grounding=null; this.ragLive=null; this.busy=false;
+           this.stripped=0; this.kind=''; this.max=0;
            this._sig=''; this._stripNote=false; },
   /* 正文里出现过的裸网址（按 URL 去重 —— 流式阶段整段会重画很多次） */
   noteStripped(url){
@@ -171,14 +172,37 @@ export function SBOX(){ return $('#sources-body'); }
 function srcItemHtml(r, cls){
   const ti = r && r.title ? srcEsc(r.title) : (r && r.url ? srcEsc(r.url) : '（未命名来源）');
   const chips = [];
+  if(r && r.authority_tier){
+    const tier = String(r.authority_tier).toUpperCase();
+    const ascore = r.authority_score != null ? '·' + Math.round(r.authority_score) : '';
+    const tip = r.authority_reason ? ` title="${esc(r.authority_reason)}"` : '';
+    chips.push(`<span class="chipm tier-${esc(tier)}"${tip}>权威 ${srcEsc(tier)}${srcEsc(ascore)}</span>`);
+  }
+  if(r && r.freshness_label){
+    const fscore = r.freshness_score != null ? Math.round(r.freshness_score) : null;
+    const fcls = (r.stale || (fscore != null && fscore < 55)) ? ' fresh-warn' : (fscore != null && fscore >= 85 ? ' fresh-ok' : '');
+    const ftxt = fscore != null ? `时效 ${fscore}·${r.freshness_label}` : r.freshness_label;
+    chips.push(`<span class="chipm${fcls}">${srcEsc(ftxt)}</span>`);
+  }
+  if(r && r.trust_score != null){
+    chips.push(`<span class="chipm trust" title="综合分 = 权威性×62% + 时效性×38%">综合 ${srcEsc(Number(r.trust_score).toFixed(1))}</span>`);
+  }
   if(r && r.pub_date) chips.push(`<span class="chipm">${srcEsc(r.pub_date)}</span>`);
   if(r && r.tag) chips.push(`<span class="chipm">${srcEsc(r.tag)}</span>`);
-  if(r && r.stale) chips.push(`<span class="chipm" style="color:var(--warn)">${icon('alertTriangle', {cls:'ic-warn'})} 可能已过期</span>`);
+  if(r && r.stale && !(r.freshness_label && r.freshness_label.indexOf('过期') >= 0))
+    chips.push(`<span class="chipm" style="color:var(--warn)">${icon('alertTriangle', {cls:'ic-warn'})} 可能已过期</span>`);
   if(r && r.loose) chips.push('<span class="chipm">正文里的直链</span>');
+  let barHtml = '';
+  if(r && r.trust_score != null){
+    const pct = Math.max(8, Math.min(100, Math.round(Number(r.trust_score) || 0)));
+    const tcls = r.authority_tier ? 'tier-' + String(r.authority_tier).toUpperCase() : 'tier-A';
+    barHtml = `<div class="src-bar" title="综合可信度 ${pct}%（权威×62% + 时效×38%）"><span class="src-bar-fill ${esc(tcls)}" style="--w:${pct}%"></span></div>`;
+  }
   return `<div class="src-item ${esc((cls||'') + (r && r.stale ? ' stale' : ''))}">
     <div class="h">${r && r.n != null ? `<span class="idx">[${srcEsc(r.n)}]</span>` : ''}
       <span class="ti">${ti}</span></div>
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
+    ${barHtml}
     ${r && r.url ? `<a class="lk" href="${esc(r.url)}" target="_blank"
                        rel="noopener">${srcEsc(shortUrl(r.url))} ${icon('external')}</a>` : ''}
   </div>`;
@@ -195,16 +219,43 @@ export function chatSourcesRender(){
   const hits = SOURCES.hits || [];
   /* 流式输出时每来一段正文都会调到这里（几百次），内容没变就别重画 ——
      否则既浪费，又会把用户正在右栏里选中的文字弄丢。 */
-  const sig = [refs.map(r=>r.n + (r.url||'') + (r.title||'')).join(','),
+  const gSig = SOURCES.grounding
+    ? `${SOURCES.grounding.chunks_indexed||0}:${(SOURCES.grounding.valid_cited_ids||[]).length}:${SOURCES.grounding.verified}:${(SOURCES.grounding.unverified_claims||[]).length}`
+    : '';
+  const liveSig = SOURCES.busy ? `1:${SOURCES.ragLive ? SOURCES.ragLive.chunks : 0}` : '0';
+  const sig = [refs.map(r=>r.n + (r.url||'') + (r.title||'') + (r.trust_score||'')).join(','),
                previewIds.join(','), hits.map(h=>h.n + h.url).join(','),
-               SOURCES.trace.length, SOURCES.stripped].join('|');
+               SOURCES.trace.length, SOURCES.stripped, gSig, liveSig].join('|');
   if(sig === SOURCES._sig && box.innerHTML) return;
   SOURCES._sig = sig;
 
   const secs = [];
+  if(SOURCES.busy && !SOURCES.grounding){
+    const lv = SOURCES.ragLive;
+    const msg = lv && lv.chunks
+      ? `会话 RAG 实时建库中：已切分 ${lv.parents} 父块 / ${lv.chunks} 子块（${lv.sources} 源）`
+      : '会话 RAG 正在实时抓取官方来源并切块建库…';
+    secs.push(`<div class="src-grp"><div class="src-item rag-live-card"><div class="rl-row"><span class="rl-dot"></span><span>${srcEsc(msg)}</span></div><div class="rl-shimmer"></div></div></div>`);
+  }
+  if(SOURCES.grounding && (SOURCES.grounding.chunks_indexed || SOURCES.grounding.sources_count)){
+    const g = SOURCES.grounding;
+    const gChips = [];
+    gChips.push(`<span class="chipm ${g.verified ? 'tier-S' : 'tier-B'}">${g.verified ? 'RAG 有据核验通过' : 'RAG 建议复核数据'}</span>`);
+    if(g.chunks_indexed) gChips.push(`<span class="chipm" title="Parent-Child 父子块索引">父子块 ${srcEsc(g.parents_indexed || g.chunks_indexed)}/${srcEsc(g.chunks_indexed)}</span>`);
+    if(g.avg_trust_score) gChips.push(`<span class="chipm trust">均分 ${srcEsc(Number(g.avg_trust_score).toFixed(1))}</span>`);
+    if(g.compact_mode) gChips.push(`<span class="chipm">短上下文 ${srcEsc(Math.round((g.context_window||0)/1024))}K</span>`);
+    if(g.invalid_cited_ids && g.invalid_cited_ids.length)
+      gChips.push(`<span class="chipm tier-C">未匹配编号 [${srcEsc(g.invalid_cited_ids.join(','))}]</span>`);
+    if(g.unverified_claims && g.unverified_claims.length){
+      const claims = g.unverified_claims.map(x=>x.claim).slice(0,3).join('、');
+      const tip = g.unverified_claims.map(x=>`${x.claim}（未在 [${(x.cite_ids||[]).join(',')}] 原文匹配）`).join('；');
+      gChips.push(`<span class="chipm tier-C" title="${esc(tip)}">待核对数值/日期：${srcEsc(claims)}</span>`);
+    }
+    secs.push(`<div class="src-grp"><div class="src-item grounding-card ${g.verified ? 'verify-ok' : 'verify-warn'}"><div class="chips">${gChips.join('')}</div></div></div>`);
+  }
   if(refs.length)
     secs.push(`<div class="src-grp"><div class="src-sec">本次回答引用 ${refs.length} 条</div>`
-      + refs.map(r=>srcItemHtml(r, r.source === 'web' ? 'web' : '')).join('') + '</div>');
+      + refs.map((r, idx)=>srcItemHtml(r, (r.source === 'web' ? 'web ' : '') + (idx < 6 ? 'src-enter' : ''))).join('') + '</div>');
   if(previewIds.length)
     secs.push(`<div class="src-grp"><div class="src-sec">正文中已引用</div>`
       + previewIds.map(n=>`<div class="src-item ghost"><div class="h">
@@ -269,7 +320,12 @@ function chatCiteJump(n){
     const idx = el.querySelector('.idx');
     return idx && idx.textContent === '[' + n + ']';
   });
-  if(hit && hit.scrollIntoView) hit.scrollIntoView({block:'center'});
+  if(hit){
+    if(hit.scrollIntoView) hit.scrollIntoView({block:'center', behavior:'smooth'});
+    hit.classList.remove('cite-flash');
+    void hit.offsetWidth;
+    hit.classList.add('cite-flash');
+  }
 }
 /* 每次重画正文之后重新接上 [n] 的点击（innerHTML 会把旧监听器一起丢掉） */
 export function chatBindCites(scope, ans){

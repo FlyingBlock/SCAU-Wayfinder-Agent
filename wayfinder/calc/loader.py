@@ -410,6 +410,9 @@ def _validate(data: CalcData) -> None:
                 data.warnings.append(f"{m.id} 课程学分为 0：{c.code} {c.name}")
         declared = round(sum(g.credits for g in m.groups), 2)
         actual = round(sum(c.credits for c in m.courses), 2)
-        if m.groups and abs(declared - actual) > 0.51:
+        if m.groups and m.total_credits > 0 and abs(declared - m.total_credits) > 0.51:
             data.warnings.append(
-                f"{m.id} 学分构成合计 {declared} 与课程列表合计 {actual} 不一致")
+                f"{m.id} 学分构成合计 {declared} 与毕业总学分 {m.total_credits} 不一致")
+        if m.groups and actual + 0.51 < declared:
+            data.warnings.append(
+                f"{m.id} 课程列表合计 {actual} 小于学分构成合计 {declared}（可能缺课）")
