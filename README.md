@@ -1,197 +1,66 @@
 <p align="center">
-  <img src="./assets/scau.jpg" width="800" alt="项目头图">
+  <img src="./assets/scau.jpg" width="800" alt="SCAU Wayfinder">
 </p>
 
 # SCAU Wayfinder
 
-这是一个公开信息检索 + 学业规划助手。
-搭配作者正在做的一个学校各官网信息轮询工具食用效果更佳。
+面向华南农业大学本科生的本地 **AI 校园信息检索 Agent 与学业规划工作台**。
 
-## 它能做什么
-
-1. **帮你搜寻资料**：能抓取网上资料 + 校内公开通知或者需登录才能查询到的信息，包括解析.doc/.docx/.xlsx/.pdf等等常用文档格式、图片格式的附件，能把触手伸到普通AI伸不到的地方，用最新最权威的资料，回答你关于赛事信息的疑惑，为你规划成长路径。**活动 / 附件 / 关键时间**以卡片形式呈现。
-2. **绩点计算器**：绩点、综测、保研 / 考研 / 奖学金门槛、活动加分，全部离线、不花 token，给你清晰数据
-3. **信息看板**：直观告诉你想保研/拿奖学金要怎么做
+它把「华农校内公开通知 / 权威赛事官网检索」「Word / Excel / PPT / PDF / 图片附件解析」「会话级 RAG 真实性核验」与「离线绩点 / 综测 / 保研门槛计算器」整合在一个纯本地 Web 界面里——核心仅依赖 Python 标准库，无需安装重型框架，即使本地语料库为空也能直接打开使用。
 
 ---
 
-## 快速开始
+## 核心功能
 
-在仓库根目录（含 `wayfinder/` 的那一层）执行。环境要求 Python 3.10+，
-核心只用标准库，不需要 `pip install`。
+### 1. 自主多轮 Agent 检索与双通道流式对话
+- **空库也能实时找最新通知**：内置华南农业大学 **55 个官方通知列表页存档**（覆盖本科生院教务公告、创新创业学院、校团委、学工部及各学院学生通知栏目），Agent 会按问题自主挑选对应列表实时抓取并精读正文。
+- **全网权威源检索与双维评分**：内置全网权威来源白名单（含 **iGEM 官网**、**iGEM-SCAU 战队 Wiki**、全国大学生生命科学竞赛、国创赛、挑战杯、外研社/NECCS、教育部及省厅等），检索结果自动按 **权威分级（S / A / B / C）× 时效性** 打分重排，避免过时旧通知或营销广告干扰。
+- **思考折叠流式 + 正文实时流式**：兼容支持原生函数调用的云端模型与本地轻量模型（如 Ollama 部署的 `Qwen3:4b` 等）；模型思考过程默认折叠流式展示在工具调用框内（点击可随时展开），正式回答逐字流式呈现。
 
-最简启动（已有语料库时）：
+### 2. 多格式课程文档与通知附件解析
+- 支持在对话框直接**拖拽上传**本地课程资料，也支持 Agent 自动**下载并解析**官方通知里的附件链接。
+- 覆盖 **Word（`.doc` / `.docx`）、Excel（`.xls` / `.xlsx` / `.csv`）、PPT（`.ppt` / `.pptx`）、PDF、TXT、ZIP** 以及常见图片格式（支持可选百度 OCR 提字），解析时保留页码与工作表定位，避免大文档漏读关键条款。
 
-```powershell
-python -m wayfinder web
-```
+### 3. 会话级 RAG 机制与短上下文适配
+- **Parent-Child 父子块检索 + 校园同义词扩展**：抓取的网页与解析的文档自动按页码、工作表与章节切分为完整父块与精细子块入库，并内置校园高频同义词表（如「保研 ↔ 推免 / 推荐免试」「大创 ↔ 大学生创新创业训练计划」「综测 ↔ 综合素质测评」），兼顾召回精度与跨段上下文完整。
+- **适配 4K / 8K 短上下文窗口模型**：自动估算中英文 Token 占用，在短窗口下动态压缩早期冗长工具输出为带 `[n]` 编号的短摘要，完整原文保留在会话 RAG 索引中按需精准回查，防止多轮长文档问答溢出。
+- **声明级真实性核验与溯源展示**：正文仅保留 `[n]` 引用标号，回答生成后自动核对编号是否存在以及句子中的日期、带单位数值是否与原文一致；右侧「引用来源」栏集中展示全部原链接、权威/时效评分徽章及待复核提醒，正文下方同步生成确定性的 **活动 / 附件 / 关键时间卡片**。
 
-首次使用按顺序执行：
+### 4. 离线绩点、综测与保研门槛计算器
+- **完全离线、不消耗 Token**：内置华南农业大学生命科学学院 **生物技术（160 学分）、生物科学（155 学分）、生物科学（国家生物学理科基地班，155 学分）** 2024 版培养方案全部课程与学分结构。
+- **已核验学科竞赛名录与活动篮**：收录 **120 项**校内认定学科竞赛及分档加分规则（含 iGEM、生科赛、国创赛、挑战杯、职业规划大赛、攀登计划、外研社/NECCS 等），支持一键模拟入篮，实时计算绩点（含重修封顶）、五育综测总分、保研 / 考研 / 奖学金门槛差距与目标绩点反推。
+- **对话与计算器联动**：提问时可一键勾选「结合我的成绩与活动篮」，让 Agent 直接调用确定性计算引擎回答个人规划问题，杜绝大模型编造加分或算错绩点。
 
-```powershell
-python -m wayfinder doctor                     # 1) 自检（可选）
-python -m wayfinder crawl --scope narrow       # 2) 抓一批校内语料（约 30-60 分钟；只用量计算器可跳过）
-python -m wayfinder web                        # 3) 启动 Web，自动打开 http://127.0.0.1:8848/
-```
-
-Windows 也可以直接双击 **`Launch.cmd`**。
-
-配置模型（任意 OpenAI 兼容端点；计算器不需要）：
-
-```powershell
-python -m wayfinder setup-key
-# 或：python -m wayfinder web → 左下角「⚙️ 设置 → 🧠 模型」
-```
-
-> 可选增强：`lxml`（HTML 解析）、`openpyxl`（xlsx）、`Pillow`（图片预处理）。
-> 不装也能跑，缺失时会退回内置解析器/降级，不会阻塞启动。
+### 5. 登录墙访问与本地隐私保护
+- 支持在设置面板中配置华农统一身份认证（账号登录 / 浏览器 Cookie 导入 / 可选图形验证码 OCR），用于读取需要登录后才能查看的校内通知与附件。
+- 所有配置、个人成绩、认证会话与本地缓存仅保存在本机目录中，密码与 Cookie 永不写入日志，也绝不发送给外部大模型。
 
 ---
 
+## 快速使用
 
-## 目录结构
+- **运行环境**：Python 3.10+（核心全标准库实现，无需 `pip install` 第三方依赖；如需增强解析效果可按需选装 `lxml`、`openpyxl`、`Pillow`）。
+- **启动方式**：Windows 用户在仓库根目录直接双击 **`Launch.cmd`**，系统将自动启动本地服务并在浏览器打开工作台。
+- **模型配置**：打开网页左下角 **「⚙️ 设置 → 模型」**，填写任意 OpenAI 兼容接口（DeepSeek、通义千问、智谱 GLM、Kimi、OpenAI 或本机 Ollama / vLLM）即可开始对话；如果仅使用绩点与综测计算器，无需配置任何模型即可离线使用。
 
-```
+---
+
+## 项目结构
+
+```text
 SCAU-Wayfinder-Agent/
-├─ wayfinder/                 后端包（详见 wayfinder/README.md）
-│  ├─ app.py                  组装根：服务容器 + 路由 + Web 启动
-│  ├─ services.py             Services：Store/Calculator/LLM/Agent/附件/赛事刷新
-│  ├─ main.py                 入口：只分发到 CLI / app
-│  ├─ cli.py                  只建 parser、分发到 commands/
-│  ├─ commands/               按功能拆开的 CLI 适配层
-│  ├─ protocol/               请求 / 响应 / 路由协议原语（api 与 server 共享）
-│  ├─ core/                   配置、路径、URL 归一化、.env 读写
-│  ├─ crawl/                  种子、抓取、解析、登录、维护
-│  ├─ corpus/                 SQLite 存储与中文检索
-│  ├─ documents/              附件下载、办公文件解析、PDF、OCR
-│  ├─ qa/                     LLM 客户端、Prompt、Agent、卡片、公网搜索
-│  ├─ calc/                   绩点 / 综测 / 门槛计算引擎（只读本地数据）
-│  ├─ integrations/           赛事名录联网刷新（会联网、写缓存）
-│  ├─ settings/               设置用例、校验、落盘、登录动作
-│  ├─ api/                    JSON / SSE 薄适配层
-│  └─ server/                 HTTP 传输层
-├─ frontend/                  纯静态前端（ES Modules，无构建步骤）
-│  ├─ index.html
-│  ├─ css/                    shell / calc 两份作用域样式
-│  └─ js/
-│     ├─ main.js              模块装配入口
-│     ├─ router.js            路由与视图切换（视图元数据由 feature 注册）
-│     ├─ shared/              dom / api / events / format / toast
-│     └─ features/            chat（index/content/cards）/ calc（index/activities/state）/ settings
-├─ tests/                     离线自测（见 tests/README.md）
-├─ calcdata/                  计算器数据（进 git）
-├─ seed/                      栏目种子白名单
-├─ docs/                      设计与资料（见 docs/README.md）
-└─ data/                      运行时数据（内容不进 git：库、附件、缓存）
+├─ wayfinder/          后端核心（Agent 循环、RAG 检索核验、文档解析、网页抓取、学业计算引擎、本地 HTTP 服务）
+├─ frontend/           纯静态前端（对话工作台、右侧引用来源与评分栏、学业计算器与设置面板，无需前端构建）
+├─ calcdata/           离线计算器数据（培养方案课程、绩点与综测规则、120 项学科竞赛名录与门槛配置）
+├─ seed/               华农 55 个官方通知列表页存档与全网权威来源白名单
+├─ docs/               功能说明与相关实践文档
+├─ tests/              离线自动化测试套件
+└─ Launch.cmd          Windows 一键启动入口
 ```
 
-每个功能目录下都有独立的 `README.md`，说明职责、关键文件与扩展方式。
-
 ---
 
-## 常用命令（用GUI交互即可）
+## 说明与声明
 
-```powershell
-python -m wayfinder doctor                     # 自检：种子/库/计算器/LLM/OCR/登录
-python -m wayfinder crawl --scope narrow       # 抓 42 个高信号栏目
-python -m wayfinder crawl --scope p1           # 165 个栏目
-python -m wayfinder search "挑战杯"             # 只检索，不花 token
-python -m wayfinder ask "生物专业可以参加什么竞赛？"
-python -m wayfinder ask "保研条件" --dry-run    # 只检索，打印证据与 Prompt
-python -m wayfinder web --port 8848 --no-open  # 不自动开浏览器
-
-python -m wayfinder calc                       # 计算器数据自检
-python -m wayfinder gpa --score C3001=88
-python -m wayfinder goals --scores my.json --cohort 120 --rank 18
-python -m wayfinder activities --list competition
-
-python -m wayfinder parse 报名表.xlsx 评审细则.pdf
-python -m wayfinder attach --limit 20
-python -m wayfinder attachments --search 报名截止
-python -m wayfinder ocr --api-key <AK> --secret-key <SK>
-python -m wayfinder login                      # 统一身份认证
-```
-
-完整参数：`python -m wayfinder <命令> --help`。
-
----
-
-## HTTP 接口
-
-| 方法 | 路径 | 说明 |
-|---|---|---|
-| GET | `/api/status` | 库状态 + 模型 / 搜索 / OCR 配置灯 |
-| GET | `/api/search?q=&k=` | 纯检索（不花 token） |
-| GET | `/api/article?id=` | 读一篇正文 |
-| GET | `/api/ask?q=&rounds=&dry=` | SSE 问答流 |
-| GET | `/api/attachment?id=` | 附件解析结果 |
-| GET | `/api/attachment/file?stored=` | 本地附件文件（仅限附件目录） |
-| GET | `/api/calc/catalog` | 计算器静态数据（专业/规则/门槛/指标；`?activities=0` 首屏瘦身） |
-| GET | `/api/calc/activities` | 活动篮列表（后端筛选/排序） |
-| POST | `/api/calc/evaluate` | 成绩单 + 活动篮 → 完整结果 |
-| GET | `/api/calc/target?gpa=&major=&scores=` | 课程目标分反推 |
-| POST | `/api/calc/activities/refresh` | 联网刷新赛事名录 |
-| GET/POST | `/api/settings/llm` | 模型设置 / 保存 |
-| POST | `/api/settings/llm/test` | 测试连通性 |
-| GET/POST | `/api/settings/ocr` | OCR 设置 / 保存 |
-| POST | `/api/settings/ocr/test`・`/clear` | 测试 / 清除 |
-| GET/POST | `/api/settings/auth` | 登录设置 / 保存并登录 |
-| POST | `/api/settings/auth/captcha`・`/clear`・`/logout` | 人工验证码 / 清凭据 / 退出 |
-
-`/api/ask` 的 SSE 事件：`trace({step,data})` → （`answer_delta` → `answer_end`）* →
-`answer` → `cards` → `done`。`trace` 只推结构化步骤，中文文案由前端 `traceText()` 生成；
-`dry=1` 时 `answer` 带 `dry/evidence_count`，正文摘要在前端组装。
-已知错误放在 `answer` 事件的 `code` 字段（`empty_question` / `llm_not_configured` /
-`empty_corpus` / `no_result`），未知异常放 `error` 文本；事件名不能用 `error`，
-否则 EventSource 会当连接故障。
-
-静态资源：`/` 与任意无扩展名的 SPA 路径返回 `frontend/index.html`；`/assets/**` 返回 `frontend/**`。
-
----
-
-## 测试
-
-全部离线（假站点 / 假 OpenAI 端点），不联网、不花 token：
-
-```powershell
-python tests/test_architecture.py # 依赖图、组装根、Services 配置、前端职责
-python tests/test_app_shell.py    # ES Module 装配、模块边界、node 解析（可选）
-python tests/test_api_smoke.py    # 全部只读接口 + evaluate + activities + SSE + 403
-python tests/test_cards_api.py    # 真起 HTTP 服务，验 /api/ask 的 SSE cards 事件
-python tests/test_stream.py       # 流式增量 / 思维链截断 / 端点不支持 stream 的退路
-python tests/test_auth.py         # CAS 登录、验证码、Cookie、采集自动登录、设置面板
-```
-
-测试只使用标准库；`test_app_shell.py` 若 PATH 里有 `node` 会额外做 JS 语法检查，
-没有则跳过。所有测试都兼容 Windows GBK 控制台（`sys.stdout.reconfigure`）。
-
----
-
-## 配置与数据
-
-- `.env`：模型 / 搜索 / OCR / 登录开关。复制 `.env.example` 后按需填写；界面保存也写这里。
-- `.auth/`：Cookie 与（可选的）账号密码，已 gitignore，**不进日志、不发模型**。
-  设置写接口（`POST /api/settings/*`）只接受本机、同源且
-  `Content-Type: application/json` 的请求；改 `base_url` 时必须同时提供该端点的 key。
-- `calcdata/`：计算器全部学校数据，进 git；改数据不用改代码。
-- `data/`：SQLite 库、附件、缓存，进 gitignore；可整体删除后重建。
-- 环境变量前缀：`WAYFINDER_*`（兼容旧的 `HARNESS_*`）。
-
-> 计算器数值是规划用的，不是学籍依据。请用本学院当年细则与教务系统培养方案核对。
-
----
-
-## 延伸阅读
-
-- [更新日志](CHANGELOG.md)：各版本变更记录
-- [后端分层与依赖方向](wayfinder/README.md)
-- 功能索引：[功能一览](docs/FEATURES.md)
-- 领域：[采集](wayfinder/crawl/README.md) · [存储检索](wayfinder/corpus/README.md) · [文档解析](wayfinder/documents/README.md) · [问答编排](wayfinder/qa/README.md) · [计算引擎](wayfinder/calc/README.md) · [设置服务](wayfinder/settings/README.md)
-- 接口与传输：[API 层](wayfinder/api/README.md) · [HTTP 传输层](wayfinder/server/README.md) · [协议原语](wayfinder/protocol/README.md) · [CLI 命令](wayfinder/commands/README.md) · [配置](wayfinder/core/README.md)
-- 其它：[前端](frontend/README.md) · [测试](tests/README.md) · [计算器数据](calcdata/README.md) · [种子](seed/README.md) · [文档资料](docs/README.md)
-
----
-
-## License
-
-见 [LICENSE](LICENSE)。
+- 学业计算器与赛事加分数据依据公开培养方案与竞赛奖励办法整理，仅用于日常学业规划参考，不作为正式学籍或评奖依据；重要节点请以教务系统及学院当年正式通知为准。
+- 本项目遵循 [LICENSE](LICENSE) 开源协议。
