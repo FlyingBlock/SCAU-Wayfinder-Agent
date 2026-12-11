@@ -533,6 +533,16 @@ export async function bootCalc(){
   renderRules();
   bindTop();
   termButtons();
+  const cToggle = $('#calc-side-toggle');
+  if(cToggle){
+    cToggle.onclick = ()=>{
+      const side = $('#calc-side');
+      const wrap = $('#view-calc .wrap');
+      if(!side) return;
+      const closed = side.classList.toggle('closed');
+      if(wrap) wrap.classList.toggle('side-closed', closed);
+    };
+  }
   await runEval();
 }
 

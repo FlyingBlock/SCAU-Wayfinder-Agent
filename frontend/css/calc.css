@@ -1,10 +1,51 @@
 /* 计算器视图样式：只作用于 #view-calc */
 #view-calc *{box-sizing:border-box}
 #view-calc header h1{font-size:16.5px;margin:0;font-weight:650}
+#view-calc .vwrap{max-width:none;margin:0;padding:0}
 #view-calc .pills{margin-bottom:14px}
-#view-calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+#view-calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:0;align-items:stretch;min-height:100vh}
+#view-calc .wrap.side-closed{grid-template-columns:minmax(0,1fr) 56px}
+#view-calc #left{padding:20px 24px;min-width:0;max-width:1120px;width:100%;margin:0 auto}
+#view-calc .calc-side{background:var(--sb);border-left:1px solid var(--bd);position:sticky;top:0;
+                      height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#view-calc .cside-top{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:13px 14px 11px;
+                      border-bottom:1px solid var(--bd)}
+#view-calc .cside-top .t{flex:1;min-width:0;font-weight:650;font-size:14.5px;white-space:nowrap;
+                         overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:7px}
+#view-calc .cside-top .ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+                          flex:0 0 20px;color:var(--acc)}
+#view-calc .cside-toggle{flex:0 0 auto;width:30px;height:30px;padding:0;border:1px solid transparent;
+                         background:none;color:var(--mut);border-radius:7px;cursor:pointer;font-size:15px;
+                         display:flex;align-items:center;justify-content:center}
+#view-calc .cside-toggle:hover{background:var(--hover);color:var(--fg)}
+#view-calc .cside-toggle .ic-open{display:inline-flex;align-items:center;justify-content:center}
+#view-calc .cside-toggle .ic-closed{display:none;align-items:center;justify-content:center}
+#view-calc .cside-body{flex:1;min-height:0;overflow-y:auto;padding:10px 13px 16px}
+#view-calc .cside-sec{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 13px;margin-bottom:11px}
+#view-calc .cside-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+                         font-size:13px;font-weight:650;color:var(--fg);margin-bottom:8px;
+                         padding-bottom:6px;border-bottom:1px solid var(--bd)}
+#view-calc .cside-sec-hd .sub{font-weight:400;font-size:11.5px;color:var(--mut)}
+#view-calc .cside-foot{flex:0 0 auto;border-top:1px solid var(--bd);padding:7px 15px 11px;font-size:11px;
+                       color:var(--mut);line-height:1.5}
+#view-calc .calc-side.closed .cside-body,#view-calc .calc-side.closed .cside-foot,
+#view-calc .calc-side.closed .cside-top .t{display:none}
+#view-calc .calc-side.closed .cside-top{justify-content:center;padding:13px 0 11px;border-bottom:1px solid var(--bd)}
+#view-calc .calc-side.closed .cside-toggle .ic-open{display:none}
+#view-calc .calc-side.closed .cside-toggle .ic-closed{display:inline-flex;color:var(--acc)}
+#view-calc .act-masonry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#view-calc .act-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+#view-calc .act-col .act{margin-bottom:0}
 @media (max-width:1100px){
-#view-calc .wrap{grid-template-columns:1fr}
+#view-calc .wrap{grid-template-columns:1fr;min-height:auto}
+#view-calc .wrap.side-closed{grid-template-columns:1fr}
+#view-calc .calc-side{position:static;height:auto;border-left:0;border-top:1px solid var(--bd)}
+#view-calc .calc-side.closed .cside-body,#view-calc .calc-side.closed .cside-foot,
+#view-calc .calc-side.closed .cside-top .t{display:revert}
+#view-calc .calc-side.closed .cside-top{justify-content:flex-start;padding:13px 14px 11px;border-bottom:1px solid var(--bd)}
+#view-calc .calc-side.closed .cside-toggle .ic-open{display:inline-flex}
+#view-calc .calc-side.closed .cside-toggle .ic-closed{display:none}
+#view-calc .act-masonry{grid-template-columns:1fr}
 }
 #view-calc .card{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px}
 #view-calc .card h2{font-size:15px;margin:0 0 12px;font-weight:650;display:flex;align-items:center;gap:8px}
@@ -38,7 +79,7 @@
 #view-calc .act .t{font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #view-calc .act .m{font-size:12.5px;color:var(--mut);margin-top:3px}
 #view-calc .act .meta{font-size:12.5px;color:#424a53;margin-top:4px}
-#view-calc .pts{font-family:ui-monospace,Consolas,monospace;color:var(--ok);font-weight:600}
+#view-calc .pts{font-family:Consolas,"Courier New",monospace;color:var(--ok);font-weight:600}
 #view-calc .pts.zero{color:var(--mut);font-weight:400}
 #view-calc .basis{font-size:12px;color:var(--mut);margin-top:4px;border-left:3px solid var(--bd);padding-left:8px}
 #view-calc /* 具体赛事卡片：左侧色条区分「名录内置」与「联网新增」 */
@@ -46,7 +87,7 @@
 #view-calc .act.comp.online{border-left-color:var(--pri)}
 #view-calc .seq{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:20px;
        padding:0 5px;border-radius:5px;background:var(--soft);border:1px solid var(--bd);
-       font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--mut)}
+       font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:var(--mut)}
 #view-calc .tier{font-weight:700;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--bd)}
 #view-calc .tier.T{color:var(--err);border-color:#f3c0c0;background:var(--errbg)}
 #view-calc .tier.A{color:var(--warn);border-color:#eeddaa;background:var(--warnbg)}
@@ -63,7 +104,7 @@
 #view-calc .bl .n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view-calc .bl .n span{font-size:12px;color:var(--mut)}
 #view-calc .tot{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--bd)}
-#view-calc .tot b{font-family:ui-monospace,Consolas,monospace}
+#view-calc .tot b{font-family:Consolas,"Courier New",monospace}
 #view-calc .tot.big{font-size:16px;font-weight:700;border-bottom:0;padding-top:9px}
 #view-calc .note{font-size:12.5px;color:var(--mut);background:var(--soft);border:1px solid var(--bd);
         border-radius:8px;padding:9px 11px;margin-top:10px}

@@ -27,6 +27,19 @@
     <a href="#/calc/acts" class="sub" data-view="calc" data-sub="acts"><span class="ic" data-icon="basket"></span><span class="lb">活动篮</span></a>
     <a href="#/calc/rules" class="sub" data-view="calc" data-sub="rules"><span class="ic" data-icon="rules"></span><span class="lb">计算口径</span></a>
     </nav>
+    <div class="side-opts" id="side-opts">
+      <div class="nv-group">对话选项</div>
+      <label class="side-opt-row">
+        <span>最大步数</span>
+        <select id="steps"><option value="6">6 步</option><option value="8" selected>8 步</option><option value="12">12 步</option><option value="16">16 步</option></select>
+      </label>
+      <label class="side-opt-chk" title="把计算器里已填的专业、成绩与活动篮发给 Agent，便于直接算 GPA/综测/门槛">
+        <input type="checkbox" id="use-calc" checked><span>结合我的成绩与活动篮</span>
+      </label>
+      <label class="side-opt-chk" title="开启或关闭界面中的 RAG 科普卡片与动画效果">
+        <input type="checkbox" id="toggle-anim" checked><span>显示动画</span>
+      </label>
+    </div>
     <div class="side-bot">
       <button type="button" class="side-btn" id="settings-btn"
               title="模型 / 附件与 OCR / 账号与登录">
@@ -43,7 +56,10 @@
   <section class="view on vflex" id="view-chat" data-flex="1">
     <div class="chatview" id="chatview">
       <div class="chat-main">
-        <div class="chat-top"><div class="pills" id="pill-chat"><span class="pill">加载中…</span></div></div>
+        <div class="chat-top">
+          <button type="button" class="new-chat-fab" id="new-chat" title="新对话" aria-label="新对话" data-icon="newChat"></button>
+          <div class="pills" id="pill-chat"><span class="pill">加载中…</span></div>
+        </div>
         <div class="chat-scroll" id="chat-scroll">
           <div class="chat-inner">
             <div class="chat-empty" id="chat-empty">
@@ -98,29 +114,17 @@
               <textarea id="q" rows="1" placeholder="给 SCAU Wayfinder Agent 发送消息，支持多轮追问或拖入 Word/Excel/PPT/PDF/TXT 文档…"></textarea>
               <button class="send" id="go" title="发送（Enter）" data-icon="send"></button>
             </div>
-            <div class="crow">
-              <button type="button" class="link-btn" id="new-chat">新对话</button>
-              <button type="button" id="find">只检索不生成</button>
-              <button type="button" class="link-btn" id="channels-btn" title="查看内置的华南农业大学官方活动/竞赛通知列表页存档">官方列表存档</button>
-              <label>最大步数
-                <select id="steps"><option value="6">6 步</option><option value="8" selected>8 步</option><option value="12">12 步</option><option value="16">16 步</option></select>
-              </label>
-              <label title="把计算器里已填的专业、成绩与活动篮发给 Agent，便于直接算 GPA/综测/门槛"><input type="checkbox" id="use-calc" checked> 结合我的成绩与活动篮</label>
-              <label title="开启或关闭界面中的 RAG 科普动画与微动效"><input type="checkbox" id="toggle-anim" checked> 显示动画</label>
-              <label><input type="checkbox" id="dry"> 仅检索验证</label>
-              <span style="margin-left:auto"></span>
-              <span class="ex" data-q="帮我算一下如果我参加挑战杯拿省级一等奖，能加多少综测和推免分？">查赛事加分</span>
-              <span class="ex" data-q="华农最近有哪些创新创业学院或校团委发布的活动和竞赛？">查近期校内活动</span>
-            </div>
           </div>
         </div>
       </div>
       <aside class="sources" id="sources">
         <div class="sources-head">
-          <span class="rlb">引用来源</span>
           <span class="t"><span data-icon="link"></span> 引用来源 <span class="n" id="sources-count"></span></span>
           <button type="button" class="src-toggle" id="sources-toggle"
-                  title="收起 / 展开「引用来源」栏" data-icon="chevronLeft"></button>
+                  title="收起 / 展开「引用来源」栏" aria-label="收起 / 展开引用来源栏">
+            <span class="ic-open" data-icon="chevronLeft"></span>
+            <span class="ic-closed" data-icon="link"></span>
+          </button>
         </div>
         <div class="sources-body" id="sources-body">
           <div class="src-item ghost">还没有检索结果 —— 提一个问题，找到的资料链接会全部列在这里。</div>
@@ -132,9 +136,9 @@
 
 <section class="view" id="view-calc">
   <div class="vwrap">
-    <div class="pills" id="pill-calc"><span class="pill">加载中…</span></div>
     <div class="wrap">
       <div id="left">
+        <div class="pills" id="pill-calc"><span class="pill">加载中…</span></div>
 
     <!-- ================= ① 我的成绩 ================= -->
     <section id="tab-profile">
@@ -231,20 +235,31 @@
 
   </div>
 
-  <!-- ================= 右侧：实时结果 ================= -->
-  <aside>
-    <div class="card basket">
-      <h2>实时结果 <span class="sub">改任何输入都会立刻重算</span></h2>
-      <div id="live"></div>
+  <!-- ================= 右侧边栏：实时结果 + 活动篮（与左侧栏同款样式） ================= -->
+  <aside class="calc-side" id="calc-side">
+    <div class="cside-top">
+      <span class="t"><span class="ic" data-icon="calc"></span><span>实时结果</span></span>
+      <button type="button" class="cside-toggle" id="calc-side-toggle"
+              title="收起 / 展开「实时结果」侧边栏" aria-label="收起 / 展开实时结果侧边栏">
+        <span class="ic-open" data-icon="chevronLeft"></span>
+        <span class="ic-closed" data-icon="calc"></span>
+      </button>
     </div>
-    <div class="card">
-      <h2>活动篮 <span class="sub" id="basket-count">0 项</span></h2>
-      <div id="basket-list"><div class="note">还没有添加活动。到「活动篮」里挑。</div></div>
-      <div class="row" style="margin-top:10px">
-        <button class="ghost mini" id="basket-clear">清空活动篮</button>
-        <button class="ghost mini" id="export">导出 JSON</button>
+    <div class="cside-body">
+      <div class="cside-sec">
+        <div class="cside-sec-hd"><span>绩点与综测</span><span class="sub">实时重算</span></div>
+        <div id="live"></div>
+      </div>
+      <div class="cside-sec cside-basket">
+        <div class="cside-sec-hd"><span>活动篮</span><span class="sub" id="basket-count">0 项</span></div>
+        <div id="basket-list"><div class="note">还没有添加活动。到「活动篮」里挑。</div></div>
+        <div class="row" style="margin-top:10px">
+          <button class="ghost mini" id="basket-clear">清空活动篮</button>
+          <button class="ghost mini" id="export">导出 JSON</button>
+        </div>
       </div>
     </div>
+    <div class="cside-foot">改任何成绩或活动都会立刻重算</div>
   </aside>
     </div>
   </div>

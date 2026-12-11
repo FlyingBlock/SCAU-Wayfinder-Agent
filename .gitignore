@@ -39,3 +39,8 @@ out/
 
 # 本地更新日志（不随仓库发布）
 CHANGELOG.md
+
+# 课程实践报告文档与 Office 临时锁文件（不入库）
+docs/*.docx
+~$*.docx
+docs/~$*.docx

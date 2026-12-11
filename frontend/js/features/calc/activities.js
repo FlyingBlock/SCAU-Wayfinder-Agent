@@ -291,8 +291,27 @@ export async function renderActivities(){
   $('#act-count').textContent = `共 ${data.filtered} 项`
     + (compN?`（具体赛事 ${compN}）`:'')
     + ` / 全部 ${data.total} 项`;
-  $('#act-list').innerHTML = CURRENT.map(activityCard).join('')
-    || '<div class="card"><div class="note">没有符合筛选条件的活动。</div></div>';
+  if(!CURRENT.length){
+    $('#act-list').innerHTML = '<div class="card"><div class="note">没有符合筛选条件的活动。</div></div>';
+  }else{
+    /* 两列交错瀑布流：按预估卡片高度贪心分配到较短列，既保持从上到下排序又自然错落排布 */
+    const cols = [[], []];
+    const heights = [0, 0];
+    CURRENT.forEach(a => {
+      const idx = heights[0] <= heights[1] ? 0 : 1;
+      cols[idx].push(activityCard(a));
+      const est = 120
+        + (a.achievements ? a.achievements.length * 26 : 0)
+        + (a.note ? Math.ceil(a.note.length / 26) * 18 : 0)
+        + (a.source ? 30 : 0)
+        + (a.organizer ? 20 : 0);
+      heights[idx] += est;
+    });
+    $('#act-list').innerHTML = `<div class="act-masonry">`
+      + `<div class="act-col">${cols[0].join('')}</div>`
+      + `<div class="act-col">${cols[1].join('')}</div>`
+      + `</div>`;
+  }
 
   $$('#act-list button[data-add]').forEach(b=>{
     b.onclick = ()=>{

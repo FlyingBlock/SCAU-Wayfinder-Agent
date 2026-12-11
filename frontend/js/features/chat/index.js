@@ -26,7 +26,7 @@ function answerErrorText(code){
   return ({
     empty_question: '问题不能为空（也可以上传文档后再提问）。',
     llm_not_configured: '尚未配置 LLM API key。请在「设置 → 模型」填写，'
-      + '或运行 python -m wayfinder setup-key；也可以先用「只检索不生成」或查看「官方列表存档」。',
+      + '或运行 python -m wayfinder setup-key。',
     empty_corpus: '本地语料库当前为空，离线「仅检索验证」需要已有本地语料；'
       + '直接取消勾选「仅检索验证」发起正常对话，Agent 会自动实时抓取华农官方列表页与公网！',
     no_result: '这次生成没有返回结果，请稍后重试。',
@@ -60,11 +60,13 @@ function chatPills(){
   }).catch(()=>{ const box=$('#pill-chat'); if(box) box.innerHTML='<span class="pill err">状态读取失败</span>'; });
 }
 
-/* ---- 输入框：自动长高 / 发送 / 清空 ---- */
+/* ---- 输入框：自动长高且不出现多余滚动条上下箭头 ---- */
 function chatResize(){
   const t = $('#q'); if(!t) return;
   t.style.height = 'auto';
-  t.style.height = Math.min(t.scrollHeight, 190) + 'px';
+  const h = Math.min(t.scrollHeight, 190);
+  t.style.height = h + 'px';
+  t.style.overflowY = t.scrollHeight > 190 ? 'auto' : 'hidden';
 }
 function chatSync(){
   const empty = $('#chat-empty');
@@ -162,13 +164,12 @@ function chatLog(a, text){
 }
 function chatBusy(on){
   CHAT_STATE.busy = on;
-  const go = $('#go'), find = $('#find'), nc = $('#new-chat'), ub = $('#upload-btn');
+  const go = $('#go'), nc = $('#new-chat'), ub = $('#upload-btn');
   if(go){
     go.disabled = false;
     go.innerHTML = icon(on ? 'stop' : 'send');
     go.title = on ? '停止当前 Agent 运行' : '发送（Enter）';
   }
-  if(find) find.disabled = on;
   if(nc) nc.disabled = on;
   if(ub) ub.disabled = on;
 }
@@ -357,46 +358,7 @@ async function openChannelsModal(){
   }
 }
 
-/* ---- 纯检索（不花 token） ---- */
-async function chatSearch(){
-  const t = $('#q'); if(!t) return;
-  const q = t.value.trim(); if(!q || CHAT_STATE.busy) return;
-  chatUser(q); t.value=''; chatResize(); chatSync();
-  SOURCES.reset(); SOURCES.kind = 'search'; chatSourcesRender();
-  const a = chatAnswer();
-  a.streaming = false; a.citesOn = false;
-  if(a.wait) a.wait.innerHTML = '<span class="spin"></span> 检索中…';
-  try{
-    const d = await getJSON('/api/search?k=15&q='+encodeURIComponent(q));
-    if(a.wait) a.wait.remove();
-    if(!d.hits || !d.hits.length){
-      const chs = d.channels || [];
-      let html = d.total
-        ? '本地语料库没有命中。试试更短的关键词（2-6 字），或直接发送让 Agent 实时联网检索。'
-        : '本地语料库当前为空（0 篇）。直接按回车发送即可让 Agent 实时抓取华农官方列表页与公网！';
-      if(chs.length){
-        html += '<h3>推荐直接检索的华农官方列表页</h3>'
-          + chs.map(c=>`<div class="hit"><div class="t">${esc(c.unit)} · ${esc(c.title)}</div>
-              <div class="m">${esc(c.category_label||c.category)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a></div>
-              <div class="s">${esc(c.can_find)}</div></div>`).join('');
-      }
-      a.body.innerHTML = html;
-    }else{
-      SOURCES.hits = d.hits.map((h, i)=>Object.assign({n:i+1}, h));
-      a.body.innerHTML = `<h2>检索命中 ${d.hits.length} 条（库内 ${d.total} 篇）</h2>`
-        + d.hits.map((h,i)=>`<div class="hit"><div class="t">${esc(h.title)}
-            <span class="src-n">[${i+1}]</span></div>
-            <div class="m">${esc(h.pub_date||'无日期')} · ${esc(h.college||h.site_name||'-')}
-              · 链接见右侧「引用来源」栏</div>
-            <div class="s">${esc(h.snippet)}</div></div>`).join('');
-      chatSourcesRender();
-    }
-  }catch(e){
-    if(a.wait) a.wait.remove();
-    a.body.innerHTML = '<div class="err-line" style="color:var(--err)">检索失败：'+esc(String(e))+'</div>';
-  }
-  chatScrollDown();
-}
+/* ---- 检索过程格式化 ---- */
 
 function shortArgs(args){
   if(!args || typeof args !== 'object') return '';
@@ -1000,9 +962,7 @@ function chatBind(){
     chatResize();
   }
   const go = $('#go'); if(go) go.onclick = chatAsk;
-  const find = $('#find'); if(find) find.onclick = chatSearch;
   const nc = $('#new-chat'); if(nc) nc.onclick = resetConversation;
-  const chBtn = $('#channels-btn'); if(chBtn) chBtn.onclick = openChannelsModal;
   const animChk = $('#toggle-anim');
   if(animChk){
     let animOn = true;
